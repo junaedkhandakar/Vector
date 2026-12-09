@@ -42,6 +42,8 @@
       --t3-soft: #fffbeb;
       --rev: #047857;
       --rev-soft: #ecfdf5;
+      --recap: #7c3aed;
+      --recap-soft: #f5f3ff;
       --ans-bg: #f0fdf4;
       --ans-border: #16a34a;
       --warn-bg: #fff7ed;
@@ -68,6 +70,8 @@
       --t3-soft: #451a03;
       --rev: #34d399;
       --rev-soft: #064e3b;
+      --recap: #a78bfa;
+      --recap-soft: #2e1065;
       --ans-bg: #052e16;
       --ans-border: #22c55e;
       --warn-bg: #431407;
@@ -585,6 +589,235 @@
       padding: 6px;
     }
 
+    /* High-Yield Chain Recap Section */
+    .section-banner.recap { background: var(--recap-soft); border-left: 6px solid var(--recap); }
+    .section-banner.recap .tag { color: var(--recap); }
+
+    .recap-intro-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--recap);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .recap-intro-box h3 {
+      margin: 0 0 6px 0;
+      font-size: 1rem;
+      color: var(--recap);
+    }
+    .recap-intro-box p {
+      margin: 0 0 10px 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .recap-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .recap-bar {
+      flex: 1;
+      min-width: 160px;
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .recap-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--recap);
+      transition: width 0.2s ease;
+    }
+
+    .recap-chap-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 24px 0 12px 0;
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      scroll-margin-top: 120px;
+    }
+    .recap-chap-head h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+    .recap-chap-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .recap-chap-badge.t1 { background: var(--t1); }
+    .recap-chap-badge.t2 { background: var(--t2); }
+    .recap-chap-badge.t3 { background: var(--t3); }
+
+    .recap-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--recap);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      overflow-wrap: break-word;
+      scroll-margin-top: 120px;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .recap-card.done {
+      border-left-color: var(--ans-border);
+    }
+
+    .recap-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .recap-card-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .recap-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--recap-soft);
+      color: var(--recap);
+    }
+    .recap-card h4 {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .recap-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .recap-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--ans-border);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    /* Step Dependency Chain Pipeline */
+    .chain-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0 12px 0;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .chain-step {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .chain-arrow {
+      font-weight: 800;
+      color: var(--recap);
+      font-size: 0.9rem;
+    }
+
+    .recap-blueprint {
+      margin: 8px 0;
+      padding: 10px 13px;
+      background: var(--primary-soft);
+      border-left: 3.5px solid var(--primary);
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .recap-blueprint strong { color: var(--primary); }
+
+    .recap-trap {
+      margin: 8px 0;
+      padding: 8px 12px;
+      background: var(--warn-bg);
+      border-left: 3.5px solid var(--warn-border);
+      border-radius: 6px;
+      font-size: 0.87rem;
+    }
+
+    .ref-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .ref-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--recap-soft);
+      color: var(--recap);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .ref-chip:hover, .ref-chip:active {
+      background: var(--recap);
+      color: #ffffff;
+      border-color: var(--recap);
+    }
+
     /* Formula Sheet Grid */
     .formula-grid {
       display: grid;
@@ -786,6 +1019,24 @@
         padding: 13px 12px;
         scroll-margin-top: 108px;
       }
+      .recap-card {
+        padding: 13px 12px;
+        scroll-margin-top: 108px;
+      }
+      .recap-chap-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        scroll-margin-top: 108px;
+      }
+      .recap-card-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .chain-step {
+        font-size: 0.78rem;
+        padding: 3px 7px;
+      }
       .formula-card ul {
         padding-left: 16px;
       }
@@ -851,6 +1102,7 @@
     <button class="btn btn-pill" data-filter="topic1" onclick="filterTopic('topic1', this)">Topic 1: Vectors &amp; Planes</button>
     <button class="btn btn-pill" data-filter="topic2" onclick="filterTopic('topic2', this)">Topic 2: Space Curves</button>
     <button class="btn btn-pill" data-filter="topic3" onclick="filterTopic('topic3', this)">Topic 3: Integrals</button>
+    <button class="btn btn-pill" data-filter="recap" onclick="filterTopic('recap', this)">Chain Recap</button>
     <button class="btn btn-pill" data-filter="revision" onclick="filterTopic('revision', this)">Formula Sheet</button>
   </nav>
 
@@ -935,6 +1187,15 @@
     </div>
 
     <div class="toc-group">
+      <a class="toc-title" href="#recap">Master Chain Recap (12 Types)</a>
+      <div class="toc-links">
+        <a class="toc-pill" href="#recap-t1">T1 (5 Chains)</a>
+        <a class="toc-pill" href="#recap-t2">T2 (3 Chains)</a>
+        <a class="toc-pill" href="#recap-t3">T3 (4 Chains)</a>
+      </div>
+    </div>
+
+    <div class="toc-group">
       <a class="toc-title" href="#revision">Final Revision Formula Sheet</a>
       <div class="toc-links">
         <a class="toc-pill" href="#rev-vec">Vectors</a>
@@ -958,6 +1219,7 @@
         <span class="stat-badge">8 Repeated Questions Quick-Keyed</span>
         <span class="stat-badge">All Math Symbolically Verified</span>
         <span class="stat-badge">Complete Exam Formula Sheet Included</span>
+        <span class="stat-badge">12 Master Chain Recap Types</span>
         <span class="stat-badge">Mobile-Optimized + Self-Test Mode</span>
       </div>
     </section>
@@ -2045,6 +2307,483 @@
     </div>
 
     <!-- =================================================================== -->
+    <!-- MASTER CHAIN RECAP SECTION (HIGH-YIELD COMBO PROBLEMS) -->
+    <!-- =================================================================== -->
+    <div class="topic-block" data-topic="recap">
+      <div id="recap" class="section-banner recap">
+        <div class="tag">High-Yield Exam Strategy &bull; Do These First</div>
+        <h2>Master Chain Recap: Problems That Cover Other Problems</h2>
+        <p>Each "Master Problem" below chains together the steps of multiple smaller exam questions. Mastering these <strong>12 core types</strong> (5 in Topic 1, 3 in Topic 2, 4 in Topic 3) automatically practices nearly every technique in the entire midterm syllabus.</p>
+      </div>
+
+      <div class="recap-intro-box">
+        <h3>Last-Night Revision Tracker (12 Master Chains)</h3>
+        <p>Tick off each Master Chain as you practice it on paper. Tap any purple question chip to jump straight to its full step-by-step solution.</p>
+        <div class="recap-progress-row">
+          <span id="recapCountText">0 / 12 Mastered</span>
+          <div class="recap-bar"><div class="recap-bar-fill" id="recapBarFill"></div></div>
+          <button type="button" class="btn" style="min-height:30px;padding:3px 10px;font-size:0.78rem;" onclick="resetRecapChecks()">Reset</button>
+        </div>
+      </div>
+
+      <!-- ===================== RECAP: TOPIC 1 (5 CHAINS) ===================== -->
+      <div id="recap-t1" class="recap-chap-head">
+        <h3>Chapter / Topic 1: 3D Vectors, Lines &amp; Planes</h3>
+        <span class="recap-chap-badge t1">5 Master Chains</span>
+      </div>
+
+      <!-- Chain 1.1 -->
+      <article id="recap-1-1" class="recap-card">
+        <div class="recap-card-top">
+          <div class="recap-card-title-wrap">
+            <span class="recap-tag">Chain 1.1 &bull; Geometry &amp; Cross Product</span>
+            <h4>3-Point Plane &amp; Triangle Area Master</h4>
+          </div>
+          <label class="recap-check"><input type="checkbox" data-recap-id="r1-1" onchange="updateRecapProgress()" /> Done</label>
+        </div>
+        <p><strong>Why it is a Master Problem:</strong> Finding the plane through 3 points \(A, B, C\) forces you to build displacement vectors, compute a cross product normal, optionally get area/unit normal, and assemble the point-normal plane equation.</p>
+        <div class="chain-flow">
+          <span class="chain-step">1. \(\overrightarrow{AB}, \overrightarrow{AC}\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">2. \(\mathbf{n} = \overrightarrow{AB}\times\overrightarrow{AC}\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">3. Unit Normal \(\hat{\mathbf{n}}\) / Area \(\frac{1}{2}\|\mathbf{n}\|\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">4. Plane \(a(x-x_0)+b(y-y_0)+c(z-z_0)=0\)</span>
+        </div>
+        <div class="recap-blueprint">
+          <strong>Core Sequence:</strong> Given \(A, B, C\): compute \(\overrightarrow{AB} = B-A\), \(\overrightarrow{AC} = C-A\) &rarr; normal \(\mathbf{n} = \overrightarrow{AB}\times\overrightarrow{AC} = \langle a,b,c\rangle\) &rarr; Parallelogram area \(= \|\mathbf{n}\|\), Triangle area \(= \frac{1}{2}\|\mathbf{n}\|\), Unit normal \(= \frac{\mathbf{n}}{\|\mathbf{n}\|}\) &rarr; Plug \(\mathbf{n}\) and point \(A\) into \(a(x-x_0)+b(y-y_0)+c(z-z_0)=0\).
+        </div>
+        <div class="recap-trap">
+          <strong>Exam Trap:</strong> Always plug the other two points \(B\) and \(C\) into your final plane equation (5-second check). Also remember the minus sign on the \(\mathbf{j}\)-cofactor in the cross product!
+        </div>
+        <div class="ref-row">
+          <span>Automatically Covers:</span>
+          <a class="ref-chip" href="#t1-q3">Q3(b,d,f,g)</a>
+          <a class="ref-chip" href="#t1-q9">Q9 (Parallelogram)</a>
+          <a class="ref-chip" href="#t1-q10">Q10 (Triangle)</a>
+          <a class="ref-chip" href="#t1-q12">Q12 (Unit Normal)</a>
+          <a class="ref-chip" href="#t1-q22">Q22 (3-Pt Plane)</a>
+          <a class="ref-chip" href="#t1-q25">Q25(a,b)</a>
+        </div>
+      </article>
+
+      <!-- Chain 1.2 -->
+      <article id="recap-1-2" class="recap-card">
+        <div class="recap-card-top">
+          <div class="recap-card-title-wrap">
+            <span class="recap-tag">Chain 1.2 &bull; Dot Product &amp; Decomposition</span>
+            <h4>Orthogonal Projection, Scalar Component &amp; Angle Master</h4>
+          </div>
+          <label class="recap-check"><input type="checkbox" data-recap-id="r1-2" onchange="updateRecapProgress()" /> Done</label>
+        </div>
+        <p><strong>Why it is a Master Problem:</strong> Splitting a vector \(\mathbf{q}\) into components parallel and orthogonal to \(\mathbf{p}\) uses every dot-product building block: magnitudes, unit vectors/direction cosines, orthogonality check, and angle between vectors.</p>
+        <div class="chain-flow">
+          <span class="chain-step">1. \(\|\mathbf{q}\|, \|\mathbf{p}\|\) &amp; Dir. Cosines</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">2. \(\mathbf{q}\cdot\mathbf{p}\) (&amp; \(\perp\) / Angle \(\theta\))</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">3. \(\operatorname{comp}_{\mathbf{p}}\mathbf{q}\) &amp; \(\operatorname{proj}_{\mathbf{p}}\mathbf{q}\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">4. \(\mathbf{q}_\perp = \mathbf{q} - \operatorname{proj}_{\mathbf{p}}\mathbf{q}\)</span>
+        </div>
+        <div class="recap-blueprint">
+          <strong>Core Sequence:</strong> \(\cos\theta = \dfrac{\mathbf{q}\cdot\mathbf{p}}{\|\mathbf{q}\|\|\mathbf{p}\|}\) &nbsp;|&nbsp; Scalar comp \(= \dfrac{\mathbf{q}\cdot\mathbf{p}}{\|\mathbf{p}\|}\) &nbsp;|&nbsp; Vector proj \(\operatorname{proj}_{\mathbf{p}}\mathbf{q} = \dfrac{\mathbf{q}\cdot\mathbf{p}}{\|\mathbf{p}\|^2}\mathbf{p}\) &nbsp;|&nbsp; Orthogonal part \(\mathbf{q}_\perp = \mathbf{q} - \operatorname{proj}_{\mathbf{p}}\mathbf{q}\).
+        </div>
+        <div class="recap-trap">
+          <strong>Exam Trap:</strong> Do not swap "along \(\mathbf{p}\)" vs "onto \(\mathbf{q}\)" — the vector you project <em>onto</em> always goes in the denominator (\(\|\mathbf{p}\|^2\)) and multiplies outside. Verify your answer with \(\mathbf{q}_\perp \cdot \mathbf{p} = 0\).
+        </div>
+        <div class="ref-row">
+          <span>Automatically Covers:</span>
+          <a class="ref-chip" href="#t1-q1">Q1 (Scaled Unit)</a>
+          <a class="ref-chip" href="#t1-q2">Q2 (Dir. Cosines)</a>
+          <a class="ref-chip" href="#t1-q3">Q3(a,c)</a>
+          <a class="ref-chip" href="#t1-q7">Q7 (Angle)</a>
+          <a class="ref-chip" href="#t1-q8">Q8 (\(\perp\) Check)</a>
+          <a class="ref-chip" href="#t1-q13">Q13 (Wind/Runway)</a>
+          <a class="ref-chip" href="#t1-q25">Q25(c)</a>
+        </div>
+      </article>
+
+      <!-- Chain 1.3 -->
+      <article id="recap-1-3" class="recap-card">
+        <div class="recap-card-top">
+          <div class="recap-card-title-wrap">
+            <span class="recap-tag">Chain 1.3 &bull; 3D Volume &amp; Coplanarity</span>
+            <h4>Scalar Triple Product, Parallelepiped Volume &amp; Coplanarity Master</h4>
+          </div>
+          <label class="recap-check"><input type="checkbox" data-recap-id="r1-3" onchange="updateRecapProgress()" /> Done</label>
+        </div>
+        <p><strong>Why it is a Master Problem:</strong> One \(3\times 3\) determinant (or \(\mathbf{u}\cdot(\mathbf{v}\times\mathbf{w})\)) simultaneously solves cross-product torque, 3D parallelepiped volume, and the coplanarity test.</p>
+        <div class="chain-flow">
+          <span class="chain-step">1. Cross Product \(\mathbf{v}\times\mathbf{w}\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">2. Scalar Triple \(\mathbf{u}\cdot(\mathbf{v}\times\mathbf{w})\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">3. Volume \(V = |\det|\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">4. Coplanar iff \(V = 0\)</span>
+        </div>
+        <div class="recap-blueprint">
+          <strong>Core Sequence:</strong> If you already found \(\mathbf{v}\times\mathbf{w}\) in an earlier subpart (like Q3b or Q30a), just take the dot product with the third vector instead of re-expanding the \(3\times 3\) determinant! Volume \(= |\mathbf{u}\cdot(\mathbf{v}\times\mathbf{w})|\); Coplanar \(\iff\) value \(= 0\).
+        </div>
+        <div class="recap-trap">
+          <strong>Exam Trap:</strong> Volume is always non-negative — never leave a negative determinant as your final volume; take the absolute value \(|\cdot|\).
+        </div>
+        <div class="ref-row">
+          <span>Automatically Covers:</span>
+          <a class="ref-chip" href="#t1-q3">Q3(b,e)</a>
+          <a class="ref-chip" href="#t1-q5">Q5 (Volume)</a>
+          <a class="ref-chip" href="#t1-q6">Q6 (Coplanar)</a>
+          <a class="ref-chip" href="#t1-q30">Q30(a,b,c)</a>
+        </div>
+      </article>
+
+      <!-- Chain 1.4 -->
+      <article id="recap-1-4" class="recap-card">
+        <div class="recap-card-top">
+          <div class="recap-card-title-wrap">
+            <span class="recap-tag">Chain 1.4 &bull; Ultimate Line + Plane Combo (Ch. 11.6)</span>
+            <h4>Skew Lines &amp; Parallel-Plane Distance Master</h4>
+          </div>
+          <label class="recap-check"><input type="checkbox" data-recap-id="r1-4" onchange="updateRecapProgress()" /> Done</label>
+        </div>
+        <p><strong>Why it is a Master Problem:</strong> This is the single biggest combo problem in Topic 1 — solving Q16 using the Ch. 11.6 method practices line equations, parallel checks, 2-parameter line intersection, cross product, plane construction, AND point-to-plane distance all in one problem!</p>
+        <div class="chain-flow">
+          <span class="chain-step">1. Extract \(Q_1,\mathbf{d}_1\) &amp; \(Q_2,\mathbf{d}_2\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">2. Check \(\mathbf{d}_1 \neq k\mathbf{d}_2\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">3. Show \(L_1(t)=L_2(s)\) inconsistent</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">4. \(\mathbf{n}=\mathbf{d}_1\times\mathbf{d}_2\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">5. Build Plane \(P_2\) at \(Q_2\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">6. Dist(\(Q_1, P_2\))</span>
+        </div>
+        <div class="recap-blueprint">
+          <strong>Ch. 11.6 Unified Distance Rule:</strong><br>
+          &bull; <em>Point to Plane:</em> \(D = \dfrac{|ax_0+by_0+cz_0+d|}{\sqrt{a^2+b^2+c^2}}\) (plane in \(=0\) form).<br>
+          &bull; <em>Parallel Planes (Q20):</em> Set \(y_0=0, z_0=0\) on Plane 1 to get \(P_0\), then find \(\text{Dist}(P_0, \text{Plane 2})\).<br>
+          &bull; <em>Skew Lines (Q16):</em> Put \(t=0\) to get \(Q_1 \in L_1, Q_2 \in L_2\); build \(P_2\) through \(Q_2\) with \(\mathbf{n}=\mathbf{d}_1\times\mathbf{d}_2\); find \(\text{Dist}(Q_1, P_2)\).
+        </div>
+        <div class="recap-trap">
+          <strong>Exam Trap:</strong> Always rename the second line's parameter from \(t\) to \(s\) before testing intersection! Using the same \(t\) for both lines gives a false "skew" result even when the lines actually intersect (compare Q15 vs Q16).
+        </div>
+        <div class="ref-row">
+          <span>Automatically Covers:</span>
+          <a class="ref-chip" href="#t1-q11">Q11 (Line Forms)</a>
+          <a class="ref-chip" href="#t1-q15">Q15 (Intersecting)</a>
+          <a class="ref-chip" href="#t1-q16">Q16 (Skew + Dist)</a>
+          <a class="ref-chip" href="#t1-q17">Q17 (Parallel Lines)</a>
+          <a class="ref-chip" href="#t1-q20">Q20 (Parallel Planes)</a>
+          <a class="ref-chip" href="#t1-q21">Q21 (Pt-Plane Dist)</a>
+          <a class="ref-chip" href="#t1-q28">Q28 (Segment)</a>
+        </div>
+      </article>
+
+      <!-- Chain 1.5 -->
+      <article id="recap-1-5" class="recap-card">
+        <div class="recap-card-top">
+          <div class="recap-card-title-wrap">
+            <span class="recap-tag">Chain 1.5 &bull; Intersections &amp; Special Cases</span>
+            <h4>Plane–Plane Line of Intersection &amp; Line–Plane Collision Master</h4>
+          </div>
+          <label class="recap-check"><input type="checkbox" data-recap-id="r1-5" onchange="updateRecapProgress()" /> Done</label>
+        </div>
+        <p><strong>Why it is a Master Problem:</strong> Combining plane-plane intersection (Q18) with line-plane intersection (Q19, Q26) covers reading normals, parallel/perpendicular/angle tests, free-variable systems, and parametric substitution.</p>
+        <div class="chain-flow">
+          <span class="chain-step">1. Normals \(\mathbf{n}_1, \mathbf{n}_2\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">2. \(\parallel / \perp / \cos\theta\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">3. Line Dir \(\mathbf{v} = \mathbf{n}_1\times\mathbf{n}_2\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">4. Free Variable \(=0 \Rightarrow P_0\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">5. Line-in-Plane Sub (solve \(t\))</span>
+        </div>
+        <div class="recap-blueprint">
+          <strong>3 Outcomes when Substituting Line \(L(t)\) into Plane \(ax+by+cz=d\):</strong><br>
+          1. Unique \(t\) (e.g., Q19: \(t=-4\)) &rarr; Unique intersection point.<br>
+          2. Identity \(8=8\) (e.g., Q26) &rarr; Entire line lies <strong>inside</strong> the plane (infinitely many points).<br>
+          3. Contradiction \(7=1\) (e.g., Ch. 11.6 #30b) &rarr; Line is parallel to plane and <strong>never intersects</strong>.
+        </div>
+        <div class="recap-trap">
+          <strong>Exam Trap:</strong> Remember the Line–Plane test is <em>reversed</em> compared to Plane–Plane: Line \(\parallel\) Plane \(\iff \mathbf{d}\cdot\mathbf{n}=0\); Line \(\perp\) Plane \(\iff \mathbf{d}=k\mathbf{n}\).
+        </div>
+        <div class="ref-row">
+          <span>Automatically Covers:</span>
+          <a class="ref-chip" href="#t1-q14">Q14 (Coord Planes)</a>
+          <a class="ref-chip" href="#t1-q18">Q18 (Plane\(\cap\)Plane)</a>
+          <a class="ref-chip" href="#t1-q19">Q19 (Line\(\cap\)Plane)</a>
+          <a class="ref-chip" href="#t1-q23">Q23 (Parallel Planes)</a>
+          <a class="ref-chip" href="#t1-q26">Q26 (Line in Plane)</a>
+        </div>
+      </article>
+
+      <!-- ===================== RECAP: TOPIC 2 (3 CHAINS) ===================== -->
+      <div id="recap-t2" class="recap-chap-head">
+        <h3>Chapter / Topic 2: Vector-Valued Functions &amp; Space Curves</h3>
+        <span class="recap-chap-badge t2">3 Master Chains</span>
+      </div>
+
+      <!-- Chain 2.1 -->
+      <article id="recap-2-1" class="recap-card">
+        <div class="recap-card-top">
+          <div class="recap-card-title-wrap">
+            <span class="recap-tag">Chain 2.1 &bull; The Complete Space Curve Problem</span>
+            <h4>Full Circular Helix Kinematics, Arc Length &amp; Curvature Master</h4>
+          </div>
+          <label class="recap-check"><input type="checkbox" data-recap-id="r2-1" onchange="updateRecapProgress()" /> Done</label>
+        </div>
+        <p><strong>Why it is a Master Problem:</strong> Topic 2 Q6 is literally the ultimate all-in-one question: every later part feeds directly off the earlier parts (\(\mathbf{r} \to \mathbf{v} \to \mathbf{a} \to \|\mathbf{v}\| \to L \to \kappa\)).</p>
+        <div class="chain-flow">
+          <span class="chain-step">1. \(\mathbf{v} = \mathbf{r}'(t)\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">2. \(\mathbf{a} = \mathbf{r}''(t)\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">3. Speed \(\|\mathbf{r}'(t)\|\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">4. \(L = \int_a^b \|\mathbf{r}'\|\,dt\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">5. \(\mathbf{r}'\times\mathbf{r}''\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">6. \(\kappa = \frac{\|\mathbf{r}'\times\mathbf{r}''\|}{\|\mathbf{r}'\|^3}\)</span>
+        </div>
+        <div class="recap-blueprint">
+          <strong>Helix Verification Shortcuts (Show Full Steps on Exam, Check With These!):</strong><br>
+          For \(\mathbf{r}(t) = \langle a\cos t,\; a\sin t,\; ct \rangle\): Speed \(= \sqrt{a^2+c^2}\) &nbsp;|&nbsp; Arc length on \([0, 2\pi]\) is \(2\pi\sqrt{a^2+c^2}\) &nbsp;|&nbsp; Constant curvature \(\kappa = \dfrac{a}{a^2+c^2}\).
+        </div>
+        <div class="recap-trap">
+          <strong>Exam Trap:</strong> In \(\kappa = \dfrac{\|\mathbf{r}'\times\mathbf{r}''\|}{\|\mathbf{r}'\|^3}\), students frequently forget to cube the denominator (writing \(\|\mathbf{r}'\|\) instead of \(\|\mathbf{r}'\|^3\)). Also always simplify \(\sin^2 t + \cos^2 t = 1\) before integrating!
+        </div>
+        <div class="ref-row">
+          <span>Automatically Covers:</span>
+          <a class="ref-chip" href="#t2-q5">Q5 (VR Arc Length)</a>
+          <a class="ref-chip" href="#t2-q6">Q6(a–e) (Master Helix)</a>
+          <a class="ref-chip" href="#topic2">Skipped Q2 &amp; Q4</a>
+        </div>
+      </article>
+
+      <!-- Chain 2.2 -->
+      <article id="recap-2-2" class="recap-card">
+        <div class="recap-card-top">
+          <div class="recap-card-title-wrap">
+            <span class="recap-tag">Chain 2.2 &bull; Tangent &amp; Reparametrization</span>
+            <h4>Polynomial Curve, Unit Tangent \(\mathbf{T}(t_0)\) &amp; Arc-Length Parametrization Master</h4>
+          </div>
+          <label class="recap-check"><input type="checkbox" data-recap-id="r2-2" onchange="updateRecapProgress()" /> Done</label>
+        </div>
+        <p><strong>Why it is a Master Problem:</strong> Ties together point-specific velocity/acceleration/speed (Q1), normalizing velocity into the unit tangent vector \(\mathbf{T}(t_0)\) (Q3), and reparametrizing by arc length \(s\) (Assignment Q6d).</p>
+        <div class="chain-flow">
+          <span class="chain-step">1. \(\mathbf{r}'(t)\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">2. Plug \(t=t_0\) &amp; find \(\|\mathbf{r}'(t_0)\|\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">3. \(\mathbf{T}(t_0) = \frac{\mathbf{r}'(t_0)}{\|\mathbf{r}'(t_0)\|}\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">4. \(s(t)=\int_{t_0}^t \|\mathbf{r}'(u)\|\,du \Rightarrow t(s) \Rightarrow \mathbf{r}(s)\)</span>
+        </div>
+        <div class="recap-blueprint">
+          <strong>Speed-Up Tip for \(\mathbf{T}(t_0)\):</strong> When asked for \(\mathbf{T}(t_0)\) at a specific number like \(t=1\), differentiate \(\mathbf{r}'(t)\) first, then plug in \(t=1\) <em>before</em> computing the magnitude — never normalize with messy algebra in \(t\) if you only need \(\mathbf{T}(1)\)!
+        </div>
+        <div class="recap-trap">
+          <strong>Exam Trap:</strong> Never plug \(t=1\) into \(\mathbf{r}(t)\) <em>before</em> differentiating (that gives \(\mathbf{0}\)). Differentiate first, substitute second!
+        </div>
+        <div class="ref-row">
+          <span>Automatically Covers:</span>
+          <a class="ref-chip" href="#t2-q1">Q1 (Vel/Acc/Speed)</a>
+          <a class="ref-chip" href="#t2-q3">Q3 (Unit Tangent)</a>
+          <a class="ref-chip" href="#rev-curves">Arc-Length Param (Formula Sheet)</a>
+        </div>
+      </article>
+
+      <!-- Chain 2.3 -->
+      <article id="recap-2-3" class="recap-card">
+        <div class="recap-card-top">
+          <div class="recap-card-title-wrap">
+            <span class="recap-tag">Chain 2.3 &bull; Ch. 12.1 &amp; 12.2 Class Note Essentials</span>
+            <h4>Curve Orientation Sketching, Vector Limits &amp; Initial Value Problem (IVP) Master</h4>
+          </div>
+          <label class="recap-check"><input type="checkbox" data-recap-id="r2-3" onchange="updateRecapProgress()" /> Done</label>
+        </div>
+        <p><strong>Why it is a Master Problem:</strong> Even though the question bank focuses on arc length/curvature, Ch. 12.1–12.2 lecture slides emphasize sketching 3D curves with orientation arrows and recovering \(\mathbf{r}(t)\) from \(\mathbf{r}'(t)\) and \(\mathbf{r}(t_0)\).</p>
+        <div class="chain-flow">
+          <span class="chain-step">1. Eliminate \(t\) (\(x^2+y^2=a^2\))</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">2. Plot \(t=0, \frac{\pi}{2}, \pi\) + Arrows</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">3. \(\mathbf{r}(t) = \int \mathbf{r}'(t)\,dt + \mathbf{C}\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">4. Plug \(\mathbf{r}(t_0)\) &rarr; Solve \(\mathbf{C}\)</span>
+        </div>
+        <div class="recap-blueprint">
+          <strong>IVP 3-Step Formula:</strong> Given \(\mathbf{r}'(t)\) and \(\mathbf{r}(t_0)\): integrate each component and add a <strong>vector constant</strong> \(\mathbf{C} = \langle C_1, C_2, C_3 \rangle\), substitute \(t = t_0\) to find \(\mathbf{C} = \mathbf{r}(t_0) - \mathbf{F}(t_0)\), then add \(\mathbf{C}\) back into \(\mathbf{r}(t)\).
+        </div>
+        <div class="recap-trap">
+          <strong>Exam Trap:</strong> When substituting \(t=0\) in an IVP, do <strong>not</strong> assume every term becomes \(0\)! Remember \(e^0 = 1\) and \(\cos(0) = 1\). Also never write a scalar \(+C\) instead of a vector \(+\mathbf{C}\).
+        </div>
+        <div class="ref-row">
+          <span>Covers Lecture Slides:</span>
+          <a class="ref-chip" href="#rev-curves">Ch. 12.1 &amp; 12.2 Formulas</a>
+          <a class="ref-chip" href="#t2-q6">Helix Sketch Pattern (Q6)</a>
+        </div>
+      </article>
+
+      <!-- ===================== RECAP: TOPIC 3 (4 CHAINS) ===================== -->
+      <div id="recap-t3" class="recap-chap-head">
+        <h3>Chapter / Topic 3: Double &amp; Triple Integrals + Applications</h3>
+        <span class="recap-chap-badge t3">4 Master Chains</span>
+      </div>
+
+      <!-- Chain 3.1 -->
+      <article id="recap-3-1" class="recap-card">
+        <div class="recap-card-top">
+          <div class="recap-card-title-wrap">
+            <span class="recap-tag">Chain 3.1 &bull; Nonrectangular Regions (Ch. 14.2)</span>
+            <h4>Region Sketching, Type I vs. Type II Selection, Splitting &amp; Area/Volume Master</h4>
+          </div>
+          <label class="recap-check"><input type="checkbox" data-recap-id="r3-1" onchange="updateRecapProgress()" /> Done</label>
+        </div>
+        <p><strong>Why it is a Master Problem:</strong> Every nonrectangular double integral lives or dies on the setup. Practicing Q3 (Type II avoids splitting), Q5 (must split into \(R_1+R_2\)), and Q6 (curve-to-curve volume) covers the entire geometry of Ch. 14.2.</p>
+        <div class="chain-flow">
+          <span class="chain-step">1. Solve Intersections</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">2. Sketch \(R\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">3. Pick Type I (\(dy\,dx\)) or Type II (\(dx\,dy\))</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">4. Area (\(1\)) or Vol (\(f(x,y)\))</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">5. Inside-Out Evaluation</span>
+        </div>
+        <div class="recap-blueprint">
+          <strong>Decision Rule:</strong> Draw a vertical arrow through \(R\): if it always enters one bottom curve and exits one top curve, use <strong>Type I</strong> (\(dy\,dx\)). If the bottom/top curve switches (like Q3), draw a horizontal arrow: if it always goes from one left curve to one right curve, use <strong>Type II</strong> (\(dx\,dy\)). If an inner integral like \(\int e^{x^2}dx\) is impossible, sketch \(R\) and <strong>reverse the order</strong>!
+        </div>
+        <div class="recap-trap">
+          <strong>Exam Trap:</strong> Outer limits MUST always be pure numbers (constants), never variables! And in Q6 (\(y^2 = 4x\)), take the positive root \(y = +2\sqrt{x}\) because \(R\) is in the first quadrant.
+        </div>
+        <div class="ref-row">
+          <span>Automatically Covers:</span>
+          <a class="ref-chip" href="#t3-q3">Q3 (Type II Area)</a>
+          <a class="ref-chip" href="#t3-q4">Q4 (Plane Volume)</a>
+          <a class="ref-chip" href="#t3-q5">Q5 (Split Region)</a>
+          <a class="ref-chip" href="#t3-q6">Q6 (Parabolic Volume)</a>
+        </div>
+      </article>
+
+      <!-- Chain 3.2 -->
+      <article id="recap-3-2" class="recap-card">
+        <div class="recap-card-top">
+          <div class="recap-card-title-wrap">
+            <span class="recap-tag">Chain 3.2 &bull; Integration Techniques Inside Multiple Integrals</span>
+            <h4>Iterated \(u\)-Substitution, Separable Exponentials &amp; Circular-Domain Volume Master</h4>
+          </div>
+          <label class="recap-check"><input type="checkbox" data-recap-id="r3-2" onchange="updateRecapProgress()" /> Done</label>
+        </div>
+        <p><strong>Why it is a Master Problem:</strong> These are the integration-heavy problems where students lose marks on algebra or calculus techniques rather than limits: nested \(u\)-sub (Q1, Q2, Q8), factoring separable variables (Q19), and circular domains \(x^2+y^2\le R^2\) (Q13).</p>
+        <div class="chain-flow">
+          <span class="chain-step">1. Hold Outer Var Constant</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">2. Spot \(u\)-Sub / Separate \(g(x)h(y)\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">3. Update Limits for \(u\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">4. Semicircle / Trig / Polar Check</span>
+        </div>
+        <div class="recap-blueprint">
+          <strong>3 High-Speed Patterns:</strong><br>
+          1. <em>Nested \(u\)-sub:</em> Q1 (\(u = x^2+y^2+1\)), Q2 (\(u = y^3\)), Q8 (\(u = x^2\)).<br>
+          2. <em>Separable rectangle:</em> \(\int_a^b\int_c^d g(x)h(y)\,dy\,dx = \left(\int_a^b g(x)\,dx\right)\left(\int_c^d h(y)\,dy\right)\) (saves huge time in Q10 &amp; Q19!).<br>
+          3. <em>Circle \(x^2+y^2\le R^2\):</em> Bounds \(y\in[-\sqrt{R^2-x^2},\sqrt{R^2-x^2}]\), use \(\int_{-R}^R \sqrt{R^2-x^2}\,dx = \frac{1}{2}\pi R^2\) and verify with polar \(dA=r\,dr\,d\theta\).
+        </div>
+        <div class="recap-trap">
+          <strong>Exam Trap:</strong> When changing variables to \(u\), either convert the limits to \(u\)-limits immediately OR substitute back to \(x/y\) before plugging in the original limits — never mix \(x\)-limits with a \(u\)-expression!
+        </div>
+        <div class="ref-row">
+          <span>Automatically Covers:</span>
+          <a class="ref-chip" href="#t3-q1">Q1 (Double \(u\)-Sub)</a>
+          <a class="ref-chip" href="#t3-q2">Q2 (\(e^{y^3}\))</a>
+          <a class="ref-chip" href="#t3-q8">Q8 (Triple \(u\)-Sub)</a>
+          <a class="ref-chip" href="#t3-q13">Q13 (Circle Terrain)</a>
+          <a class="ref-chip" href="#t3-q19">Q19 (Signal Energy)</a>
+        </div>
+      </article>
+
+      <!-- Chain 3.3 -->
+      <article id="recap-3-3" class="recap-card">
+        <div class="recap-card-top">
+          <div class="recap-card-title-wrap">
+            <span class="recap-tag">Chain 3.3 &bull; Triple Integrals &amp; Physics</span>
+            <h4>3D Mass, Moments &amp; Center of Mass Master (Plus Dependent-Bound Ordering)</h4>
+          </div>
+          <label class="recap-check"><input type="checkbox" data-recap-id="r3-3" onchange="updateRecapProgress()" /> Done</label>
+        </div>
+        <p><strong>Why it is a Master Problem:</strong> Computing a 3D center of mass (Q18) requires evaluating <strong>four</strong> triple integrals (Mass \(M\) + Moments \(M_{yz}, M_{xz}, M_{xy}\)) — making every single-integral mass/load/box problem (Q7, Q9–Q11, Q15–Q17) feel effortless by comparison.</p>
+        <div class="chain-flow">
+          <span class="chain-step">1. Order Bounds (Var Inside &rarr; Const Outside)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">2. Mass \(M = \iiint \rho\,dV\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">3. \(M_{yz}, M_{xz}, M_{xy}\) (+ Symmetry!)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">4. \((\bar{x},\bar{y},\bar{z}) = \left(\frac{M_{yz}}{M}, \frac{M_{xz}}{M}, \frac{M_{xy}}{M}\right)\)</span>
+        </div>
+        <div class="recap-blueprint">
+          <strong>Symmetry Time-Saver:</strong> If the solid and density \(\rho(x,y,z)\) remain unchanged when you swap \(x\) and \(y\) (as in Q18: \(\rho = x+y+2z\) on \([0,1]^3\)), state <em>"By symmetry, \(M_{xz} = M_{yz}\)"</em> to cut one full triple integral cleanly!
+        </div>
+        <div class="recap-trap">
+          <strong>Exam Trap:</strong> For triple integrals with variable bounds (like Ch. 14.5 #48 or Assignment 5b: \(0\le z\le 1,\; z\le y\le 2,\; 0\le x\le yz\)), always place the variable whose bounds depend on TWO others (\(x\)) on the innermost integral, the 1-variable bound (\(y\)) in the middle, and the constants (\(z\)) on the outside!
+        </div>
+        <div class="ref-row">
+          <span>Automatically Covers:</span>
+          <a class="ref-chip" href="#t3-q7">Q7</a>
+          <a class="ref-chip" href="#t3-q9">Q9</a>
+          <a class="ref-chip" href="#t3-q10">Q10</a>
+          <a class="ref-chip" href="#t3-q15">Q15 (CT Mass)</a>
+          <a class="ref-chip" href="#t3-q17">Q17 (Data Load)</a>
+          <a class="ref-chip" href="#t3-q18">Q18 (Center of Mass)</a>
+        </div>
+      </article>
+
+      <!-- Chain 3.4 -->
+      <article id="recap-3-4" class="recap-card">
+        <div class="recap-card-top">
+          <div class="recap-card-title-wrap">
+            <span class="recap-tag">Chain 3.4 &bull; Applied CS / Engineering Integrals</span>
+            <h4>Total Quantity, Average Value &amp; Joint PDF Verification Master</h4>
+          </div>
+          <label class="recap-check"><input type="checkbox" data-recap-id="r3-4" onchange="updateRecapProgress()" /> Done</label>
+        </div>
+        <p><strong>Why it is a Master Problem:</strong> Quick, high-scoring applied CS questions (image brightness, average pixel intensity, and machine-learning joint PDF verification) all share the same rectangular double-integral engine with one extra final check.</p>
+        <div class="chain-flow">
+          <span class="chain-step">1. Total \(= \iint_R f(x,y)\,dA\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">2. Average \(= \frac{\text{Total}}{\text{Area}(R)}\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">3. Valid PDF \(\iff f\ge 0\) &amp; Total \(= 1\)</span>
+        </div>
+        <div class="recap-blueprint">
+          <strong>3-in-1 Check:</strong><br>
+          &bull; <em>Total Brightness (Q12):</em> Just compute \(\iint_R I(x,y)\,dA\).<br>
+          &bull; <em>Average Intensity (Q14):</em> Compute \(\iint_R I(x,y)\,dA\) and <strong>divide by \(\text{Area}(R)\)</strong>.<br>
+          &bull; <em>Joint PDF Check (Q20):</em> State (1) \(f(x,y)\ge 0\) on \(R\), and (2) check whether \(\iint_R f(x,y)\,dA = 1\) (in Q20 it equals \(\frac{3}{2} \neq 1\), so NOT valid!).
+        </div>
+        <div class="recap-trap">
+          <strong>Exam Trap:</strong> For Average Value (Q14), students often compute \(\frac{32}{3}\) and stop without dividing by \(\text{Area}(R) = 4\) to get \(\frac{8}{3}\). For Joint PDF (Q20), never forget to mention the non-negativity condition \(f(x,y) \ge 0\).
+        </div>
+        <div class="ref-row">
+          <span>Automatically Covers:</span>
+          <a class="ref-chip" href="#t3-q12">Q12 (Brightness)</a>
+          <a class="ref-chip" href="#t3-q14">Q14 (Avg Intensity)</a>
+          <a class="ref-chip" href="#t3-q20">Q20 (Joint PDF)</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- =================================================================== -->
     <!-- FINAL FORMULA & EQUATION REVISION SHEET -->
     <!-- =================================================================== -->
     <div class="topic-block" data-topic="revision">
@@ -2217,8 +2956,8 @@
     }
   }
 
-  // Close drawer and ensure target topic is visible when tapping any TOC link
-  document.querySelectorAll('#tocContainer a').forEach(link => {
+  // Close drawer and ensure target topic is visible when tapping any TOC link or Recap jump chip
+  document.querySelectorAll('#tocContainer a, .ref-chip').forEach(link => {
     link.addEventListener('click', () => {
       const href = link.getAttribute('href');
       if (href && href.startsWith('#')) {
@@ -2323,6 +3062,47 @@
     const fab = document.getElementById('fabTop');
     if (fab) fab.classList.toggle('visible', scrollTop > 320);
   }, { passive: true });
+
+
+  // Master Chain Recap Checklist Persistence
+  function updateRecapProgress() {
+    const boxes = document.querySelectorAll('.recap-check input[type="checkbox"]');
+    const state = {};
+    let doneCount = 0;
+    boxes.forEach(cb => {
+      const id = cb.dataset.recapId;
+      state[id] = cb.checked;
+      const card = cb.closest('.recap-card');
+      if (card) card.classList.toggle('done', cb.checked);
+      if (cb.checked) doneCount++;
+    });
+    const total = boxes.length || 12;
+    const txt = document.getElementById('recapCountText');
+    const bar = document.getElementById('recapBarFill');
+    if (txt) txt.textContent = `${doneCount} / ${total} Mastered`;
+    if (bar) bar.style.width = `${(doneCount / total) * 100}%`;
+    try { localStorage.setItem('math2201-recap-checks', JSON.stringify(state)); } catch(e) {}
+  }
+
+  function resetRecapChecks() {
+    document.querySelectorAll('.recap-check input[type="checkbox"]').forEach(cb => {
+      cb.checked = false;
+    });
+    updateRecapProgress();
+  }
+
+  (function restoreRecapChecks() {
+    try {
+      const raw = localStorage.getItem('math2201-recap-checks');
+      if (raw) {
+        const state = JSON.parse(raw);
+        document.querySelectorAll('.recap-check input[type="checkbox"]').forEach(cb => {
+          if (state[cb.dataset.recapId]) cb.checked = true;
+        });
+      }
+    } catch(e) {}
+    updateRecapProgress();
+  })();
 
   // Escape key closes mobile drawer
   document.addEventListener('keydown', (e) => {
