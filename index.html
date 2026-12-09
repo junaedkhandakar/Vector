@@ -468,10 +468,12 @@
       font-weight: 700;
       cursor: pointer;
     }
-    body.quiz-mode .q-card:not(.revealed) .sol-body {
+    body.quiz-mode .q-card:not(.revealed) .sol-body,
+    body.quiz-mode .recap-card:not(.revealed) .sol-body {
       display: none;
     }
-    body.quiz-mode .q-card:not(.revealed) .sol-reveal-btn {
+    body.quiz-mode .q-card:not(.revealed) .sol-reveal-btn,
+    body.quiz-mode .recap-card:not(.revealed) .sol-reveal-btn {
       display: block;
     }
 
@@ -770,6 +772,23 @@
       font-size: 0.9rem;
     }
 
+    .recap-problem-box {
+      margin: 8px 0 12px 0;
+      padding: 11px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .recap-problem-box strong { color: var(--text); }
+    .recap-problem-box ol {
+      margin: 6px 0 0 0;
+      padding-left: 20px;
+    }
+    .recap-problem-box li { margin-bottom: 4px; }
+
     .recap-blueprint {
       margin: 8px 0;
       padding: 10px 13px;
@@ -1060,7 +1079,7 @@
 
     @media print {
       .topbar, .sidebar, .drawer-backdrop, .fab-top, .sol-reveal-btn { display: none !important; }
-      body.quiz-mode .q-card .sol-body { display: block !important; }
+      body.quiz-mode .q-card .sol-body, body.quiz-mode .recap-card .sol-body { display: block !important; }
       .layout { display: block; padding: 0; max-width: 100%; }
       .q-card, .formula-card, .section-banner {
         box-shadow: none;
@@ -1102,7 +1121,7 @@
     <button class="btn btn-pill" data-filter="topic1" onclick="filterTopic('topic1', this)">Topic 1: Vectors &amp; Planes</button>
     <button class="btn btn-pill" data-filter="topic2" onclick="filterTopic('topic2', this)">Topic 2: Space Curves</button>
     <button class="btn btn-pill" data-filter="topic3" onclick="filterTopic('topic3', this)">Topic 3: Integrals</button>
-    <button class="btn btn-pill" data-filter="recap" onclick="filterTopic('recap', this)">Chain Recap</button>
+    <button class="btn btn-pill" data-filter="recap" onclick="filterTopic('recap', this)">Master Recap (Full Maths)</button>
     <button class="btn btn-pill" data-filter="revision" onclick="filterTopic('revision', this)">Formula Sheet</button>
   </nav>
 
@@ -1187,11 +1206,21 @@
     </div>
 
     <div class="toc-group">
-      <a class="toc-title" href="#recap">Master Chain Recap (12 Types)</a>
+      <a class="toc-title" href="#recap">Master Worked Recap (13 Full Maths)</a>
       <div class="toc-links">
-        <a class="toc-pill" href="#recap-t1">T1 (5 Chains)</a>
-        <a class="toc-pill" href="#recap-t2">T2 (3 Chains)</a>
-        <a class="toc-pill" href="#recap-t3">T3 (4 Chains)</a>
+        <a class="toc-pill" href="#recap-1-1">M1.1</a>
+        <a class="toc-pill" href="#recap-1-2">M1.2</a>
+        <a class="toc-pill" href="#recap-1-3">M1.3</a>
+        <a class="toc-pill" href="#recap-1-4">M1.4</a>
+        <a class="toc-pill" href="#recap-1-5">M1.5</a>
+        <a class="toc-pill" href="#recap-2-1">M2.1</a>
+        <a class="toc-pill" href="#recap-2-2">M2.2</a>
+        <a class="toc-pill" href="#recap-2-3">M2.3</a>
+        <a class="toc-pill" href="#recap-3-1">M3.1</a>
+        <a class="toc-pill" href="#recap-3-2">M3.2</a>
+        <a class="toc-pill" href="#recap-3-3">M3.3</a>
+        <a class="toc-pill" href="#recap-3-4">M3.4</a>
+        <a class="toc-pill" href="#recap-3-5">M3.5</a>
       </div>
     </div>
 
@@ -1219,7 +1248,7 @@
         <span class="stat-badge">8 Repeated Questions Quick-Keyed</span>
         <span class="stat-badge">All Math Symbolically Verified</span>
         <span class="stat-badge">Complete Exam Formula Sheet Included</span>
-        <span class="stat-badge">12 Master Chain Recap Types</span>
+        <span class="stat-badge">13 Full Worked Master Recap Maths</span>
         <span class="stat-badge">Mobile-Optimized + Self-Test Mode</span>
       </div>
     </section>
@@ -2307,478 +2336,834 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- MASTER CHAIN RECAP SECTION (HIGH-YIELD COMBO PROBLEMS) -->
+    <!-- MASTER WORKED RECAP SECTION (13 FULL STEP-BY-STEP MEGA-PROBLEMS) -->
     <!-- =================================================================== -->
     <div class="topic-block" data-topic="recap">
       <div id="recap" class="section-banner recap">
-        <div class="tag">High-Yield Exam Strategy &bull; Do These First</div>
-        <h2>Master Chain Recap: Problems That Cover Other Problems</h2>
-        <p>Each "Master Problem" below chains together the steps of multiple smaller exam questions. Mastering these <strong>12 core types</strong> (5 in Topic 1, 3 in Topic 2, 4 in Topic 3) automatically practices nearly every technique in the entire midterm syllabus.</p>
+        <div class="tag">Exam Master Recap &bull; Full Step-by-Step Worked Maths</div>
+        <h2>Master Recap: 13 Complete Worked Maths Covering the Entire Midterm</h2>
+        <p>Every problem below is a <strong>full, self-contained university-style worked math</strong> that chains together the exact steps of multiple smaller questions. Practice these 13 full problems on paper (5 in Topic 1, 3 in Topic 2, 5 in Topic 3) and you will have practiced <strong>every single calculation method</strong> on the exam.</p>
       </div>
 
       <div class="recap-intro-box">
-        <h3>Last-Night Revision Tracker (12 Master Chains)</h3>
-        <p>Tick off each Master Chain as you practice it on paper. Tap any purple question chip to jump straight to its full step-by-step solution.</p>
+        <h3>Exam-Night Practice Tracker (13 Full Worked Maths)</h3>
+        <p>Solve each problem step-by-step on paper (you can tap the <strong>Self-Test</strong> button at the top to hide the worked solutions while solving, then tap to reveal and verify every line).</p>
         <div class="recap-progress-row">
-          <span id="recapCountText">0 / 12 Mastered</span>
+          <span id="recapCountText">0 / 13 Mastered</span>
           <div class="recap-bar"><div class="recap-bar-fill" id="recapBarFill"></div></div>
           <button type="button" class="btn" style="min-height:30px;padding:3px 10px;font-size:0.78rem;" onclick="resetRecapChecks()">Reset</button>
         </div>
       </div>
 
-      <!-- ===================== RECAP: TOPIC 1 (5 CHAINS) ===================== -->
+      <!-- =============================================================== -->
+      <!-- RECAP CHAPTER 1 (5 COMPLETE WORKED MEGA-PROBLEMS) -->
+      <!-- =============================================================== -->
       <div id="recap-t1" class="recap-chap-head">
-        <h3>Chapter / Topic 1: 3D Vectors, Lines &amp; Planes</h3>
-        <span class="recap-chap-badge t1">5 Master Chains</span>
+        <h3>Topic 1: 3D Vectors, Lines &amp; Planes — 5 Full Worked Master Maths</h3>
+        <span class="recap-chap-badge t1">5 Full Maths</span>
       </div>
 
-      <!-- Chain 1.1 -->
+      <!-- MASTER MATH 1.1 -->
       <article id="recap-1-1" class="recap-card">
         <div class="recap-card-top">
           <div class="recap-card-title-wrap">
-            <span class="recap-tag">Chain 1.1 &bull; Geometry &amp; Cross Product</span>
-            <h4>3-Point Plane &amp; Triangle Area Master</h4>
+            <span class="recap-tag">Master Math 1.1 &bull; Covers Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q12, Q13, Q22, Q24, Q25, Q29, Q30</span>
+            <h4>Complete Vector Algebra, Projection, Cross/Triple Product &amp; 3-Point Plane</h4>
           </div>
           <label class="recap-check"><input type="checkbox" data-recap-id="r1-1" onchange="updateRecapProgress()" /> Done</label>
         </div>
-        <p><strong>Why it is a Master Problem:</strong> Finding the plane through 3 points \(A, B, C\) forces you to build displacement vectors, compute a cross product normal, optionally get area/unit normal, and assemble the point-normal plane equation.</p>
+
         <div class="chain-flow">
-          <span class="chain-step">1. \(\overrightarrow{AB}, \overrightarrow{AC}\)</span>
+          <span class="chain-step">Unit Vector &amp; Dir. Cosines</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">2. \(\mathbf{n} = \overrightarrow{AB}\times\overrightarrow{AC}\)</span>
+          <span class="chain-step">Dot Product &amp; Angle</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">3. Unit Normal \(\hat{\mathbf{n}}\) / Area \(\frac{1}{2}\|\mathbf{n}\|\)</span>
+          <span class="chain-step">Proj &amp; Orthog. Comp</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">4. Plane \(a(x-x_0)+b(y-y_0)+c(z-z_0)=0\)</span>
+          <span class="chain-step">Cross Product &amp; Area</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">Triple Product &amp; Coplanar</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">Planes</span>
         </div>
-        <div class="recap-blueprint">
-          <strong>Core Sequence:</strong> Given \(A, B, C\): compute \(\overrightarrow{AB} = B-A\), \(\overrightarrow{AC} = C-A\) &rarr; normal \(\mathbf{n} = \overrightarrow{AB}\times\overrightarrow{AC} = \langle a,b,c\rangle\) &rarr; Parallelogram area \(= \|\mathbf{n}\|\), Triangle area \(= \frac{1}{2}\|\mathbf{n}\|\), Unit normal \(= \frac{\mathbf{n}}{\|\mathbf{n}\|}\) &rarr; Plug \(\mathbf{n}\) and point \(A\) into \(a(x-x_0)+b(y-y_0)+c(z-z_0)=0\).
+
+        <div class="recap-problem-box">
+          <strong>Problem:</strong> Given \(A(3,-1,1),\; B(2,1,-1),\; C(1,0,-2)\) with position vectors \(\mathbf{q}=\overrightarrow{OA},\; \mathbf{p}=\overrightarrow{OB},\; \mathbf{w}=\overrightarrow{OC}\). Find:
+          <ol type="a">
+            <li>A vector of length \(5\) units along \(\overrightarrow{AB}\), and the direction cosines of \(\mathbf{q}\).</li>
+            <li>The angle between \(\mathbf{q}\) and \(\mathbf{w}\), and show whether \(\mathbf{q}\) and \(\mathbf{w}\) are perpendicular.</li>
+            <li>The scalar component \(\operatorname{comp}_{\mathbf{p}}\mathbf{q}\), vector projection \(\operatorname{proj}_{\mathbf{p}}\mathbf{q}\), and vector component of \(\mathbf{q}\) orthogonal to \(\mathbf{p}\).</li>
+            <li>A vector orthogonal to both \(\mathbf{p}\) and \(\mathbf{w}\) (plus its unit normal), and the area of \(\triangle ABC\).</li>
+            <li>The volume of the parallelepiped with adjacent edges \(\mathbf{q}, \mathbf{p}, \mathbf{w}\), and whether they are coplanar.</li>
+            <li>The equation of (i) the plane passing through \(A, B, C\), and (ii) the plane through \(C\) with normal \(\overrightarrow{AB}\).</li>
+          </ol>
         </div>
-        <div class="recap-trap">
-          <strong>Exam Trap:</strong> Always plug the other two points \(B\) and \(C\) into your final plane equation (5-second check). Also remember the minus sign on the \(\mathbf{j}\)-cofactor in the cross product!
-        </div>
-        <div class="ref-row">
-          <span>Automatically Covers:</span>
-          <a class="ref-chip" href="#t1-q3">Q3(b,d,f,g)</a>
-          <a class="ref-chip" href="#t1-q9">Q9 (Parallelogram)</a>
-          <a class="ref-chip" href="#t1-q10">Q10 (Triangle)</a>
-          <a class="ref-chip" href="#t1-q12">Q12 (Unit Normal)</a>
-          <a class="ref-chip" href="#t1-q22">Q22 (3-Pt Plane)</a>
-          <a class="ref-chip" href="#t1-q25">Q25(a,b)</a>
+
+        <div class="sol-body">
+          <span class="sol-label">Full Step-by-Step Solution</span>
+          <p><strong>Given Position Vectors:</strong> \(\mathbf{q} = \langle 3,-1,1 \rangle\), \(\mathbf{p} = \langle 2,1,-1 \rangle\), \(\mathbf{w} = \langle 1,0,-2 \rangle\).</p>
+
+          <div class="subpart">
+            <h4>(a) Vector of length \(5\) along \(\overrightarrow{AB}\) &amp; Direction Cosines of \(\mathbf{q}\)</h4>
+            <p><strong>1. Direction vector &amp; magnitude of \(\overrightarrow{AB}\):</strong></p>
+            $$\overrightarrow{AB} = B - A = \langle 2-3,\; 1-(-1),\; -1-1 \rangle = \langle -1, 2, -2 \rangle$$
+            $$\|\overrightarrow{AB}\| = \sqrt{(-1)^2 + 2^2 + (-2)^2} = \sqrt{1 + 4 + 4} = \sqrt{9} = 3$$
+            $$\text{Unit vector } \mathbf{u} = \frac{\overrightarrow{AB}}{\|\overrightarrow{AB}\|} = \left\langle -\frac{1}{3},\; \frac{2}{3},\; -\frac{2}{3} \right\rangle \implies \mathbf{v} = 5\mathbf{u} = \left\langle -\frac{5}{3},\; \frac{10}{3},\; -\frac{10}{3} \right\rangle$$
+            <p><strong>2. Direction cosines of \(\mathbf{q} = \langle 3,-1,1 \rangle\):</strong></p>
+            $$\|\mathbf{q}\| = \sqrt{3^2 + (-1)^2 + 1^2} = \sqrt{9 + 1 + 1} = \sqrt{11}$$
+            $$\cos\alpha = \frac{3}{\sqrt{11}}, \qquad \cos\beta = -\frac{1}{\sqrt{11}}, \qquad \cos\gamma = \frac{1}{\sqrt{11}} \qquad \left(\text{Check: }\frac{9+1+1}{11}=1\ \checkmark\right)$$
+          </div>
+
+          <div class="subpart">
+            <h4>(b) Angle between \(\mathbf{q}\) and \(\mathbf{w}\) &amp; Perpendicularity Check</h4>
+            $$\mathbf{q}\cdot\mathbf{w} = (3)(1) + (-1)(0) + (1)(-2) = 3 + 0 - 2 = 1$$
+            <p>Since \(\mathbf{q}\cdot\mathbf{w} = 1 \neq 0\), the vectors \(\mathbf{q}\) and \(\mathbf{w}\) are <strong>not perpendicular</strong>.</p>
+            $$\|\mathbf{q}\| = \sqrt{11}, \qquad \|\mathbf{w}\| = \sqrt{1^2 + 0^2 + (-2)^2} = \sqrt{5}$$
+            $$\cos\theta = \frac{\mathbf{q}\cdot\mathbf{w}}{\|\mathbf{q}\|\|\mathbf{w}\|} = \frac{1}{\sqrt{11}\sqrt{5}} = \frac{1}{\sqrt{55}} \implies \theta = \cos^{-1}\!\left(\frac{1}{\sqrt{55}}\right) \approx 82.25^\circ$$
+          </div>
+
+          <div class="subpart">
+            <h4>(c) Scalar Component, Vector Projection &amp; Orthogonal Component of \(\mathbf{q}\) on \(\mathbf{p}\)</h4>
+            $$\mathbf{q}\cdot\mathbf{p} = (3)(2) + (-1)(1) + (1)(-1) = 6 - 1 - 1 = 4$$
+            $$\|\mathbf{p}\| = \sqrt{2^2 + 1^2 + (-1)^2} = \sqrt{6} \implies \|\mathbf{p}\|^2 = 6$$
+            <p><strong>1. Scalar component along \(\mathbf{p}\):</strong> \(\operatorname{comp}_{\mathbf{p}}\mathbf{q} = \dfrac{\mathbf{q}\cdot\mathbf{p}}{\|\mathbf{p}\|} = \dfrac{4}{\sqrt{6}} = \dfrac{2\sqrt{6}}{3}\).</p>
+            <p><strong>2. Vector projection along \(\mathbf{p}\):</strong></p>
+            $$\operatorname{proj}_{\mathbf{p}}\mathbf{q} = \frac{\mathbf{q}\cdot\mathbf{p}}{\|\mathbf{p}\|^2}\,\mathbf{p} = \frac{4}{6}\langle 2,1,-1 \rangle = \frac{2}{3}\langle 2,1,-1 \rangle = \left\langle \frac{4}{3},\; \frac{2}{3},\; -\frac{2}{3} \right\rangle$$
+            <p><strong>3. Vector component orthogonal to \(\mathbf{p}\):</strong></p>
+            $$\mathbf{q}_{\perp} = \mathbf{q} - \operatorname{proj}_{\mathbf{p}}\mathbf{q} = \langle 3,-1,1 \rangle - \left\langle \frac{4}{3},\; \frac{2}{3},\; -\frac{2}{3} \right\rangle = \left\langle \frac{5}{3},\; -\frac{5}{3},\; \frac{5}{3} \right\rangle$$
+            <p><small>Verification: \(\mathbf{q}_{\perp}\cdot\mathbf{p} = \frac{10}{3} - \frac{5}{3} - \frac{5}{3} = 0\ \checkmark\).</small></p>
+          </div>
+
+          <div class="subpart">
+            <h4>(d) Orthogonal Vector, Unit Normal &amp; Area of \(\triangle ABC\)</h4>
+            <p><strong>1. Vector orthogonal to \(\mathbf{p}\) and \(\mathbf{w}\):</strong></p>
+            $$\mathbf{p}\times\mathbf{w} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 2 & 1 & -1 \\ 1 & 0 & -2 \end{vmatrix} = \big((1)(-2)-(-1)(0)\big)\mathbf{i} - \big((2)(-2)-(-1)(1)\big)\mathbf{j} + \big((2)(0)-(1)(1)\big)\mathbf{k}$$
+            $$= -2\mathbf{i} + 3\mathbf{j} - \mathbf{k} = \langle -2, 3, -1 \rangle$$
+            $$\|\mathbf{p}\times\mathbf{w}\| = \sqrt{(-2)^2 + 3^2 + (-1)^2} = \sqrt{14} \implies \text{Unit normal } \hat{\mathbf{u}} = \left\langle -\frac{2}{\sqrt{14}},\; \frac{3}{\sqrt{14}},\; -\frac{1}{\sqrt{14}} \right\rangle$$
+            <p><strong>2. Area of \(\triangle ABC\):</strong> We already have \(\overrightarrow{AB} = \langle -1,2,-2 \rangle\). Compute \(\overrightarrow{AC} = C - A = \langle 1-3,\; 0-(-1),\; -2-1 \rangle = \langle -2, 1, -3 \rangle\):</p>
+            $$\overrightarrow{AB}\times\overrightarrow{AC} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ -1 & 2 & -2 \\ -2 & 1 & -3 \end{vmatrix} = (-6+2)\mathbf{i} - (3-4)\mathbf{j} + (-1+4)\mathbf{k} = \langle -4, 1, 3 \rangle$$
+            $$\text{Area}(\triangle ABC) = \frac{1}{2}\|\overrightarrow{AB}\times\overrightarrow{AC}\| = \frac{1}{2}\sqrt{(-4)^2 + 1^2 + 3^2} = \frac{\sqrt{26}}{2}\text{ sq. units}$$
+            <p><small>(Note: If asked for the parallelogram formed by \(\overrightarrow{AB}, \overrightarrow{AC}\), simply drop the \(\frac{1}{2}\): Area \(= \sqrt{26}\)).</small></p>
+          </div>
+
+          <div class="subpart">
+            <h4>(e) Scalar Triple Product, Parallelepiped Volume &amp; Coplanarity</h4>
+            <p>Reuse \(\mathbf{p}\times\mathbf{w} = \langle -2,3,-1 \rangle\) from part (d):</p>
+            $$\mathbf{q}\cdot(\mathbf{p}\times\mathbf{w}) = \langle 3,-1,1 \rangle \cdot \langle -2,3,-1 \rangle = (3)(-2) + (-1)(3) + (1)(-1) = -6 - 3 - 1 = -10$$
+            $$\text{Volume } V = |\mathbf{q}\cdot(\mathbf{p}\times\mathbf{w})| = |-10| = 10\text{ cubic units}$$
+            <p>Since \(\mathbf{q}\cdot(\mathbf{p}\times\mathbf{w}) = -10 \neq 0\), the three vectors are <strong>not coplanar</strong> (do not lie in the same plane).</p>
+          </div>
+
+          <div class="subpart">
+            <h4>(f) Equations of the Two Planes</h4>
+            <p><strong>(i) Plane through \(A, B, C\):</strong> Use normal \(\mathbf{n} = \overrightarrow{AB}\times\overrightarrow{AC} = \langle -4, 1, 3 \rangle\) from part (d) and point \(A(3,-1,1)\):</p>
+            $$-4(x - 3) + 1(y - (-1)) + 3(z - 1) = 0 \implies -4x + 12 + y + 1 + 3z - 3 = 0$$
+            $$-4x + y + 3z + 10 = 0 \xrightarrow{\times(-1)} \mathbf{4x - y - 3z = 10}$$
+            <p><small>Check \(B(2,1,-1)\): \(4(2)-1-3(-1)=10\ \checkmark\). Check \(C(1,0,-2)\): \(4(1)-0-3(-2)=10\ \checkmark\).</small></p>
+            <p><strong>(ii) Plane through \(C(1,0,-2)\) with normal \(\overrightarrow{AB} = \langle -1,2,-2 \rangle\):</strong></p>
+            $$-1(x - 1) + 2(y - 0) - 2(z - (-2)) = 0 \implies -x + 1 + 2y - 2z - 4 = 0$$
+            $$-x + 2y - 2z - 3 = 0 \xrightarrow{\times(-1)} \mathbf{x - 2y + 2z = -3}$$
+          </div>
         </div>
       </article>
 
-      <!-- Chain 1.2 -->
+      <!-- MASTER MATH 1.2 -->
       <article id="recap-1-2" class="recap-card">
         <div class="recap-card-top">
           <div class="recap-card-title-wrap">
-            <span class="recap-tag">Chain 1.2 &bull; Dot Product &amp; Decomposition</span>
-            <h4>Orthogonal Projection, Scalar Component &amp; Angle Master</h4>
+            <span class="recap-tag">Master Math 1.2 &bull; Covers Q11, Q14, Q28</span>
+            <h4>3D Line Equations (All 3 Forms) &amp; Coordinate Plane Intersections</h4>
           </div>
           <label class="recap-check"><input type="checkbox" data-recap-id="r1-2" onchange="updateRecapProgress()" /> Done</label>
         </div>
-        <p><strong>Why it is a Master Problem:</strong> Splitting a vector \(\mathbf{q}\) into components parallel and orthogonal to \(\mathbf{p}\) uses every dot-product building block: magnitudes, unit vectors/direction cosines, orthogonality check, and angle between vectors.</p>
+
         <div class="chain-flow">
-          <span class="chain-step">1. \(\|\mathbf{q}\|, \|\mathbf{p}\|\) &amp; Dir. Cosines</span>
+          <span class="chain-step">Direction \(\mathbf{d}=\overrightarrow{PQ}\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">2. \(\mathbf{q}\cdot\mathbf{p}\) (&amp; \(\perp\) / Angle \(\theta\))</span>
+          <span class="chain-step">Vector, Parametric, Symmetric Eqns</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">3. \(\operatorname{comp}_{\mathbf{p}}\mathbf{q}\) &amp; \(\operatorname{proj}_{\mathbf{p}}\mathbf{q}\)</span>
-          <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">4. \(\mathbf{q}_\perp = \mathbf{q} - \operatorname{proj}_{\mathbf{p}}\mathbf{q}\)</span>
+          <span class="chain-step">Set \(z=0, y=0, x=0\)</span>
         </div>
-        <div class="recap-blueprint">
-          <strong>Core Sequence:</strong> \(\cos\theta = \dfrac{\mathbf{q}\cdot\mathbf{p}}{\|\mathbf{q}\|\|\mathbf{p}\|}\) &nbsp;|&nbsp; Scalar comp \(= \dfrac{\mathbf{q}\cdot\mathbf{p}}{\|\mathbf{p}\|}\) &nbsp;|&nbsp; Vector proj \(\operatorname{proj}_{\mathbf{p}}\mathbf{q} = \dfrac{\mathbf{q}\cdot\mathbf{p}}{\|\mathbf{p}\|^2}\mathbf{p}\) &nbsp;|&nbsp; Orthogonal part \(\mathbf{q}_\perp = \mathbf{q} - \operatorname{proj}_{\mathbf{p}}\mathbf{q}\).
+
+        <div class="recap-problem-box">
+          <strong>Problem:</strong> A drone flies along the straight line passing through \(P(2,-1,4)\) and \(Q(5,-3,5)\). Find:
+          <ol type="a">
+            <li>The vector equation, parametric equations, and symmetric equations of the line.</li>
+            <li>The points where the line intersects the \(xy\)-plane, \(xz\)-plane, and \(yz\)-plane.</li>
+          </ol>
         </div>
-        <div class="recap-trap">
-          <strong>Exam Trap:</strong> Do not swap "along \(\mathbf{p}\)" vs "onto \(\mathbf{q}\)" — the vector you project <em>onto</em> always goes in the denominator (\(\|\mathbf{p}\|^2\)) and multiplies outside. Verify your answer with \(\mathbf{q}_\perp \cdot \mathbf{p} = 0\).
-        </div>
-        <div class="ref-row">
-          <span>Automatically Covers:</span>
-          <a class="ref-chip" href="#t1-q1">Q1 (Scaled Unit)</a>
-          <a class="ref-chip" href="#t1-q2">Q2 (Dir. Cosines)</a>
-          <a class="ref-chip" href="#t1-q3">Q3(a,c)</a>
-          <a class="ref-chip" href="#t1-q7">Q7 (Angle)</a>
-          <a class="ref-chip" href="#t1-q8">Q8 (\(\perp\) Check)</a>
-          <a class="ref-chip" href="#t1-q13">Q13 (Wind/Runway)</a>
-          <a class="ref-chip" href="#t1-q25">Q25(c)</a>
+
+        <div class="sol-body">
+          <span class="sol-label">Full Step-by-Step Solution</span>
+          <div class="subpart">
+            <h4>(a) Vector, Parametric &amp; Symmetric Equations</h4>
+            <p><strong>Step 1: Find direction vector \(\mathbf{d} = \overrightarrow{PQ}\):</strong></p>
+            $$\mathbf{d} = Q - P = \langle 5 - 2,\; -3 - (-1),\; 5 - 4 \rangle = \langle 3, -2, 1 \rangle$$
+            <p><strong>Step 2: Write all three standard forms using point \(P(2,-1,4)\):</strong></p>
+            <ul>
+              <li><strong>Vector equation:</strong> \(\mathbf{r}(t) = \langle 2,-1,4 \rangle + t\langle 3,-2,1 \rangle\) &nbsp;(for line segment \(PQ\) only, restrict \(0 \le t \le 1\))</li>
+              <li><strong>Parametric equations:</strong> \(x = 2 + 3t,\quad y = -1 - 2t,\quad z = 4 + t\)</li>
+              <li><strong>Symmetric equations:</strong> Solve each parametric equation for \(t\):
+                $$\frac{x - 2}{3} = \frac{y + 1}{-2} = \frac{z - 4}{1}$$
+              </li>
+            </ul>
+          </div>
+          <div class="subpart">
+            <h4>(b) Intersections with the Three Coordinate Planes</h4>
+            <p><strong>1. \(xy\)-plane (\(z = 0\)):</strong></p>
+            $$4 + t = 0 \implies t = -4 \implies x = 2 + 3(-4) = -10,\; y = -1 - 2(-4) = 7,\; z = 0 \implies \mathbf{(-10, 7, 0)}$$
+            <p><strong>2. \(xz\)-plane (\(y = 0\)):</strong></p>
+            $$-1 - 2t = 0 \implies t = -\frac{1}{2} \implies x = 2 + 3\!\left(-\frac{1}{2}\right) = \frac{1}{2},\; y = 0,\; z = 4 - \frac{1}{2} = \frac{7}{2} \implies \mathbf{\left(\frac{1}{2}, 0, \frac{7}{2}\right)}$$
+            <p><strong>3. \(yz\)-plane (\(x = 0\)):</strong></p>
+            $$2 + 3t = 0 \implies t = -\frac{2}{3} \implies x = 0,\; y = -1 - 2\!\left(-\frac{2}{3}\right) = \frac{1}{3},\; z = 4 - \frac{2}{3} = \frac{10}{3} \implies \mathbf{\left(0, \frac{1}{3}, \frac{10}{3}\right)}$$
+          </div>
         </div>
       </article>
 
-      <!-- Chain 1.3 -->
+      <!-- MASTER MATH 1.3 -->
       <article id="recap-1-3" class="recap-card">
         <div class="recap-card-top">
           <div class="recap-card-title-wrap">
-            <span class="recap-tag">Chain 1.3 &bull; 3D Volume &amp; Coplanarity</span>
-            <h4>Scalar Triple Product, Parallelepiped Volume &amp; Coplanarity Master</h4>
+            <span class="recap-tag">Master Math 1.3 &bull; Covers Q15, Q16, Q17, Q21 (Ch. 11.6 Method)</span>
+            <h4>Skew Lines Proof &amp; Shortest Distance via Parallel Planes (Ch. 11.6)</h4>
           </div>
           <label class="recap-check"><input type="checkbox" data-recap-id="r1-3" onchange="updateRecapProgress()" /> Done</label>
         </div>
-        <p><strong>Why it is a Master Problem:</strong> One \(3\times 3\) determinant (or \(\mathbf{u}\cdot(\mathbf{v}\times\mathbf{w})\)) simultaneously solves cross-product torque, 3D parallelepiped volume, and the coplanarity test.</p>
+
         <div class="chain-flow">
-          <span class="chain-step">1. Cross Product \(\mathbf{v}\times\mathbf{w}\)</span>
+          <span class="chain-step">Check \(\mathbf{d}_1 \neq k\mathbf{d}_2\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">2. Scalar Triple \(\mathbf{u}\cdot(\mathbf{v}\times\mathbf{w})\)</span>
+          <span class="chain-step">Solve \(L_1(t)=L_2(s)\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">3. Volume \(V = |\det|\)</span>
+          <span class="chain-step">Pick \(Q_1 \in L_1, Q_2 \in L_2\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">4. Coplanar iff \(V = 0\)</span>
+          <span class="chain-step">\(\mathbf{n} = \mathbf{d}_1 \times \mathbf{d}_2\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">Plane \(P_2\) at \(Q_2\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">Dist(\(Q_1, P_2\))</span>
         </div>
-        <div class="recap-blueprint">
-          <strong>Core Sequence:</strong> If you already found \(\mathbf{v}\times\mathbf{w}\) in an earlier subpart (like Q3b or Q30a), just take the dot product with the third vector instead of re-expanding the \(3\times 3\) determinant! Volume \(= |\mathbf{u}\cdot(\mathbf{v}\times\mathbf{w})|\); Coplanar \(\iff\) value \(= 0\).
+
+        <div class="recap-problem-box">
+          <strong>Problem:</strong> Show that the lines \(L_1: x=1+7t,\; y=3+t,\; z=5-3t\) and \(L_2: x=4-t,\; y=6,\; z=7+2t\) are skew, and find the distance between them using the Chapter 11.6 parallel-planes method.
         </div>
-        <div class="recap-trap">
-          <strong>Exam Trap:</strong> Volume is always non-negative — never leave a negative determinant as your final volume; take the absolute value \(|\cdot|\).
-        </div>
-        <div class="ref-row">
-          <span>Automatically Covers:</span>
-          <a class="ref-chip" href="#t1-q3">Q3(b,e)</a>
-          <a class="ref-chip" href="#t1-q5">Q5 (Volume)</a>
-          <a class="ref-chip" href="#t1-q6">Q6 (Coplanar)</a>
-          <a class="ref-chip" href="#t1-q30">Q30(a,b,c)</a>
+
+        <div class="sol-body">
+          <span class="sol-label">Full Step-by-Step Solution</span>
+          <p class="step-title">Step 1: Check whether \(L_1\) and \(L_2\) are parallel</p>
+          <p>Direction vectors: \(\mathbf{d}_1 = \langle 7, 1, -3 \rangle\) and \(\mathbf{d}_2 = \langle -1, 0, 2 \rangle\). Since the \(y\)-component of \(\mathbf{d}_2\) is \(0\) while that of \(\mathbf{d}_1\) is \(1\), \(\mathbf{d}_1 \neq k\mathbf{d}_2\). Thus \(L_1\) and \(L_2\) are <strong>not parallel</strong>.</p>
+
+          <p class="step-title">Step 2: Check whether \(L_1\) and \(L_2\) intersect (rename second parameter to \(s\)!)</p>
+          <p>Write \(L_2\) as \(x = 4 - s,\; y = 6,\; z = 7 + 2s\) and equate coordinates:</p>
+          $$\begin{cases} 1 + 7t = 4 - s & \text{--- (i)} \\ 3 + t = 6 & \text{--- (ii)} \\ 5 - 3t = 7 + 2s & \text{--- (iii)} \end{cases}$$
+          <p>From (ii): \(t = 3\). Substitute \(t = 3\) into (i): \(1 + 7(3) = 4 - s \implies 22 = 4 - s \implies s = -18\).</p>
+          <p>Check \(t = 3, s = -18\) in equation (iii):</p>
+          $$\text{LHS} = 5 - 3(3) = -4, \qquad \text{RHS} = 7 + 2(-18) = -29 \implies -4 \neq -29$$
+          <p>Since (iii) is not satisfied, the lines do <strong>not intersect</strong>. Because they are neither parallel nor intersecting, \(L_1\) and \(L_2\) are <strong>skew</strong>.</p>
+          <p><small><em>(Contrast: If (iii) had satisfied \(\text{LHS}=\text{RHS}\), as in Q15, you would plug \(t\) into \(L_1\) to get the intersection point!)</em></small></p>
+
+          <p class="step-title">Step 3: Find a point \(Q_1 \in L_1\) and \(Q_2 \in L_2\) (set parameters \(= 0\))</p>
+          <ul>
+            <li>On \(L_1\) at \(t = 0\): \(Q_1(1, 3, 5)\)</li>
+            <li>On \(L_2\) at \(s = 0\): \(Q_2(4, 6, 7)\)</li>
+          </ul>
+
+          <p class="step-title">Step 4: Find the normal \(\mathbf{n}\) to the parallel planes \(P_1\) and \(P_2\) containing \(L_1, L_2\)</p>
+          $$\mathbf{n} = \mathbf{d}_1 \times \mathbf{d}_2 = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 7 & 1 & -3 \\ -1 & 0 & 2 \end{vmatrix} = (2 - 0)\mathbf{i} - (14 - 3)\mathbf{j} + (0 + 1)\mathbf{k} = \langle 2, -11, 1 \rangle$$
+
+          <p class="step-title">Step 5: Build the equation of plane \(P_2\) (contains \(Q_2(4,6,7)\) with normal \(\mathbf{n} = \langle 2,-11,1\rangle\))</p>
+          $$2(x - 4) - 11(y - 6) + 1(z - 7) = 0 \implies 2x - 8 - 11y + 66 + z - 7 = 0 \implies 2x - 11y + z + 51 = 0$$
+
+          <p class="step-title">Step 6: Compute point-to-plane distance from \(Q_1(1,3,5)\) to \(P_2\)</p>
+          $$D = \frac{|ax_0 + by_0 + cz_0 + d|}{\sqrt{a^2 + b^2 + c^2}} = \frac{|2(1) - 11(3) + 1(5) + 51|}{\sqrt{2^2 + (-11)^2 + 1^2}} = \frac{|2 - 33 + 5 + 51|}{\sqrt{4 + 121 + 1}} = \frac{25}{\sqrt{126}} = \frac{25}{3\sqrt{14}} = \frac{25\sqrt{14}}{42}$$
+          <div class="answer-box">Answer: \(L_1\) and \(L_2\) are skew, and the distance between them is \(D = \dfrac{25}{\sqrt{126}} = \dfrac{25\sqrt{14}}{42} \approx 2.23\) units.</div>
         </div>
       </article>
 
-      <!-- Chain 1.4 -->
+      <!-- MASTER MATH 1.4 -->
       <article id="recap-1-4" class="recap-card">
         <div class="recap-card-top">
           <div class="recap-card-title-wrap">
-            <span class="recap-tag">Chain 1.4 &bull; Ultimate Line + Plane Combo (Ch. 11.6)</span>
-            <h4>Skew Lines &amp; Parallel-Plane Distance Master</h4>
+            <span class="recap-tag">Master Math 1.4 &bull; Covers Q20, Q21, Q23 (Ch. 11.6 Method)</span>
+            <h4>Parallel Planes Test &amp; Distance (Ch. 11.6 Free-Variable Method) + Point-to-Plane</h4>
           </div>
           <label class="recap-check"><input type="checkbox" data-recap-id="r1-4" onchange="updateRecapProgress()" /> Done</label>
         </div>
-        <p><strong>Why it is a Master Problem:</strong> This is the single biggest combo problem in Topic 1 — solving Q16 using the Ch. 11.6 method practices line equations, parallel checks, 2-parameter line intersection, cross product, plane construction, AND point-to-plane distance all in one problem!</p>
+
         <div class="chain-flow">
-          <span class="chain-step">1. Extract \(Q_1,\mathbf{d}_1\) &amp; \(Q_2,\mathbf{d}_2\)</span>
+          <span class="chain-step">Check \(\mathbf{n}_2 = k\mathbf{n}_1\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">2. Check \(\mathbf{d}_1 \neq k\mathbf{d}_2\)</span>
+          <span class="chain-step">Set \(y_0=0, z_0=0 \Rightarrow P_0\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">3. Show \(L_1(t)=L_2(s)\) inconsistent</span>
+          <span class="chain-step">Rewrite Plane 2 as \(=0\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">4. \(\mathbf{n}=\mathbf{d}_1\times\mathbf{d}_2\)</span>
-          <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">5. Build Plane \(P_2\) at \(Q_2\)</span>
-          <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">6. Dist(\(Q_1, P_2\))</span>
+          <span class="chain-step">Apply \(D = \frac{|ax_0+by_0+cz_0+d|}{\sqrt{a^2+b^2+c^2}}\)</span>
         </div>
-        <div class="recap-blueprint">
-          <strong>Ch. 11.6 Unified Distance Rule:</strong><br>
-          &bull; <em>Point to Plane:</em> \(D = \dfrac{|ax_0+by_0+cz_0+d|}{\sqrt{a^2+b^2+c^2}}\) (plane in \(=0\) form).<br>
-          &bull; <em>Parallel Planes (Q20):</em> Set \(y_0=0, z_0=0\) on Plane 1 to get \(P_0\), then find \(\text{Dist}(P_0, \text{Plane 2})\).<br>
-          &bull; <em>Skew Lines (Q16):</em> Put \(t=0\) to get \(Q_1 \in L_1, Q_2 \in L_2\); build \(P_2\) through \(Q_2\) with \(\mathbf{n}=\mathbf{d}_1\times\mathbf{d}_2\); find \(\text{Dist}(Q_1, P_2)\).
+
+        <div class="recap-problem-box">
+          <strong>Problem:</strong>
+          <ol type="a">
+            <li>Show that the planes \(x + y + z = 3\) and \(5x + 5y + 5z = 1\) are parallel, and find the distance between them using the Chapter 11.6 method.</li>
+            <li>Find the distance between the point \((1, -2, 3)\) and the plane \(2x - 2y + z = 4\).</li>
+          </ol>
         </div>
-        <div class="recap-trap">
-          <strong>Exam Trap:</strong> Always rename the second line's parameter from \(t\) to \(s\) before testing intersection! Using the same \(t\) for both lines gives a false "skew" result even when the lines actually intersect (compare Q15 vs Q16).
-        </div>
-        <div class="ref-row">
-          <span>Automatically Covers:</span>
-          <a class="ref-chip" href="#t1-q11">Q11 (Line Forms)</a>
-          <a class="ref-chip" href="#t1-q15">Q15 (Intersecting)</a>
-          <a class="ref-chip" href="#t1-q16">Q16 (Skew + Dist)</a>
-          <a class="ref-chip" href="#t1-q17">Q17 (Parallel Lines)</a>
-          <a class="ref-chip" href="#t1-q20">Q20 (Parallel Planes)</a>
-          <a class="ref-chip" href="#t1-q21">Q21 (Pt-Plane Dist)</a>
-          <a class="ref-chip" href="#t1-q28">Q28 (Segment)</a>
+
+        <div class="sol-body">
+          <span class="sol-label">Full Step-by-Step Solution</span>
+          <div class="subpart">
+            <h4>(a) Parallel Planes Proof &amp; Distance (Ch. 11.6 Method)</h4>
+            <p><strong>1. Parallel check:</strong> \(\mathbf{n}_1 = \langle 1, 1, 1 \rangle\) and \(\mathbf{n}_2 = \langle 5, 5, 5 \rangle\). Since \(\mathbf{n}_2 = 5\mathbf{n}_1\), the normals are parallel, so the planes are <strong>parallel</strong>.</p>
+            <p><strong>2. Pick an arbitrary point \((x_0, y_0, z_0)\) on Plane 1:</strong></p>
+            <p>Since \((x_0, y_0, z_0)\) lies on \(x_0 + y_0 + z_0 = 3\) (3 variables, 1 equation), choose free variables \(y_0 = 0\) and \(z_0 = 0\) for convenience:</p>
+            $$x_0 + 0 + 0 = 3 \implies x_0 = 3 \implies P_0(3, 0, 0) \text{ lies on Plane 1.}$$
+            <p><strong>3. Rewrite Plane 2 as \(5x + 5y + 5z - 1 = 0\) and find \(\text{Dist}(P_0, \text{Plane 2})\):</strong></p>
+            $$D = \frac{|5(3) + 5(0) + 5(0) - 1|}{\sqrt{5^2 + 5^2 + 5^2}} = \frac{|15 - 1|}{\sqrt{75}} = \frac{14}{5\sqrt{3}} = \frac{14\sqrt{3}}{15} \approx 1.62$$
+          </div>
+          <div class="subpart">
+            <h4>(b) Point \((1,-2,3)\) to Plane \(2x - 2y + z = 4\)</h4>
+            <p>Rewrite plane in \(=0\) form: \(2x - 2y + z - 4 = 0\) (\(a=2, b=-2, c=1, d=-4\)):</p>
+            $$D = \frac{|2(1) - 2(-2) + 1(3) - 4|}{\sqrt{2^2 + (-2)^2 + 1^2}} = \frac{|2 + 4 + 3 - 4|}{\sqrt{4 + 4 + 1}} = \frac{5}{\sqrt{9}} = \frac{5}{3}$$
+          </div>
         </div>
       </article>
 
-      <!-- Chain 1.5 -->
+      <!-- MASTER MATH 1.5 -->
       <article id="recap-1-5" class="recap-card">
         <div class="recap-card-top">
           <div class="recap-card-title-wrap">
-            <span class="recap-tag">Chain 1.5 &bull; Intersections &amp; Special Cases</span>
-            <h4>Plane–Plane Line of Intersection &amp; Line–Plane Collision Master</h4>
+            <span class="recap-tag">Master Math 1.5 &bull; Covers Q18, Q19, Q26, Q27, Assignment Q3</span>
+            <h4>Plane–Plane Angle &amp; Line of Intersection + Line–Plane Collision (Unique vs. Special Case)</h4>
           </div>
           <label class="recap-check"><input type="checkbox" data-recap-id="r1-5" onchange="updateRecapProgress()" /> Done</label>
         </div>
-        <p><strong>Why it is a Master Problem:</strong> Combining plane-plane intersection (Q18) with line-plane intersection (Q19, Q26) covers reading normals, parallel/perpendicular/angle tests, free-variable systems, and parametric substitution.</p>
+
         <div class="chain-flow">
-          <span class="chain-step">1. Normals \(\mathbf{n}_1, \mathbf{n}_2\)</span>
+          <span class="chain-step">\(\cos\theta = \frac{|\mathbf{n}_1\cdot\mathbf{n}_2|}{\|\mathbf{n}_1\|\|\mathbf{n}_2\|}\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">2. \(\parallel / \perp / \cos\theta\)</span>
+          <span class="chain-step">\(\mathbf{v} = \mathbf{n}_1 \times \mathbf{n}_2\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">3. Line Dir \(\mathbf{v} = \mathbf{n}_1\times\mathbf{n}_2\)</span>
+          <span class="chain-step">Free Var \(=0 \Rightarrow P_0\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">4. Free Variable \(=0 \Rightarrow P_0\)</span>
-          <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">5. Line-in-Plane Sub (solve \(t\))</span>
+          <span class="chain-step">Line-in-Plane Sub (solve \(t\))</span>
         </div>
-        <div class="recap-blueprint">
-          <strong>3 Outcomes when Substituting Line \(L(t)\) into Plane \(ax+by+cz=d\):</strong><br>
-          1. Unique \(t\) (e.g., Q19: \(t=-4\)) &rarr; Unique intersection point.<br>
-          2. Identity \(8=8\) (e.g., Q26) &rarr; Entire line lies <strong>inside</strong> the plane (infinitely many points).<br>
-          3. Contradiction \(7=1\) (e.g., Ch. 11.6 #30b) &rarr; Line is parallel to plane and <strong>never intersects</strong>.
+
+        <div class="recap-problem-box">
+          <strong>Problem:</strong>
+          <ol type="a">
+            <li>For the planes \(P_1: x - y + 2z = 3\) and \(P_2: x + 2y + z = 2\), determine whether they are parallel/perpendicular, find the acute angle between them, and find the parametric &amp; vector equations of their line of intersection.</li>
+            <li>Find the intersection of (i) \(L_A: x=4-t,\; y=6,\; z=7+2t\) with plane \(x - y + z = 1\), and (ii) \(L_B: \mathbf{r}=\langle 1,-2,4\rangle + t\langle 2,3,-1\rangle\) with plane \(2x - y + z = 8\).</li>
+          </ol>
         </div>
-        <div class="recap-trap">
-          <strong>Exam Trap:</strong> Remember the Line–Plane test is <em>reversed</em> compared to Plane–Plane: Line \(\parallel\) Plane \(\iff \mathbf{d}\cdot\mathbf{n}=0\); Line \(\perp\) Plane \(\iff \mathbf{d}=k\mathbf{n}\).
-        </div>
-        <div class="ref-row">
-          <span>Automatically Covers:</span>
-          <a class="ref-chip" href="#t1-q14">Q14 (Coord Planes)</a>
-          <a class="ref-chip" href="#t1-q18">Q18 (Plane\(\cap\)Plane)</a>
-          <a class="ref-chip" href="#t1-q19">Q19 (Line\(\cap\)Plane)</a>
-          <a class="ref-chip" href="#t1-q23">Q23 (Parallel Planes)</a>
-          <a class="ref-chip" href="#t1-q26">Q26 (Line in Plane)</a>
+
+        <div class="sol-body">
+          <span class="sol-label">Full Step-by-Step Solution</span>
+          <div class="subpart">
+            <h4>(a) Acute Angle &amp; Line of Intersection of \(P_1\) and \(P_2\)</h4>
+            <p>Normal vectors: \(\mathbf{n}_1 = \langle 1,-1,2 \rangle\) and \(\mathbf{n}_2 = \langle 1,2,1 \rangle\). Clearly \(\mathbf{n}_1 \neq k\mathbf{n}_2\) (not parallel).</p>
+            <p><strong>1. Dot product &amp; acute angle \(\theta\):</strong></p>
+            $$\mathbf{n}_1\cdot\mathbf{n}_2 = (1)(1) + (-1)(2) + (2)(1) = 1 - 2 + 2 = 1 \neq 0 \implies \text{not perpendicular.}$$
+            $$\|\mathbf{n}_1\| = \sqrt{1^2+(-1)^2+2^2} = \sqrt{6}, \qquad \|\mathbf{n}_2\| = \sqrt{1^2+2^2+1^2} = \sqrt{6}$$
+            $$\cos\theta = \frac{|\mathbf{n}_1\cdot\mathbf{n}_2|}{\|\mathbf{n}_1\|\|\mathbf{n}_2\|} = \frac{|1|}{\sqrt{6}\sqrt{6}} = \frac{1}{6} \implies \theta = \cos^{-1}\!\left(\frac{1}{6}\right) \approx 80.41^\circ$$
+            <p><strong>2. Direction vector \(\mathbf{v} = \mathbf{n}_1 \times \mathbf{n}_2\):</strong></p>
+            $$\mathbf{v} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 1 & -1 & 2 \\ 1 & 2 & 1 \end{vmatrix} = (-1-4)\mathbf{i} - (1-2)\mathbf{j} + (2+1)\mathbf{k} = \langle -5, 1, 3 \rangle$$
+            <p><strong>3. Find one point \(P_0(x_0, y_0, z_0)\) on both planes (set free variable \(y_0 = 0\)):</strong></p>
+            $$\begin{cases} x_0 + 2z_0 = 3 \\ x_0 + z_0 = 2 \end{cases} \xrightarrow{\text{subtract}} z_0 = 1 \implies x_0 = 2 - 1 = 1 \implies P_0(1, 0, 1)$$
+            <p><strong>4. Equation of line of intersection:</strong></p>
+            $$\text{Vector: }\mathbf{r}(t) = \langle 1,0,1 \rangle + t\langle -5,1,3 \rangle \qquad \text{Parametric: } x = 1 - 5t,\; y = t,\; z = 1 + 3t$$
+          </div>
+
+          <div class="subpart">
+            <h4>(b) Line–Plane Intersections (Unique Point vs. Line Inside Plane)</h4>
+            <p><strong>(i) \(L_A: x=4-t,\; y=6,\; z=7+2t\) with \(x - y + z = 1\):</strong></p>
+            $$(4 - t) - 6 + (7 + 2t) = 1 \implies 5 + t = 1 \implies t = -4$$
+            $$\text{Plug } t=-4 \text{ into } L_A:\quad x = 4 - (-4) = 8,\; y = 6,\; z = 7 + 2(-4) = -1 \implies \mathbf{(8, 6, -1)}$$
+            <p><strong>(ii) \(L_B: x=1+2t,\; y=-2+3t,\; z=4-t\) with \(2x - y + z = 8\):</strong></p>
+            $$2(1 + 2t) - (-2 + 3t) + (4 - t) = 8 \implies 2 + 4t + 2 - 3t + 4 - t = 8 \implies \mathbf{8 = 8}\text{ (true for all }t\text{)}$$
+            <p>Therefore, the entire line \(L_B\) <strong>lies completely inside the plane</strong> (infinitely many intersection points). <small><em>(Note: If substituting \(L(t)\) gives a false statement like \(7=1\), then the line is parallel to the plane and does NOT intersect it.)</em></small></p>
+          </div>
         </div>
       </article>
 
-      <!-- ===================== RECAP: TOPIC 2 (3 CHAINS) ===================== -->
+      <!-- =============================================================== -->
+      <!-- RECAP CHAPTER 2 (3 COMPLETE WORKED MEGA-PROBLEMS) -->
+      <!-- =============================================================== -->
       <div id="recap-t2" class="recap-chap-head">
-        <h3>Chapter / Topic 2: Vector-Valued Functions &amp; Space Curves</h3>
-        <span class="recap-chap-badge t2">3 Master Chains</span>
+        <h3>Topic 2: Vector-Valued Functions &amp; Space Curves — 3 Full Worked Master Maths</h3>
+        <span class="recap-chap-badge t2">3 Full Maths</span>
       </div>
 
-      <!-- Chain 2.1 -->
+      <!-- MASTER MATH 2.1 -->
       <article id="recap-2-1" class="recap-card">
         <div class="recap-card-top">
           <div class="recap-card-title-wrap">
-            <span class="recap-tag">Chain 2.1 &bull; The Complete Space Curve Problem</span>
-            <h4>Full Circular Helix Kinematics, Arc Length &amp; Curvature Master</h4>
+            <span class="recap-tag">Master Math 2.1 &bull; Covers Q2, Q4, Q5, Q6 &amp; Assignment Q6(a–e)</span>
+            <h4>Complete Circular Helix: Sketch, Velocity, Acceleration, Speed, Arc Length, \(s\)-Parametrization &amp; Curvature</h4>
           </div>
           <label class="recap-check"><input type="checkbox" data-recap-id="r2-1" onchange="updateRecapProgress()" /> Done</label>
         </div>
-        <p><strong>Why it is a Master Problem:</strong> Topic 2 Q6 is literally the ultimate all-in-one question: every later part feeds directly off the earlier parts (\(\mathbf{r} \to \mathbf{v} \to \mathbf{a} \to \|\mathbf{v}\| \to L \to \kappa\)).</p>
+
         <div class="chain-flow">
-          <span class="chain-step">1. \(\mathbf{v} = \mathbf{r}'(t)\)</span>
+          <span class="chain-step">Sketch &amp; Orientation</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">2. \(\mathbf{a} = \mathbf{r}''(t)\)</span>
+          <span class="chain-step">\(\mathbf{v}=\mathbf{r}',\; \mathbf{a}=\mathbf{r}''\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">3. Speed \(\|\mathbf{r}'(t)\|\)</span>
+          <span class="chain-step">Speed \(\|\mathbf{r}'\|\) &amp; \(\mathbf{T}(t)\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">4. \(L = \int_a^b \|\mathbf{r}'\|\,dt\)</span>
+          <span class="chain-step">Arc Length \(L\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">5. \(\mathbf{r}'\times\mathbf{r}''\)</span>
+          <span class="chain-step">\(\mathbf{r}(s)\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">6. \(\kappa = \frac{\|\mathbf{r}'\times\mathbf{r}''\|}{\|\mathbf{r}'\|^3}\)</span>
+          <span class="chain-step">Curvature \(\kappa\)</span>
         </div>
-        <div class="recap-blueprint">
-          <strong>Helix Verification Shortcuts (Show Full Steps on Exam, Check With These!):</strong><br>
-          For \(\mathbf{r}(t) = \langle a\cos t,\; a\sin t,\; ct \rangle\): Speed \(= \sqrt{a^2+c^2}\) &nbsp;|&nbsp; Arc length on \([0, 2\pi]\) is \(2\pi\sqrt{a^2+c^2}\) &nbsp;|&nbsp; Constant curvature \(\kappa = \dfrac{a}{a^2+c^2}\).
+
+        <div class="recap-problem-box">
+          <strong>Problem:</strong> A spacecraft follows the trajectory \(\mathbf{r}(t) = \langle 10\cos t,\; 10\sin t,\; 5t \rangle\). Determine:
+          <ol type="a">
+            <li>A geometric description of the curve with key orientation points for \(0 \le t \le 2\pi\).</li>
+            <li>The velocity vector \(\mathbf{v}(t)\) and acceleration vector \(\mathbf{a}(t)\).</li>
+            <li>The speed \(\|\mathbf{v}(t)\|\) and unit tangent vector \(\mathbf{T}(t)\).</li>
+            <li>The arc length \(L\) from \(t = 0\) to \(t = 2\pi\).</li>
+            <li>The arc-length parametrization \(\mathbf{r}(s)\) starting from \(t_0 = 0\).</li>
+            <li>The curvature \(\kappa(t)\) at \(t = \pi\).</li>
+          </ol>
         </div>
-        <div class="recap-trap">
-          <strong>Exam Trap:</strong> In \(\kappa = \dfrac{\|\mathbf{r}'\times\mathbf{r}''\|}{\|\mathbf{r}'\|^3}\), students frequently forget to cube the denominator (writing \(\|\mathbf{r}'\|\) instead of \(\|\mathbf{r}'\|^3\)). Also always simplify \(\sin^2 t + \cos^2 t = 1\) before integrating!
-        </div>
-        <div class="ref-row">
-          <span>Automatically Covers:</span>
-          <a class="ref-chip" href="#t2-q5">Q5 (VR Arc Length)</a>
-          <a class="ref-chip" href="#t2-q6">Q6(a–e) (Master Helix)</a>
-          <a class="ref-chip" href="#topic2">Skipped Q2 &amp; Q4</a>
+
+        <div class="sol-body">
+          <span class="sol-label">Full Step-by-Step Solution</span>
+          <div class="subpart">
+            <h4>(a) Geometric Description &amp; Orientation Points</h4>
+            <p>Eliminate \(t\) from \(x = 10\cos t\) and \(y = 10\sin t\):</p>
+            $$x^2 + y^2 = (10\cos t)^2 + (10\sin t)^2 = 100(\cos^2 t + \sin^2 t) = 100 = 10^2$$
+            <p>Thus, the curve lies on a right circular cylinder of radius \(10\) centered along the \(z\)-axis. Since \(z = 5t\) increases linearly with \(t\), it spirals upward counterclockwise as a <strong>circular helix</strong>:</p>
+            <ul>
+              <li>\(t = 0 \implies (10, 0, 0)\) &nbsp;&rarr;&nbsp; \(t = \frac{\pi}{2} \implies (0, 10, \frac{5\pi}{2})\) &nbsp;&rarr;&nbsp; \(t = \pi \implies (-10, 0, 5\pi)\) &nbsp;&rarr;&nbsp; \(t = \frac{3\pi}{2} \implies (0, -10, \frac{15\pi}{2})\) &nbsp;&rarr;&nbsp; \(t = 2\pi \implies (10, 0, 10\pi)\).</li>
+            </ul>
+          </div>
+
+          <div class="subpart">
+            <h4>(b) Velocity &amp; Acceleration Vectors</h4>
+            $$\mathbf{v}(t) = \mathbf{r}'(t) = \langle -10\sin t,\; 10\cos t,\; 5 \rangle$$
+            $$\mathbf{a}(t) = \mathbf{r}''(t) = \langle -10\cos t,\; -10\sin t,\; 0 \rangle$$
+          </div>
+
+          <div class="subpart">
+            <h4>(c) Speed &amp; Unit Tangent Vector</h4>
+            $$\|\mathbf{v}(t)\| = \sqrt{(-10\sin t)^2 + (10\cos t)^2 + 5^2} = \sqrt{100(\sin^2 t + \cos^2 t) + 25} = \sqrt{125} = 5\sqrt{5}$$
+            $$\mathbf{T}(t) = \frac{\mathbf{r}'(t)}{\|\mathbf{r}'(t)\|} = \frac{1}{5\sqrt{5}}\langle -10\sin t,\; 10\cos t,\; 5 \rangle = \left\langle -\frac{2}{\sqrt{5}}\sin t,\; \frac{2}{\sqrt{5}}\cos t,\; \frac{1}{\sqrt{5}} \right\rangle$$
+          </div>
+
+          <div class="subpart">
+            <h4>(d) Arc Length from \(t=0\) to \(t=2\pi\)</h4>
+            $$L = \int_0^{2\pi} \|\mathbf{r}'(t)\|\,dt = \int_0^{2\pi} 5\sqrt{5}\,dt = \Big[5\sqrt{5}\,t\Big]_0^{2\pi} = \mathbf{10\pi\sqrt{5}}$$
+          </div>
+
+          <div class="subpart">
+            <h4>(e) Arc-Length Parametrization \(\mathbf{r}(s)\) for \(t_0 = 0\)</h4>
+            $$s(t) = \int_0^t \|\mathbf{r}'(u)\|\,du = \int_0^t 5\sqrt{5}\,du = 5\sqrt{5}\,t \implies t = \frac{s}{5\sqrt{5}}$$
+            <p>Substitute \(t = \dfrac{s}{5\sqrt{5}}\) into \(\mathbf{r}(t)\):</p>
+            $$\mathbf{r}(s) = \left\langle 10\cos\!\left(\frac{s}{5\sqrt{5}}\right),\; 10\sin\!\left(\frac{s}{5\sqrt{5}}\right),\; \frac{s}{\sqrt{5}} \right\rangle$$
+          </div>
+
+          <div class="subpart">
+            <h4>(f) Curvature \(\kappa(t)\) at \(t = \pi\)</h4>
+            $$\mathbf{r}'(t)\times\mathbf{r}''(t) = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ -10\sin t & 10\cos t & 5 \\ -10\cos t & -10\sin t & 0 \end{vmatrix}$$
+            $$= (0 + 50\sin t)\mathbf{i} - (0 + 50\cos t)\mathbf{j} + (100\sin^2 t + 100\cos^2 t)\mathbf{k} = \langle 50\sin t,\; -50\cos t,\; 100 \rangle$$
+            $$\|\mathbf{r}'(t)\times\mathbf{r}''(t)\| = \sqrt{2500\sin^2 t + 2500\cos^2 t + 10000} = \sqrt{12500} = 50\sqrt{5}$$
+            $$\kappa(t) = \frac{\|\mathbf{r}'(t)\times\mathbf{r}''(t)\|}{\|\mathbf{r}'(t)\|^3} = \frac{50\sqrt{5}}{(5\sqrt{5})^3} = \frac{50\sqrt{5}}{625\sqrt{5}} = \frac{2}{25} \implies \kappa(\pi) = \mathbf{\frac{2}{25}}$$
+            <p><small>Quick shortcut check: \(\kappa = \dfrac{a}{a^2+c^2} = \dfrac{10}{10^2+5^2} = \dfrac{10}{125} = \dfrac{2}{25}\ \checkmark\).</small></p>
+          </div>
         </div>
       </article>
 
-      <!-- Chain 2.2 -->
+      <!-- MASTER MATH 2.2 -->
       <article id="recap-2-2" class="recap-card">
         <div class="recap-card-top">
           <div class="recap-card-title-wrap">
-            <span class="recap-tag">Chain 2.2 &bull; Tangent &amp; Reparametrization</span>
-            <h4>Polynomial Curve, Unit Tangent \(\mathbf{T}(t_0)\) &amp; Arc-Length Parametrization Master</h4>
+            <span class="recap-tag">Master Math 2.2 &bull; Covers Q1, Q3 + Non-Helix Curvature</span>
+            <h4>Polynomial Space Curve: Velocity, Acceleration, Speed, Unit Tangent \(\mathbf{T}(1)\) &amp; Curvature \(\kappa(1)\)</h4>
           </div>
           <label class="recap-check"><input type="checkbox" data-recap-id="r2-2" onchange="updateRecapProgress()" /> Done</label>
         </div>
-        <p><strong>Why it is a Master Problem:</strong> Ties together point-specific velocity/acceleration/speed (Q1), normalizing velocity into the unit tangent vector \(\mathbf{T}(t_0)\) (Q3), and reparametrizing by arc length \(s\) (Assignment Q6d).</p>
+
         <div class="chain-flow">
-          <span class="chain-step">1. \(\mathbf{r}'(t)\)</span>
+          <span class="chain-step">\(\mathbf{r}'(t), \mathbf{r}''(t)\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">2. Plug \(t=t_0\) &amp; find \(\|\mathbf{r}'(t_0)\|\)</span>
+          <span class="chain-step">Substitute \(t=1\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">3. \(\mathbf{T}(t_0) = \frac{\mathbf{r}'(t_0)}{\|\mathbf{r}'(t_0)\|}\)</span>
+          <span class="chain-step">Speed \(\|\mathbf{r}'(1)\|\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">4. \(s(t)=\int_{t_0}^t \|\mathbf{r}'(u)\|\,du \Rightarrow t(s) \Rightarrow \mathbf{r}(s)\)</span>
+          <span class="chain-step">\(\mathbf{T}(1)\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">\(\mathbf{r}'(1)\times\mathbf{r}''(1) \Rightarrow \kappa(1)\)</span>
         </div>
-        <div class="recap-blueprint">
-          <strong>Speed-Up Tip for \(\mathbf{T}(t_0)\):</strong> When asked for \(\mathbf{T}(t_0)\) at a specific number like \(t=1\), differentiate \(\mathbf{r}'(t)\) first, then plug in \(t=1\) <em>before</em> computing the magnitude — never normalize with messy algebra in \(t\) if you only need \(\mathbf{T}(1)\)!
+
+        <div class="recap-problem-box">
+          <strong>Problem:</strong> The end-effector of a robotic arm moves along \(\mathbf{r}(t) = \langle t, t^2, t^3 \rangle\). At \(t = 1\), find: (a) velocity &amp; acceleration vectors, (b) speed, (c) unit tangent vector \(\mathbf{T}(1)\), and (d) curvature \(\kappa(1)\).
         </div>
-        <div class="recap-trap">
-          <strong>Exam Trap:</strong> Never plug \(t=1\) into \(\mathbf{r}(t)\) <em>before</em> differentiating (that gives \(\mathbf{0}\)). Differentiate first, substitute second!
-        </div>
-        <div class="ref-row">
-          <span>Automatically Covers:</span>
-          <a class="ref-chip" href="#t2-q1">Q1 (Vel/Acc/Speed)</a>
-          <a class="ref-chip" href="#t2-q3">Q3 (Unit Tangent)</a>
-          <a class="ref-chip" href="#rev-curves">Arc-Length Param (Formula Sheet)</a>
+
+        <div class="sol-body">
+          <span class="sol-label">Full Step-by-Step Solution</span>
+          <p class="step-title">Step 1: Differentiate first, then substitute \(t = 1\)</p>
+          $$\mathbf{v}(t) = \mathbf{r}'(t) = \langle 1,\; 2t,\; 3t^2 \rangle \implies \mathbf{v}(1) = \langle 1, 2, 3 \rangle$$
+          $$\mathbf{a}(t) = \mathbf{r}''(t) = \langle 0,\; 2,\; 6t \rangle \implies \mathbf{a}(1) = \langle 0, 2, 6 \rangle$$
+          <p class="step-title">Step 2: Speed &amp; Unit Tangent Vector at \(t = 1\)</p>
+          $$\|\mathbf{v}(1)\| = \sqrt{1^2 + 2^2 + 3^2} = \sqrt{1 + 4 + 9} = \sqrt{14}$$
+          $$\mathbf{T}(1) = \frac{\mathbf{v}(1)}{\|\mathbf{v}(1)\|} = \left\langle \frac{1}{\sqrt{14}},\; \frac{2}{\sqrt{14}},\; \frac{3}{\sqrt{14}} \right\rangle$$
+          <p class="step-title">Step 3: Curvature \(\kappa(1)\) using \(\mathbf{v}(1)\times\mathbf{a}(1)\)</p>
+          $$\mathbf{v}(1)\times\mathbf{a}(1) = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 1 & 2 & 3 \\ 0 & 2 & 6 \end{vmatrix} = (12 - 6)\mathbf{i} - (6 - 0)\mathbf{j} + (2 - 0)\mathbf{k} = \langle 6, -6, 2 \rangle$$
+          $$\|\mathbf{v}(1)\times\mathbf{a}(1)\| = \sqrt{6^2 + (-6)^2 + 2^2} = \sqrt{36 + 36 + 4} = \sqrt{76} = 2\sqrt{19}$$
+          $$\kappa(1) = \frac{\|\mathbf{v}(1)\times\mathbf{a}(1)\|}{\|\mathbf{v}(1)\|^3} = \frac{2\sqrt{19}}{(\sqrt{14})^3} = \frac{2\sqrt{19}}{14\sqrt{14}} = \frac{\sqrt{19}}{7\sqrt{14}} = \frac{\sqrt{266}}{98} \approx 0.166$$
+          <div class="answer-box">Answer: \(\mathbf{v}(1)=\langle 1,2,3\rangle\), \(\mathbf{a}(1)=\langle 0,2,6\rangle\), Speed \(=\sqrt{14}\), \(\mathbf{T}(1)=\left\langle\frac{1}{\sqrt{14}},\frac{2}{\sqrt{14}},\frac{3}{\sqrt{14}}\right\rangle\), \(\kappa(1)=\dfrac{\sqrt{266}}{98}\).</div>
         </div>
       </article>
 
-      <!-- Chain 2.3 -->
+      <!-- MASTER MATH 2.3 -->
       <article id="recap-2-3" class="recap-card">
         <div class="recap-card-top">
           <div class="recap-card-title-wrap">
-            <span class="recap-tag">Chain 2.3 &bull; Ch. 12.1 &amp; 12.2 Class Note Essentials</span>
-            <h4>Curve Orientation Sketching, Vector Limits &amp; Initial Value Problem (IVP) Master</h4>
+            <span class="recap-tag">Master Math 2.3 &bull; Covers Ch. 12.1 &amp; 12.2 Lecture Slides</span>
+            <h4>Vector Limits (Indeterminate \(\frac{0}{0}\)), Definite Vector Integral &amp; 3D Initial Value Problem (IVP)</h4>
           </div>
           <label class="recap-check"><input type="checkbox" data-recap-id="r2-3" onchange="updateRecapProgress()" /> Done</label>
         </div>
-        <p><strong>Why it is a Master Problem:</strong> Even though the question bank focuses on arc length/curvature, Ch. 12.1–12.2 lecture slides emphasize sketching 3D curves with orientation arrows and recovering \(\mathbf{r}(t)\) from \(\mathbf{r}'(t)\) and \(\mathbf{r}(t_0)\).</p>
+
         <div class="chain-flow">
-          <span class="chain-step">1. Eliminate \(t\) (\(x^2+y^2=a^2\))</span>
+          <span class="chain-step">Component Limits (L'Hôpital / Factor)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">2. Plot \(t=0, \frac{\pi}{2}, \pi\) + Arrows</span>
+          <span class="chain-step">Definite Vector Integral</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">3. \(\mathbf{r}(t) = \int \mathbf{r}'(t)\,dt + \mathbf{C}\)</span>
+          <span class="chain-step">\(\mathbf{r}(t) = \int \mathbf{r}'(t)\,dt + \mathbf{C}\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">4. Plug \(\mathbf{r}(t_0)\) &rarr; Solve \(\mathbf{C}\)</span>
+          <span class="chain-step">Solve Vector Constant \(\mathbf{C}\)</span>
         </div>
-        <div class="recap-blueprint">
-          <strong>IVP 3-Step Formula:</strong> Given \(\mathbf{r}'(t)\) and \(\mathbf{r}(t_0)\): integrate each component and add a <strong>vector constant</strong> \(\mathbf{C} = \langle C_1, C_2, C_3 \rangle\), substitute \(t = t_0\) to find \(\mathbf{C} = \mathbf{r}(t_0) - \mathbf{F}(t_0)\), then add \(\mathbf{C}\) back into \(\mathbf{r}(t)\).
+
+        <div class="recap-problem-box">
+          <strong>Problem:</strong>
+          <ol type="a">
+            <li>Evaluate \(\displaystyle\lim_{t \to 0} \left\langle \frac{\sin(3t)}{t},\; \frac{t^2 - t}{t},\; e^{2t}\cos t \right\rangle\).</li>
+            <li>Evaluate \(\displaystyle\int_0^2 \big(2t\mathbf{i} + 3t^2\mathbf{j} + \cos(\pi t)\mathbf{k}\big)\,dt\).</li>
+            <li>Find \(\mathbf{r}(t)\) given \(\mathbf{r}'(t) = \langle 2t,\; e^{2t},\; \sin(\pi t) \rangle\) and \(\mathbf{r}(0) = \left\langle 1,\; \dfrac{3}{2},\; 2 \right\rangle\).</li>
+          </ol>
         </div>
-        <div class="recap-trap">
-          <strong>Exam Trap:</strong> When substituting \(t=0\) in an IVP, do <strong>not</strong> assume every term becomes \(0\)! Remember \(e^0 = 1\) and \(\cos(0) = 1\). Also never write a scalar \(+C\) instead of a vector \(+\mathbf{C}\).
-        </div>
-        <div class="ref-row">
-          <span>Covers Lecture Slides:</span>
-          <a class="ref-chip" href="#rev-curves">Ch. 12.1 &amp; 12.2 Formulas</a>
-          <a class="ref-chip" href="#t2-q6">Helix Sketch Pattern (Q6)</a>
+
+        <div class="sol-body">
+          <span class="sol-label">Full Step-by-Step Solution</span>
+          <div class="subpart">
+            <h4>(a) Component-Wise Limit</h4>
+            <ul>
+              <li><strong>\(x\)-component (L'Hôpital's Rule on \(\frac{0}{0}\)):</strong> \(\displaystyle\lim_{t\to 0}\frac{\sin(3t)}{t} = \lim_{t\to 0}\frac{3\cos(3t)}{1} = 3\).</li>
+              <li><strong>\(y\)-component (Factor &amp; cancel):</strong> \(\displaystyle\lim_{t\to 0}\frac{t(t-1)}{t} = \lim_{t\to 0}(t-1) = -1\).</li>
+              <li><strong>\(z\)-component (Direct substitution):</strong> \(\displaystyle\lim_{t\to 0}e^{2t}\cos t = e^0\cos(0) = 1\).</li>
+            </ul>
+            <p>Combine into vector form: \(\mathbf{\langle 3, -1, 1 \rangle}\).</p>
+          </div>
+
+          <div class="subpart">
+            <h4>(b) Definite Vector Integral</h4>
+            $$\int_0^2 \big(2t\mathbf{i} + 3t^2\mathbf{j} + \cos(\pi t)\mathbf{k}\big)\,dt = \Big[t^2\Big]_0^2\mathbf{i} + \Big[t^3\Big]_0^2\mathbf{j} + \left[\frac{\sin(\pi t)}{\pi}\right]_0^2\mathbf{k}$$
+            $$= (4 - 0)\mathbf{i} + (8 - 0)\mathbf{j} + \frac{\sin(2\pi) - \sin(0)}{\pi}\mathbf{k} = \mathbf{4\mathbf{i} + 8\mathbf{j} + 0\mathbf{k} = \langle 4, 8, 0 \rangle}$$
+          </div>
+
+          <div class="subpart">
+            <h4>(c) 3D Initial Value Problem (IVP)</h4>
+            <p><strong>1. Integrate \(\mathbf{r}'(t)\) component-by-component and add vector constant \(\mathbf{C}\):</strong></p>
+            $$\mathbf{r}(t) = \int \langle 2t,\; e^{2t},\; \sin(\pi t) \rangle\,dt = \left\langle t^2,\; \frac{1}{2}e^{2t},\; -\frac{1}{\pi}\cos(\pi t) \right\rangle + \mathbf{C}$$
+            <p><strong>2. Substitute \(t = 0\) (remember \(e^0 = 1\) and \(\cos 0 = 1\)!) and solve for \(\mathbf{C}\):</strong></p>
+            $$\mathbf{r}(0) = \left\langle 0,\; \frac{1}{2}e^0,\; -\frac{1}{\pi}\cos(0) \right\rangle + \mathbf{C} = \left\langle 0,\; \frac{1}{2},\; -\frac{1}{\pi} \right\rangle + \mathbf{C}$$
+            $$\left\langle 1,\; \frac{3}{2},\; 2 \right\rangle = \left\langle 0,\; \frac{1}{2},\; -\frac{1}{\pi} \right\rangle + \mathbf{C} \implies \mathbf{C} = \left\langle 1,\; \frac{3}{2}-\frac{1}{2},\; 2 - \left(-\frac{1}{\pi}\right) \right\rangle = \left\langle 1,\; 1,\; 2 + \frac{1}{\pi} \right\rangle$$
+            <p><strong>3. Final vector function \(\mathbf{r}(t)\):</strong></p>
+            $$\mathbf{r}(t) = \left\langle t^2 + 1,\; \frac{1}{2}e^{2t} + 1,\; -\frac{1}{\pi}\cos(\pi t) + 2 + \frac{1}{\pi} \right\rangle$$
+            <p><small>Check at \(t=0\): \(\langle 0+1,\; \frac{1}{2}+1,\; -\frac{1}{\pi}+2+\frac{1}{\pi} \rangle = \langle 1, \frac{3}{2}, 2 \rangle\ \checkmark\).</small></p>
+          </div>
         </div>
       </article>
 
-      <!-- ===================== RECAP: TOPIC 3 (4 CHAINS) ===================== -->
+      <!-- =============================================================== -->
+      <!-- RECAP CHAPTER 3 (5 COMPLETE WORKED MEGA-PROBLEMS) -->
+      <!-- =============================================================== -->
       <div id="recap-t3" class="recap-chap-head">
-        <h3>Chapter / Topic 3: Double &amp; Triple Integrals + Applications</h3>
-        <span class="recap-chap-badge t3">4 Master Chains</span>
+        <h3>Topic 3: Double &amp; Triple Integrals — 5 Full Worked Master Maths</h3>
+        <span class="recap-chap-badge t3">5 Full Maths</span>
       </div>
 
-      <!-- Chain 3.1 -->
+      <!-- MASTER MATH 3.1 -->
       <article id="recap-3-1" class="recap-card">
         <div class="recap-card-top">
           <div class="recap-card-title-wrap">
-            <span class="recap-tag">Chain 3.1 &bull; Nonrectangular Regions (Ch. 14.2)</span>
-            <h4>Region Sketching, Type I vs. Type II Selection, Splitting &amp; Area/Volume Master</h4>
+            <span class="recap-tag">Master Math 3.1 &bull; Covers Q3, Q4, Q5, Q6 &amp; Ch. 14.2</span>
+            <h4>Nonrectangular Regions: Type II Area + Splitting Region + Curve-to-Curve Volume</h4>
           </div>
           <label class="recap-check"><input type="checkbox" data-recap-id="r3-1" onchange="updateRecapProgress()" /> Done</label>
         </div>
-        <p><strong>Why it is a Master Problem:</strong> Every nonrectangular double integral lives or dies on the setup. Practicing Q3 (Type II avoids splitting), Q5 (must split into \(R_1+R_2\)), and Q6 (curve-to-curve volume) covers the entire geometry of Ch. 14.2.</p>
+
         <div class="chain-flow">
-          <span class="chain-step">1. Solve Intersections</span>
+          <span class="chain-step">Solve Intersections</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">2. Sketch \(R\)</span>
+          <span class="chain-step">Type II (\(dx\,dy\)) No Split</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">3. Pick Type I (\(dy\,dx\)) or Type II (\(dx\,dy\))</span>
+          <span class="chain-step">Split \(R_1 + R_2\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">4. Area (\(1\)) or Vol (\(f(x,y)\))</span>
-          <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">5. Inside-Out Evaluation</span>
+          <span class="chain-step">Type I Volume (\(dy\,dx\))</span>
         </div>
-        <div class="recap-blueprint">
-          <strong>Decision Rule:</strong> Draw a vertical arrow through \(R\): if it always enters one bottom curve and exits one top curve, use <strong>Type I</strong> (\(dy\,dx\)). If the bottom/top curve switches (like Q3), draw a horizontal arrow: if it always goes from one left curve to one right curve, use <strong>Type II</strong> (\(dx\,dy\)). If an inner integral like \(\int e^{x^2}dx\) is impossible, sketch \(R\) and <strong>reverse the order</strong>!
+
+        <div class="recap-problem-box">
+          <strong>Problem:</strong> Set up and evaluate each double integral:
+          <ol type="a">
+            <li><strong>Type II Area:</strong> Area enclosed by \(y = -x,\; -x + y = 2,\) and \(y = 2\).</li>
+            <li><strong>Split Region Area:</strong> Area enclosed by \(y = -x + 1,\; y = e^x,\; y = 0,\) and \(x = 2\).</li>
+            <li><strong>Nonrectangular Volume:</strong> Volume under \(f(x,y) = 2xy\) over the first-quadrant region \(R\) enclosed between \(y^2 = 4x\) and \(y = \frac{1}{2}x\).</li>
+          </ol>
         </div>
-        <div class="recap-trap">
-          <strong>Exam Trap:</strong> Outer limits MUST always be pure numbers (constants), never variables! And in Q6 (\(y^2 = 4x\)), take the positive root \(y = +2\sqrt{x}\) because \(R\) is in the first quadrant.
-        </div>
-        <div class="ref-row">
-          <span>Automatically Covers:</span>
-          <a class="ref-chip" href="#t3-q3">Q3 (Type II Area)</a>
-          <a class="ref-chip" href="#t3-q4">Q4 (Plane Volume)</a>
-          <a class="ref-chip" href="#t3-q5">Q5 (Split Region)</a>
-          <a class="ref-chip" href="#t3-q6">Q6 (Parabolic Volume)</a>
+
+        <div class="sol-body">
+          <span class="sol-label">Full Step-by-Step Solution</span>
+          <div class="subpart">
+            <h4>(a) Type II Area (\(y=-x,\; y=x+2,\; y=2\))</h4>
+            <p><strong>1. Intersections:</strong> \((y=-x, y=2) \Rightarrow (-2,2)\); \((y=x+2, y=2) \Rightarrow (0,2)\); \((-x=x+2) \Rightarrow (-1,1)\).</p>
+            <p><strong>2. Set up as Type II (\(dx\,dy\)) to avoid splitting at \(x=-1\):</strong> Left curve \(x = -y\), right curve \(x = y - 2\), \(1 \le y \le 2\):</p>
+            $$A = \int_1^2 \int_{-y}^{y-2} 1\,dx\,dy = \int_1^2 \Big[x\Big]_{-y}^{y-2} dy = \int_1^2 \big((y-2) - (-y)\big)\,dy = \int_1^2 (2y - 2)\,dy = \Big[y^2 - 2y\Big]_1^2 = (4-4) - (1-2) = \mathbf{1}$$
+          </div>
+
+          <div class="subpart">
+            <h4>(b) Split Region Area (\(y=1-x,\; y=e^x,\; y=0,\; x=2\))</h4>
+            <p><strong>1. Intersections:</strong> \(y=1-x\) meets \(y=e^x\) at \((0,1)\); \(y=1-x\) meets \(y=0\) at \((1,0)\). At \(x=1\), the bottom boundary switches from \(y=1-x\) to \(y=0\), so split into \(R_1\) (\(0\le x\le 1\)) and \(R_2\) (\(1\le x\le 2\)):</p>
+            $$A = \int_0^1 \int_{1-x}^{e^x} 1\,dy\,dx + \int_1^2 \int_0^{e^x} 1\,dy\,dx = \int_0^1 (e^x - 1 + x)\,dx + \int_1^2 e^x\,dx$$
+            $$= \left[e^x - x + \frac{x^2}{2}\right]_0^1 + \Big[e^x\Big]_1^2 = \left[\left(e - 1 + \frac{1}{2}\right) - (1)\right] + (e^2 - e) = \left(e - \frac{3}{2}\right) + (e^2 - e) = \mathbf{e^2 - \frac{3}{2}}$$
+          </div>
+
+          <div class="subpart">
+            <h4>(c) Parabolic Volume (\(f(x,y)=2xy\), \(y^2=4x\), \(y=\frac{1}{2}x\), 1st quadrant)</h4>
+            <p><strong>1. Intersections:</strong> Substitute \(x=2y\) into \(y^2=4x \Rightarrow y^2 = 8y \Rightarrow y(y-8)=0 \Rightarrow y=0,8 \Rightarrow (0,0)\) and \((16,8)\).</p>
+            <p><strong>2. Type I bounds:</strong> In 1st quadrant (\(y\ge 0\)), top curve is \(y = +2\sqrt{x}\), bottom curve is \(y = \frac{1}{2}x\), \(0 \le x \le 16\):</p>
+            $$V = \int_0^{16} \int_{x/2}^{2\sqrt{x}} 2xy\,dy\,dx = \int_0^{16} \Big[xy^2\Big]_{x/2}^{2\sqrt{x}} dx = \int_0^{16} \left(4x^2 - \frac{x^3}{4}\right) dx$$
+            $$= \left[\frac{4x^3}{3} - \frac{x^4}{16}\right]_0^{16} = \frac{4(16)^3}{3} - 16^3 = 4096\left(\frac{4}{3} - 1\right) = \mathbf{\frac{4096}{3}}$$
+          </div>
         </div>
       </article>
 
-      <!-- Chain 3.2 -->
+      <!-- MASTER MATH 3.2 -->
       <article id="recap-3-2" class="recap-card">
         <div class="recap-card-top">
           <div class="recap-card-title-wrap">
-            <span class="recap-tag">Chain 3.2 &bull; Integration Techniques Inside Multiple Integrals</span>
-            <h4>Iterated \(u\)-Substitution, Separable Exponentials &amp; Circular-Domain Volume Master</h4>
+            <span class="recap-tag">Master Math 3.2 &bull; Covers Ch. 14.2 Ex 7 + Topic 3 Q1, Q2, Q8</span>
+            <h4>Reversing the Order of Integration &amp; Nested \(u\)-Substitution Integrals</h4>
           </div>
           <label class="recap-check"><input type="checkbox" data-recap-id="r3-2" onchange="updateRecapProgress()" /> Done</label>
         </div>
-        <p><strong>Why it is a Master Problem:</strong> These are the integration-heavy problems where students lose marks on algebra or calculus techniques rather than limits: nested \(u\)-sub (Q1, Q2, Q8), factoring separable variables (Q19), and circular domains \(x^2+y^2\le R^2\) (Q13).</p>
+
         <div class="chain-flow">
-          <span class="chain-step">1. Hold Outer Var Constant</span>
+          <span class="chain-step">Sketch &amp; Flip Type II &rarr; Type I</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">2. Spot \(u\)-Sub / Separate \(g(x)h(y)\)</span>
+          <span class="chain-step">Nested \(u\)-Sub (\(u=x^2+y^2+1\))</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">3. Update Limits for \(u\)</span>
-          <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">4. Semicircle / Trig / Polar Check</span>
+          <span class="chain-step">Variable-Limit \(u\)-Sub (\(u=y^3\))</span>
         </div>
-        <div class="recap-blueprint">
-          <strong>3 High-Speed Patterns:</strong><br>
-          1. <em>Nested \(u\)-sub:</em> Q1 (\(u = x^2+y^2+1\)), Q2 (\(u = y^3\)), Q8 (\(u = x^2\)).<br>
-          2. <em>Separable rectangle:</em> \(\int_a^b\int_c^d g(x)h(y)\,dy\,dx = \left(\int_a^b g(x)\,dx\right)\left(\int_c^d h(y)\,dy\right)\) (saves huge time in Q10 &amp; Q19!).<br>
-          3. <em>Circle \(x^2+y^2\le R^2\):</em> Bounds \(y\in[-\sqrt{R^2-x^2},\sqrt{R^2-x^2}]\), use \(\int_{-R}^R \sqrt{R^2-x^2}\,dx = \frac{1}{2}\pi R^2\) and verify with polar \(dA=r\,dr\,d\theta\).
+
+        <div class="recap-problem-box">
+          <strong>Problem:</strong> Evaluate:
+          <ol type="a">
+            <li>\(\displaystyle\int_0^2 \int_{y/2}^1 e^{x^2}\,dx\,dy\) &nbsp;(by reversing the order of integration).</li>
+            <li>\(\displaystyle\int_0^1 \int_0^1 \frac{xy}{\sqrt{x^2 + y^2 + 1}}\,dx\,dy\).</li>
+            <li>\(\displaystyle\int_0^2 \int_{-y}^{2y} x e^{y^3}\,dx\,dy\).</li>
+          </ol>
         </div>
-        <div class="recap-trap">
-          <strong>Exam Trap:</strong> When changing variables to \(u\), either convert the limits to \(u\)-limits immediately OR substitute back to \(x/y\) before plugging in the original limits — never mix \(x\)-limits with a \(u\)-expression!
-        </div>
-        <div class="ref-row">
-          <span>Automatically Covers:</span>
-          <a class="ref-chip" href="#t3-q1">Q1 (Double \(u\)-Sub)</a>
-          <a class="ref-chip" href="#t3-q2">Q2 (\(e^{y^3}\))</a>
-          <a class="ref-chip" href="#t3-q8">Q8 (Triple \(u\)-Sub)</a>
-          <a class="ref-chip" href="#t3-q13">Q13 (Circle Terrain)</a>
-          <a class="ref-chip" href="#t3-q19">Q19 (Signal Energy)</a>
+
+        <div class="sol-body">
+          <span class="sol-label">Full Step-by-Step Solution</span>
+          <div class="subpart">
+            <h4>(a) Reverse Order: \(\displaystyle\int_0^2 \int_{y/2}^1 e^{x^2}\,dx\,dy\)</h4>
+            <p><strong>1. Why reverse?</strong> \(e^{x^2}\) has no elementary antiderivative in \(x\). Read the Type II region: \(x = \frac{y}{2}\) (i.e. \(y = 2x\)) to \(x = 1\), for \(0 \le y \le 2\).</p>
+            <p><strong>2. Rewrite as Type I (\(dy\,dx\)):</strong> Bottom line \(y = 0\), top line \(y = 2x\), for \(0 \le x \le 1\):</p>
+            $$\int_0^1 \int_0^{2x} e^{x^2}\,dy\,dx = \int_0^1 \Big[y\,e^{x^2}\Big]_0^{2x} dx = \int_0^1 2x\,e^{x^2}\,dx$$
+            <p><strong>3. Substitute \(u = x^2 \implies du = 2x\,dx\) (\(x=0 \Rightarrow u=0,\; x=1 \Rightarrow u=1\)):</strong></p>
+            $$= \int_0^1 e^u\,du = \Big[e^u\Big]_0^1 = e^1 - e^0 = \mathbf{e - 1}$$
+          </div>
+
+          <div class="subpart">
+            <h4>(b) Nested Double \(u\)-Sub: \(\displaystyle\int_0^1 \int_0^1 \frac{xy}{\sqrt{x^2 + y^2 + 1}}\,dx\,dy\)</h4>
+            <p><strong>1. Inner integral (\(x\)):</strong> Let \(u = x^2 + y^2 + 1 \implies x\,dx = \frac{1}{2}du\) (\(u: y^2+1 \to y^2+2\)):</p>
+            $$\int_0^1 \frac{xy}{\sqrt{x^2+y^2+1}}\,dx = \frac{y}{2}\int_{y^2+1}^{y^2+2} u^{-1/2}\,du = y\Big[\sqrt{u}\Big]_{y^2+1}^{y^2+2} = y\sqrt{y^2+2} - y\sqrt{y^2+1}$$
+            <p><strong>2. Outer integral (\(y\)):</strong> Set \(v_1 = y^2+2\) (\(2\to 3\)) and \(v_2 = y^2+1\) (\(1\to 2\)), with \(y\,dy = \frac{1}{2}dv\):</p>
+            $$I = \frac{1}{2}\int_2^3 v_1^{1/2}\,dv_1 - \frac{1}{2}\int_1^2 v_2^{1/2}\,dv_2 = \frac{1}{3}\Big[v_1^{3/2}\Big]_2^3 - \frac{1}{3}\Big[v_2^{3/2}\Big]_1^2$$
+            $$= \frac{1}{3}(3\sqrt{3} - 2\sqrt{2}) - \frac{1}{3}(2\sqrt{2} - 1) = \mathbf{\sqrt{3} - \frac{4\sqrt{2}}{3} + \frac{1}{3}}$$
+          </div>
+
+          <div class="subpart">
+            <h4>(c) Variable-Limit \(u\)-Sub: \(\displaystyle\int_0^2 \int_{-y}^{2y} x e^{y^3}\,dx\,dy\)</h4>
+            <p><strong>1. Inner (\(x\)):</strong> \(\displaystyle e^{y^3}\left[\frac{x^2}{2}\right]_{-y}^{2y} = e^{y^3}\left(\frac{4y^2 - y^2}{2}\right) = \frac{3}{2}y^2 e^{y^3}\).</p>
+            <p><strong>2. Outer (\(y\)):</strong> Let \(u = y^3 \implies du = 3y^2\,dy \implies \frac{3}{2}y^2\,dy = \frac{1}{2}du\) (\(u: 0 \to 8\)):</p>
+            $$I = \frac{1}{2}\int_0^8 e^u\,du = \frac{1}{2}\Big[e^u\Big]_0^8 = \mathbf{\frac{e^8 - 1}{2}}$$
+          </div>
         </div>
       </article>
 
-      <!-- Chain 3.3 -->
+      <!-- MASTER MATH 3.3 -->
       <article id="recap-3-3" class="recap-card">
         <div class="recap-card-top">
           <div class="recap-card-title-wrap">
-            <span class="recap-tag">Chain 3.3 &bull; Triple Integrals &amp; Physics</span>
-            <h4>3D Mass, Moments &amp; Center of Mass Master (Plus Dependent-Bound Ordering)</h4>
+            <span class="recap-tag">Master Math 3.3 &bull; Covers Q13 &amp; Ch. 14.2 Ex 6 (Circular Domains)</span>
+            <h4>Volume Over a Circular Region (Full Rectangular Semicircle + Trig Sub + Polar Check)</h4>
           </div>
           <label class="recap-check"><input type="checkbox" data-recap-id="r3-3" onchange="updateRecapProgress()" /> Done</label>
         </div>
-        <p><strong>Why it is a Master Problem:</strong> Computing a 3D center of mass (Q18) requires evaluating <strong>four</strong> triple integrals (Mass \(M\) + Moments \(M_{yz}, M_{xz}, M_{xy}\)) — making every single-integral mass/load/box problem (Q7, Q9–Q11, Q15–Q17) feel effortless by comparison.</p>
+
         <div class="chain-flow">
-          <span class="chain-step">1. Order Bounds (Var Inside &rarr; Const Outside)</span>
+          <span class="chain-step">\(y = \pm\sqrt{4-x^2}\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">2. Mass \(M = \iiint \rho\,dV\)</span>
+          <span class="chain-step">Integrate \(dy\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">3. \(M_{yz}, M_{xz}, M_{xy}\) (+ Symmetry!)</span>
+          <span class="chain-step">Semicircle \(\frac{1}{2}\pi r^2\)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">4. \((\bar{x},\bar{y},\bar{z}) = \left(\frac{M_{yz}}{M}, \frac{M_{xz}}{M}, \frac{M_{xy}}{M}\right)\)</span>
+          <span class="chain-step">Trig Sub \(\cos^4\theta\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">Polar Check</span>
         </div>
-        <div class="recap-blueprint">
-          <strong>Symmetry Time-Saver:</strong> If the solid and density \(\rho(x,y,z)\) remain unchanged when you swap \(x\) and \(y\) (as in Q18: \(\rho = x+y+2z\) on \([0,1]^3\)), state <em>"By symmetry, \(M_{xz} = M_{yz}\)"</em> to cut one full triple integral cleanly!
+
+        <div class="recap-problem-box">
+          <strong>Problem:</strong> The height of a 3D game terrain is \(z = 8 - x^2 - y^2\) over the circular region \(x^2 + y^2 \le 4\). Use a double integral to find the volume of terrain above the ground.
         </div>
-        <div class="recap-trap">
-          <strong>Exam Trap:</strong> For triple integrals with variable bounds (like Ch. 14.5 #48 or Assignment 5b: \(0\le z\le 1,\; z\le y\le 2,\; 0\le x\le yz\)), always place the variable whose bounds depend on TWO others (\(x\)) on the innermost integral, the 1-variable bound (\(y\)) in the middle, and the constants (\(z\)) on the outside!
-        </div>
-        <div class="ref-row">
-          <span>Automatically Covers:</span>
-          <a class="ref-chip" href="#t3-q7">Q7</a>
-          <a class="ref-chip" href="#t3-q9">Q9</a>
-          <a class="ref-chip" href="#t3-q10">Q10</a>
-          <a class="ref-chip" href="#t3-q15">Q15 (CT Mass)</a>
-          <a class="ref-chip" href="#t3-q17">Q17 (Data Load)</a>
-          <a class="ref-chip" href="#t3-q18">Q18 (Center of Mass)</a>
+
+        <div class="sol-body">
+          <span class="sol-label">Full Step-by-Step Solution</span>
+          <p class="step-title">Step 1: Set up Type I rectangular limits for \(x^2 + y^2 \le 4\)</p>
+          <p>Solving \(x^2 + y^2 = 4\) gives \(-\sqrt{4-x^2} \le y \le \sqrt{4-x^2}\) for \(-2 \le x \le 2\).</p>
+          $$V = \int_{-2}^2 \int_{-\sqrt{4-x^2}}^{\sqrt{4-x^2}} (8 - x^2 - y^2)\,dy\,dx = \int_{-2}^2 \left[(8-x^2)y - \frac{y^3}{3}\right]_{-\sqrt{4-x^2}}^{\sqrt{4-x^2}} dx$$
+          $$= 2\int_{-2}^2 \left((8 - x^2)\sqrt{4-x^2} - \frac{1}{3}(4 - x^2)^{3/2}\right) dx$$
+          <p class="step-title">Step 2: Rewrite \(8 - x^2 = 4 + (4 - x^2)\) and split cleanly</p>
+          $$V = 2\int_{-2}^2 \left(4\sqrt{4-x^2} + (4-x^2)^{3/2} - \frac{1}{3}(4-x^2)^{3/2}\right) dx = 8\int_{-2}^2 \sqrt{4-x^2}\,dx + \frac{4}{3}\int_{-2}^2 (4-x^2)^{3/2}\,dx$$
+          <p class="step-title">Step 3: Evaluate both integrals explicitly</p>
+          <ul>
+            <li><strong>First term (area of semicircle of radius \(R=2\)):</strong>
+              $$I_1 = 8 \cdot \left(\frac{1}{2}\pi(2)^2\right) = 8(2\pi) = 16\pi$$
+            </li>
+            <li><strong>Second term (trig substitution \(x = 2\sin\theta,\; dx = 2\cos\theta\,d\theta,\; \theta\in[-\frac{\pi}{2}, \frac{\pi}{2}]\)):</strong>
+              $$I_2 = \frac{4}{3}\int_{-\pi/2}^{\pi/2} (4\cos^2\theta)^{3/2}(2\cos\theta)\,d\theta = \frac{64}{3}\int_{-\pi/2}^{\pi/2} \cos^4\theta\,d\theta$$
+              Use power-reduction \(\cos^4\theta = \left(\frac{1+\cos 2\theta}{2}\right)^2 = \frac{1}{4}\left(1 + 2\cos 2\theta + \frac{1+\cos 4\theta}{2}\right) = \frac{3}{8} + \frac{1}{2}\cos 2\theta + \frac{1}{8}\cos 4\theta\):
+              $$I_2 = \frac{64}{3}\left[\frac{3}{8}\theta + \frac{1}{4}\sin 2\theta + \frac{1}{32}\sin 4\theta\right]_{-\pi/2}^{\pi/2} = \frac{64}{3}\left(\frac{3}{8}\cdot\pi + 0 + 0\right) = 8\pi$$
+            </li>
+          </ul>
+          $$V = I_1 + I_2 = 16\pi + 8\pi = \mathbf{24\pi}$$
+          <p class="step-title">Step 4: 5-Second Polar Verification (\(x^2+y^2=r^2,\; dA=r\,dr\,d\theta\))</p>
+          $$V = \int_0^{2\pi}\int_0^2 (8 - r^2)r\,dr\,d\theta = 2\pi\left[4r^2 - \frac{r^4}{4}\right]_0^2 = 2\pi(16 - 4) = 24\pi\ \checkmark$$
+          <div class="answer-box">Answer: Volume \(V = 24\pi \approx 75.40\) cubic units.</div>
         </div>
       </article>
 
-      <!-- Chain 3.4 -->
+      <!-- MASTER MATH 3.4 -->
       <article id="recap-3-4" class="recap-card">
         <div class="recap-card-top">
           <div class="recap-card-title-wrap">
-            <span class="recap-tag">Chain 3.4 &bull; Applied CS / Engineering Integrals</span>
-            <h4>Total Quantity, Average Value &amp; Joint PDF Verification Master</h4>
+            <span class="recap-tag">Master Math 3.4 &bull; Covers Q7–Q11 + Assignment 5(b) + Class Note #48</span>
+            <h4>Dependent-Bound Triple Integral Ordering (Polynomial + Trig + Integration by Parts)</h4>
           </div>
           <label class="recap-check"><input type="checkbox" data-recap-id="r3-4" onchange="updateRecapProgress()" /> Done</label>
         </div>
-        <p><strong>Why it is a Master Problem:</strong> Quick, high-scoring applied CS questions (image brightness, average pixel intensity, and machine-learning joint PDF verification) all share the same rectangular double-integral engine with one extra final check.</p>
+
         <div class="chain-flow">
-          <span class="chain-step">1. Total \(= \iint_R f(x,y)\,dA\)</span>
+          <span class="chain-step">2-Var Bound (Innermost)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">2. Average \(= \frac{\text{Total}}{\text{Area}(R)}\)</span>
+          <span class="chain-step">1-Var Bound (Middle)</span>
           <span class="chain-arrow">&rarr;</span>
-          <span class="chain-step">3. Valid PDF \(\iff f\ge 0\) &amp; Total \(= 1\)</span>
+          <span class="chain-step">Constant Bound (Outer)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">Integration by Parts</span>
         </div>
-        <div class="recap-blueprint">
-          <strong>3-in-1 Check:</strong><br>
-          &bull; <em>Total Brightness (Q12):</em> Just compute \(\iint_R I(x,y)\,dA\).<br>
-          &bull; <em>Average Intensity (Q14):</em> Compute \(\iint_R I(x,y)\,dA\) and <strong>divide by \(\text{Area}(R)\)</strong>.<br>
-          &bull; <em>Joint PDF Check (Q20):</em> State (1) \(f(x,y)\ge 0\) on \(R\), and (2) check whether \(\iint_R f(x,y)\,dA = 1\) (in Q20 it equals \(\frac{3}{2} \neq 1\), so NOT valid!).
+
+        <div class="recap-problem-box">
+          <strong>Problem:</strong> Set up the proper order of integration and evaluate both triple integrals:
+          <ol type="a">
+            <li>\(\displaystyle\iiint_G x\,dV\), where \(G\) is defined by \(0 \le z \le 1,\; z \le y \le 2,\; 0 \le x \le yz\).</li>
+            <li>\(\displaystyle\iiint_G \cos\!\left(\frac{z}{y}\right) dV\), where \(G\) is defined by \(\dfrac{\pi}{6} \le y \le \dfrac{\pi}{2},\; y \le x \le \dfrac{\pi}{2},\; 0 \le z \le xy\).</li>
+          </ol>
         </div>
-        <div class="recap-trap">
-          <strong>Exam Trap:</strong> For Average Value (Q14), students often compute \(\frac{32}{3}\) and stop without dividing by \(\text{Area}(R) = 4\) to get \(\frac{8}{3}\). For Joint PDF (Q20), never forget to mention the non-negativity condition \(f(x,y) \ge 0\).
+
+        <div class="sol-body">
+          <span class="sol-label">Full Step-by-Step Solution</span>
+          <div class="subpart">
+            <h4>(a) \(\displaystyle\iiint_G x\,dV\) &rarr; Order: \(dx\,dy\,dz\)</h4>
+            <p><strong>Ordering:</strong> \(x\) depends on \(y, z\) (inner); \(y\) depends on \(z\) (middle); \(z\) is constant (outer):</p>
+            $$\int_0^1 \int_z^2 \int_0^{yz} x\,dx\,dy\,dz = \int_0^1 \int_z^2 \left[\frac{x^2}{2}\right]_0^{yz} dy\,dz = \int_0^1 \int_z^2 \frac{1}{2}y^2 z^2\,dy\,dz$$
+            $$= \int_0^1 \frac{1}{2}z^2 \left[\frac{y^3}{3}\right]_z^2 dz = \int_0^1 \frac{1}{6}z^2(8 - z^3)\,dz = \int_0^1 \left(\frac{4}{3}z^2 - \frac{1}{6}z^5\right) dz$$
+            $$= \left[\frac{4}{9}z^3 - \frac{1}{36}z^6\right]_0^1 = \frac{4}{9} - \frac{1}{36} = \frac{16 - 1}{36} = \frac{15}{36} = \mathbf{\frac{5}{12}}$$
+          </div>
+
+          <div class="subpart">
+            <h4>(b) \(\displaystyle\iiint_G \cos\!\left(\frac{z}{y}\right) dV\) &rarr; Order: \(dz\,dx\,dy\)</h4>
+            <p><strong>Ordering:</strong> \(z\) depends on \(x, y\) (inner); \(x\) depends on \(y\) (middle); \(y\) is constant (outer):</p>
+            <p><strong>1. Inner (\(z\)):</strong> Using \(\int\cos(z/y)\,dz = y\sin(z/y)\):</p>
+            $$\int_0^{xy} \cos\!\left(\frac{z}{y}\right) dz = \left[y\sin\!\left(\frac{z}{y}\right)\right]_0^{xy} = y\sin(x) - 0 = y\sin(x)$$
+            <p><strong>2. Middle (\(x\)):</strong></p>
+            $$\int_y^{\pi/2} y\sin(x)\,dx = y\Big[-\cos(x)\Big]_y^{\pi/2} = y\left(-\cos\frac{\pi}{2} + \cos y\right) = y\cos(y)$$
+            <p><strong>3. Outer (\(y\)) via Integration by Parts (\(u=y \Rightarrow du=dy;\; dv=\cos y\,dy \Rightarrow v=\sin y\)):</strong></p>
+            $$\int_{\pi/6}^{\pi/2} y\cos(y)\,dy = \Big[y\sin(y) + \cos(y)\Big]_{\pi/6}^{\pi/2} = \left(\frac{\pi}{2}(1) + 0\right) - \left(\frac{\pi}{6}\cdot\frac{1}{2} + \frac{\sqrt{3}}{2}\right)$$
+            $$= \frac{\pi}{2} - \frac{\pi}{12} - \frac{\sqrt{3}}{2} = \mathbf{\frac{5\pi}{12} - \frac{\sqrt{3}}{2}}$$
+          </div>
         </div>
-        <div class="ref-row">
-          <span>Automatically Covers:</span>
-          <a class="ref-chip" href="#t3-q12">Q12 (Brightness)</a>
-          <a class="ref-chip" href="#t3-q14">Q14 (Avg Intensity)</a>
-          <a class="ref-chip" href="#t3-q20">Q20 (Joint PDF)</a>
+      </article>
+
+      <!-- MASTER MATH 3.5 -->
+      <article id="recap-3-5" class="recap-card">
+        <div class="recap-card-top">
+          <div class="recap-card-title-wrap">
+            <span class="recap-tag">Master Math 3.5 &bull; Covers Q12, Q14, Q15, Q16, Q17, Q18, Q19, Q20</span>
+            <h4>3D Center of Mass (All 4 Integrals) + Average Value, Signal Energy &amp; Joint PDF Check</h4>
+          </div>
+          <label class="recap-check"><input type="checkbox" data-recap-id="r3-5" onchange="updateRecapProgress()" /> Done</label>
+        </div>
+
+        <div class="chain-flow">
+          <span class="chain-step">Mass \(M = \iiint \rho\,dV\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">Moments \(M_{yz}, M_{xz}, M_{xy}\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">\((\bar{x},\bar{y},\bar{z})\)</span>
+          <span class="chain-arrow">&rarr;</span>
+          <span class="chain-step">Avg Value &amp; Joint PDF &amp; Separable Exp</span>
+        </div>
+
+        <div class="recap-problem-box">
+          <strong>Problem:</strong>
+          <ol type="a">
+            <li>A 3D object occupying the unit cube \(0 \le x, y, z \le 1\) has density \(\rho(x,y,z) = x + y + 2z\). Find its total mass \(M\) and center of mass \((\bar{x}, \bar{y}, \bar{z})\).</li>
+            <li>Find the average pixel intensity of \(I(x,y) = x^2 + y^2\) on \(0 \le x \le 2,\; 0 \le y \le 2\).</li>
+            <li>Determine the total signal energy of \(S(x,y) = 50e^{-0.2(x+y)}\) on \(0 \le x \le 5,\; 0 \le y \le 5\), and verify whether \(f(x,y) = 6xy\) on \(0 \le x,y \le 1\) is a valid joint PDF.</li>
+          </ol>
+        </div>
+
+        <div class="sol-body">
+          <span class="sol-label">Full Step-by-Step Solution</span>
+          <div class="subpart">
+            <h4>(a) 3D Mass &amp; Center of Mass (\(\rho = x + y + 2z\) on \([0,1]^3\))</h4>
+            <p><strong>1. Total Mass \(M\):</strong></p>
+            $$M = \int_0^1 \int_0^1 \int_0^1 (x + y + 2z)\,dx\,dy\,dz = \int_0^1 \int_0^1 \left[\frac{x^2}{2} + xy + 2xz\right]_0^1 dy\,dz$$
+            $$= \int_0^1 \int_0^1 \left(\frac{1}{2} + y + 2z\right) dy\,dz = \int_0^1 \left[\frac{y}{2} + \frac{y^2}{2} + 2yz\right]_0^1 dz = \int_0^1 (1 + 2z)\,dz = \Big[z + z^2\Big]_0^1 = 2$$
+            <p><strong>2. Moment \(M_{yz} = \iiint x\rho\,dV\):</strong></p>
+            $$M_{yz} = \int_0^1 \int_0^1 \int_0^1 (x^2 + xy + 2xz)\,dx\,dy\,dz = \int_0^1 \int_0^1 \left(\frac{1}{3} + \frac{y}{2} + z\right) dy\,dz$$
+            $$= \int_0^1 \left(\frac{1}{3} + \frac{1}{4} + z\right) dz = \int_0^1 \left(\frac{7}{12} + z\right) dz = \frac{7}{12} + \frac{1}{2} = \frac{13}{12}$$
+            <p><strong>3. Moment \(M_{xz} = \iiint y\rho\,dV\):</strong></p>
+            $$M_{xz} = \int_0^1 \int_0^1 \int_0^1 (xy + y^2 + 2yz)\,dx\,dy\,dz = \int_0^1 \int_0^1 \left(\frac{y}{2} + y^2 + 2yz\right) dy\,dz$$
+            $$= \int_0^1 \left(\frac{1}{4} + \frac{1}{3} + z\right) dz = \frac{7}{12} + \frac{1}{2} = \frac{13}{12}$$
+            <p><strong>4. Moment \(M_{xy} = \iiint z\rho\,dV\):</strong></p>
+            $$M_{xy} = \int_0^1 \int_0^1 \int_0^1 (xz + yz + 2z^2)\,dx\,dy\,dz = \int_0^1 \int_0^1 \left(\frac{z}{2} + yz + 2z^2\right) dy\,dz$$
+            $$= \int_0^1 (z + 2z^2)\,dz = \left[\frac{z^2}{2} + \frac{2z^3}{3}\right]_0^1 = \frac{1}{2} + \frac{2}{3} = \frac{7}{6}$$
+            <p><strong>5. Center of Mass Coordinates:</strong></p>
+            $$\bar{x} = \frac{M_{yz}}{M} = \frac{13/12}{2} = \frac{13}{24}, \qquad \bar{y} = \frac{M_{xz}}{M} = \frac{13/12}{2} = \frac{13}{24}, \qquad \bar{z} = \frac{M_{xy}}{M} = \frac{7/6}{2} = \frac{7}{12}$$
+          </div>
+
+          <div class="subpart">
+            <h4>(b) Average Pixel Intensity on \([0,2]\times[0,2]\)</h4>
+            $$\text{Area}(R) = 2 \times 2 = 4, \qquad \iint_R (x^2+y^2)\,dA = \int_0^2 \left[\frac{x^3}{3} + xy^2\right]_0^2 dy = \int_0^2 \left(\frac{8}{3} + 2y^2\right) dy = \frac{16}{3} + \frac{16}{3} = \frac{32}{3}$$
+            $$I_{\text{avg}} = \frac{1}{\text{Area}(R)}\iint_R I(x,y)\,dA = \frac{32/3}{4} = \mathbf{\frac{8}{3}}$$
+          </div>
+
+          <div class="subpart">
+            <h4>(c) Separable Signal Energy &amp; Joint PDF Verification</h4>
+            <p><strong>1. Signal Energy (factorable product \(e^{-0.2x}e^{-0.2y}\)):</strong></p>
+            $$E = 50\left(\int_0^5 e^{-0.2x}\,dx\right)\left(\int_0^5 e^{-0.2y}\,dy\right) = 50\left[-5e^{-0.2x}\right]_0^5\left[-5e^{-0.2y}\right]_0^5 = 50\big(5(1-e^{-1})\big)^2 = \mathbf{1250(1 - e^{-1})^2 \approx 499.47}$$
+            <p><strong>2. Joint PDF check for \(f(x,y) = 6xy\) on \([0,1]^2\):</strong></p>
+            <p>Condition 1: \(6xy \ge 0\) on \([0,1]^2\ \checkmark\). &nbsp;Condition 2:</p>
+            $$\int_0^1 \int_0^1 6xy\,dx\,dy = \int_0^1 6y\left[\frac{x^2}{2}\right]_0^1 dy = \int_0^1 3y\,dy = \left[\frac{3y^2}{2}\right]_0^1 = \frac{3}{2} \neq 1 \implies \mathbf{\text{NOT a valid PDF.}}$$
+          </div>
         </div>
       </article>
     </div>
@@ -2905,19 +3290,18 @@
 <button class="fab-top" id="fabTop" aria-label="Back to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">&uarr;</button>
 
 <script>
-  // Inject per-card reveal buttons for Self-Test mode
-  document.querySelectorAll('.q-card').forEach(card => {
-    const header = card.querySelector('.q-header');
+  // Inject per-card reveal buttons for Self-Test mode (both regular questions and Master Recap maths)
+  document.querySelectorAll('.q-card, .recap-card').forEach(card => {
     const body = card.querySelector('.sol-body');
-    if (header && body) {
+    if (body) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'sol-reveal-btn';
-      btn.textContent = 'Tap to Reveal Solution';
+      btn.textContent = 'Tap to Reveal Full Worked Solution';
       btn.addEventListener('click', () => {
         card.classList.add('revealed');
       });
-      header.insertAdjacentElement('afterend', btn);
+      body.insertAdjacentElement('beforebegin', btn);
     }
   });
 
@@ -2986,7 +3370,7 @@
       if (allBtn) allBtn.classList.add('active');
     }
 
-    document.querySelectorAll('.q-card').forEach(card => {
+    document.querySelectorAll('.q-card, .recap-card').forEach(card => {
       if (!q) {
         card.classList.remove('hidden');
         return;
@@ -3015,7 +3399,7 @@
     const btn = document.getElementById('quizBtn');
     const txt = document.getElementById('quizBtnText');
     if (isQuiz) {
-      document.querySelectorAll('.q-card').forEach(c => c.classList.remove('revealed'));
+      document.querySelectorAll('.q-card, .recap-card').forEach(c => c.classList.remove('revealed'));
       btn.classList.add('active');
       if (txt) txt.textContent = 'Show All';
     } else {
@@ -3076,7 +3460,7 @@
       if (card) card.classList.toggle('done', cb.checked);
       if (cb.checked) doneCount++;
     });
-    const total = boxes.length || 12;
+    const total = boxes.length || 13;
     const txt = document.getElementById('recapCountText');
     const bar = document.getElementById('recapBarFill');
     if (txt) txt.textContent = `${doneCount} / ${total} Mastered`;
