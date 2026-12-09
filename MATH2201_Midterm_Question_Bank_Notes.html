@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATH-2201 Midterm Question Bank — Complete Solved Study Notes (UIU)</title>
+
+  <!-- MathJax 3 for crisp textbook-grade LaTeX rendering -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        packages: {'[+]': ['ams']}
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1e40af;
+      --primary-soft: #eff6ff;
+      --t1: #2563eb;
+      --t1-soft: #eff6ff;
+      --t2: #0d9488;
+      --t2-soft: #f0fdfa;
+      --t3: #b45309;
+      --t3-soft: #fffbeb;
+      --rev: #047857;
+      --rev-soft: #ecfdf5;
+      --ans-bg: #f0fdf4;
+      --ans-border: #16a34a;
+      --warn-bg: #fff7ed;
+      --warn-border: #ea580c;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #273449;
+      --primary: #60a5fa;
+      --primary-soft: #172554;
+      --t1: #60a5fa;
+      --t1-soft: #172554;
+      --t2: #2dd4bf;
+      --t2-soft: #134e4a;
+      --t3: #fbbf24;
+      --t3-soft: #451a03;
+      --rev: #34d399;
+      --rev-soft: #064e3b;
+      --ans-bg: #052e16;
+      --ans-border: #22c55e;
+      --warn-bg: #431407;
+      --warn-border: #f97316;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15.5px;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    .brand span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+    /* Layout */
+    .layout {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 28px;
+      padding: 24px;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+    }
+    .sidebar h2 {
+      margin: 0 0 10px 0;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .toc-group { margin-bottom: 14px; }
+    .toc-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .toc-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 6px;
+      text-decoration: none;
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .toc-pill:hover { color: var(--primary); border-color: var(--primary); }
+
+    /* Main Content */
+    .content {
+      min-width: 0;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero h2 { margin: 0 0 6px 0; font-size: 1.35rem; }
+    .hero p { margin: 4px 0; color: var(--muted); font-size: 0.94rem; }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stat-badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Section Banners */
+    .section-banner {
+      margin: 34px 0 18px 0;
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .section-banner.t1 { background: var(--t1-soft); border-left: 6px solid var(--t1); }
+    .section-banner.t2 { background: var(--t2-soft); border-left: 6px solid var(--t2); }
+    .section-banner.t3 { background: var(--t3-soft); border-left: 6px solid var(--t3); }
+    .section-banner.rev { background: var(--rev-soft); border-left: 6px solid var(--rev); }
+
+    .section-banner .tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+    }
+    .section-banner.t1 .tag { color: var(--t1); }
+    .section-banner.t2 .tag { color: var(--t2); }
+    .section-banner.t3 .tag { color: var(--t3); }
+    .section-banner.rev .tag { color: var(--rev); }
+
+    .section-banner h2 { margin: 2px 0 4px 0; font-size: 1.25rem; }
+    .section-banner p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+    /* Question Cards */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 84px;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .q-num {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+      color: #ffffff;
+    }
+    .t1-num { background: var(--t1); }
+    .t2-num { background: var(--t2); }
+    .t3-num { background: var(--t3); }
+
+    .q-statement {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .sol-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    .step-title {
+      font-weight: 700;
+      color: var(--text);
+      margin: 12px 0 4px 0;
+    }
+
+    .subpart {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: var(--surface-alt);
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .subpart h4 {
+      margin: 0 0 8px 0;
+      font-size: 0.96rem;
+      color: var(--primary);
+    }
+
+    .answer-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--ans-bg);
+      border-left: 4px solid var(--ans-border);
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .note-box {
+      margin: 10px 0;
+      padding: 10px 14px;
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .skipped-card {
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 18px 0 26px 0;
+    }
+    .skipped-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+
+    .diagram-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 12px 0;
+    }
+    .diagram-wrap svg {
+      max-width: 100%;
+      height: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+    }
+
+    /* Formula Sheet Grid */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .formula-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--rev);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .formula-card h3 {
+      margin: 0 0 10px 0;
+      font-size: 1rem;
+      color: var(--rev);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .formula-card ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .formula-card li {
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    .math-scroll {
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 14px; }
+      .sidebar { position: static; max-height: none; }
+      .formula-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .topbar, .sidebar { display: none !important; }
+      .layout { display: block; padding: 0; max-width: 100%; }
+      .q-card, .formula-card, .section-banner {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      body { background: #ffffff; color: #000000; font-size: 11.5pt; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>MATH-2201: Coordinate Geometry &amp; Vector Analysis</h1>
+    <span>United International University (CSE) &bull; Midterm Question Bank (Fall 2026) — Full University-Style Solutions</span>
+  </div>
+  <div class="controls">
+    <button class="btn active" onclick="filterTopic('all', this)">All</button>
+    <button class="btn" onclick="filterTopic('topic1', this)">Topic 1: Vectors &amp; Planes</button>
+    <button class="btn" onclick="filterTopic('topic2', this)">Topic 2: Space Curves</button>
+    <button class="btn" onclick="filterTopic('topic3', this)">Topic 3: Integrals</button>
+    <button class="btn" onclick="filterTopic('revision', this)">Formula Sheet</button>
+    <button class="btn" onclick="toggleTheme()">Dark / Light</button>
+    <button class="btn" onclick="window.print()">Print / PDF</button>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="sidebar">
+    <h2>Quick Navigation</h2>
+
+    <div class="toc-group">
+      <a class="toc-title" href="#topic1">Topic 1: 3D Vectors, Lines &amp; Planes</a>
+      <div class="toc-links">
+        <a class="toc-pill" href="#t1-q1">Q1</a>
+        <a class="toc-pill" href="#t1-q2">Q2</a>
+        <a class="toc-pill" href="#t1-q3">Q3(a–g)</a>
+        <a class="toc-pill" href="#t1-q5">Q5</a>
+        <a class="toc-pill" href="#t1-q6">Q6</a>
+        <a class="toc-pill" href="#t1-q7">Q7</a>
+        <a class="toc-pill" href="#t1-q8">Q8</a>
+        <a class="toc-pill" href="#t1-q9">Q9</a>
+        <a class="toc-pill" href="#t1-q10">Q10</a>
+        <a class="toc-pill" href="#t1-q11">Q11</a>
+        <a class="toc-pill" href="#t1-q12">Q12</a>
+        <a class="toc-pill" href="#t1-q13">Q13</a>
+        <a class="toc-pill" href="#t1-q14">Q14</a>
+        <a class="toc-pill" href="#t1-q15">Q15</a>
+        <a class="toc-pill" href="#t1-q16">Q16</a>
+        <a class="toc-pill" href="#t1-q17">Q17</a>
+        <a class="toc-pill" href="#t1-q18">Q18</a>
+        <a class="toc-pill" href="#t1-q19">Q19</a>
+        <a class="toc-pill" href="#t1-q20">Q20</a>
+        <a class="toc-pill" href="#t1-q21">Q21</a>
+        <a class="toc-pill" href="#t1-q22">Q22</a>
+        <a class="toc-pill" href="#t1-q23">Q23</a>
+        <a class="toc-pill" href="#t1-q25">Q25</a>
+        <a class="toc-pill" href="#t1-q26">Q26</a>
+        <a class="toc-pill" href="#t1-q28">Q28</a>
+        <a class="toc-pill" href="#t1-q30">Q30</a>
+      </div>
+    </div>
+
+    <div class="toc-group">
+      <a class="toc-title" href="#topic2">Topic 2: Vector Functions &amp; Curvature</a>
+      <div class="toc-links">
+        <a class="toc-pill" href="#t2-q1">Q1</a>
+        <a class="toc-pill" href="#t2-q3">Q3</a>
+        <a class="toc-pill" href="#t2-q5">Q5</a>
+        <a class="toc-pill" href="#t2-q6">Q6(a–e)</a>
+      </div>
+    </div>
+
+    <div class="toc-group">
+      <a class="toc-title" href="#topic3">Topic 3: Multiple Integrals</a>
+      <div class="toc-links">
+        <a class="toc-pill" href="#t3-q1">Q1</a>
+        <a class="toc-pill" href="#t3-q2">Q2</a>
+        <a class="toc-pill" href="#t3-q3">Q3</a>
+        <a class="toc-pill" href="#t3-q4">Q4</a>
+        <a class="toc-pill" href="#t3-q5">Q5</a>
+        <a class="toc-pill" href="#t3-q6">Q6</a>
+        <a class="toc-pill" href="#t3-q7">Q7</a>
+        <a class="toc-pill" href="#t3-q8">Q8</a>
+        <a class="toc-pill" href="#t3-q9">Q9</a>
+        <a class="toc-pill" href="#t3-q10">Q10</a>
+        <a class="toc-pill" href="#t3-q12">Q12</a>
+        <a class="toc-pill" href="#t3-q13">Q13</a>
+        <a class="toc-pill" href="#t3-q14">Q14</a>
+        <a class="toc-pill" href="#t3-q15">Q15</a>
+        <a class="toc-pill" href="#t3-q17">Q17</a>
+        <a class="toc-pill" href="#t3-q18">Q18</a>
+        <a class="toc-pill" href="#t3-q19">Q19</a>
+        <a class="toc-pill" href="#t3-q20">Q20</a>
+      </div>
+    </div>
+
+    <div class="toc-group">
+      <a class="toc-title" href="#revision">Final Revision Formula Sheet</a>
+      <div class="toc-links">
+        <a class="toc-pill" href="#rev-vec">Vectors</a>
+        <a class="toc-pill" href="#rev-lines">Lines</a>
+        <a class="toc-pill" href="#rev-planes">Planes</a>
+        <a class="toc-pill" href="#rev-curves">Curves</a>
+        <a class="toc-pill" href="#rev-int">Integrals</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+    <section class="hero">
+      <h2>Complete Midterm Study Note — MATH-2201 (UIU CSE)</h2>
+      <p>Every distinct question type from the Midterm Question Bank is solved with <strong>full university-exam step-by-step derivations</strong> (Given &rarr; Formula &rarr; Explicit Expansion/Integration &rarr; Final Answer). Truly repeated problems are grouped in quick-check tables at the end of each section with their verified final answers so you can still self-test.</p>
+      <div class="hero-stats">
+        <span class="stat-badge">48 Full Step-by-Step Solutions</span>
+        <span class="stat-badge">8 Repeated Questions Quick-Keyed</span>
+        <span class="stat-badge">All Math Symbolically Verified</span>
+        <span class="stat-badge">Complete Exam Formula Sheet Included</span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TOPIC 1 -->
+    <!-- =================================================================== -->
+    <div class="topic-block" data-topic="topic1">
+      <div id="topic1" class="section-banner t1">
+        <div class="tag">Topic 1 &bull; 3D Coordinate Geometry &amp; Vector Algebra</div>
+        <h2>Vectors in 3-Space, Products, Projections, Lines &amp; Planes</h2>
+        <p>Rectangular coordinates in 3-space, dot product, cross product, scalar triple product, orthogonal projections, parametric &amp; symmetric lines, and planes.</p>
+      </div>
+
+      <!-- T1 Q1 -->
+      <article id="t1-q1" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q1</span>
+          <div class="q-statement">Find a vector of length \(5\) units that extends along the line through \(A(0,-1,1)\) and \(B(2,-2,3)\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p class="step-title">Step 1: Find the direction vector \(\overrightarrow{AB}\)</p>
+        $$\overrightarrow{AB} = \langle 2 - 0,\; -2 - (-1),\; 3 - 1 \rangle = \langle 2,\; -1,\; 2 \rangle$$
+        <p class="step-title">Step 2: Find the magnitude \(\|\overrightarrow{AB}\|\)</p>
+        $$\|\overrightarrow{AB}\| = \sqrt{2^2 + (-1)^2 + 2^2} = \sqrt{4 + 1 + 4} = \sqrt{9} = 3$$
+        <p class="step-title">Step 3: Form the unit vector \(\mathbf{u}\) and scale to length \(5\)</p>
+        $$\mathbf{u} = \frac{\overrightarrow{AB}}{\|\overrightarrow{AB}\|} = \left\langle \frac{2}{3},\; -\frac{1}{3},\; \frac{2}{3} \right\rangle$$
+        $$\mathbf{v} = 5\mathbf{u} = 5\left\langle \frac{2}{3},\; -\frac{1}{3},\; \frac{2}{3} \right\rangle = \left\langle \frac{10}{3},\; -\frac{5}{3},\; \frac{10}{3} \right\rangle$$
+        <div class="answer-box">
+          Answer: \(\mathbf{v} = \left\langle \dfrac{10}{3},\; -\dfrac{5}{3},\; \dfrac{10}{3} \right\rangle = \dfrac{10}{3}\mathbf{i} - \dfrac{5}{3}\mathbf{j} + \dfrac{10}{3}\mathbf{k}\) &nbsp;(or the opposite direction \(-\mathbf{v}\)).
+        </div>
+      </article>
+
+      <!-- T1 Q2 -->
+      <article id="t1-q2" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q2</span>
+          <div class="q-statement">Find the direction cosines of the vector \(\mathbf{V} = \mathbf{i} - 4\mathbf{j} + 3\mathbf{k}\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Given \(\mathbf{V} = \langle v_1, v_2, v_3 \rangle = \langle 1, -4, 3 \rangle\).</p>
+        <p class="step-title">Step 1: Compute the magnitude \(\|\mathbf{V}\|\)</p>
+        $$\|\mathbf{V}\| = \sqrt{1^2 + (-4)^2 + 3^2} = \sqrt{1 + 16 + 9} = \sqrt{26}$$
+        <p class="step-title">Step 2: Apply the direction cosine formulas</p>
+        $$\cos\alpha = \frac{v_1}{\|\mathbf{V}\|} = \frac{1}{\sqrt{26}}, \qquad \cos\beta = \frac{v_2}{\|\mathbf{V}\|} = -\frac{4}{\sqrt{26}}, \qquad \cos\gamma = \frac{v_3}{\|\mathbf{V}\|} = \frac{3}{\sqrt{26}}$$
+        <div class="answer-box">
+          Answer: Direction cosines are \(\cos\alpha = \dfrac{1}{\sqrt{26}},\; \cos\beta = -\dfrac{4}{\sqrt{26}},\; \cos\gamma = \dfrac{3}{\sqrt{26}}\).
+          <br><small>(Verification: \(\cos^2\alpha + \cos^2\beta + \cos^2\gamma = \frac{1 + 16 + 9}{26} = 1\).)</small>
+        </div>
+      </article>
+
+      <!-- T1 Q3 -->
+      <article id="t1-q3" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q3</span>
+          <div class="q-statement">Given \(A(3,-1,1),\; B(2,1,-1),\; C(1,0,-2)\). Assume that \(\mathbf{q} = \overrightarrow{OA},\; \mathbf{p} = \overrightarrow{OB},\; \mathbf{w} = \overrightarrow{OC}\). Find parts (a)–(g).</div>
+        </div>
+        <div class="note-box">
+          <strong>Exam Caution:</strong> Read the labels carefully! Here \(\mathbf{q} = \overrightarrow{OA} = \langle 3,-1,1 \rangle\), \(\mathbf{p} = \overrightarrow{OB} = \langle 2,1,-1 \rangle\), and \(\mathbf{w} = \overrightarrow{OC} = \langle 1,0,-2 \rangle\) (notice \(\mathbf{p}\) and \(\mathbf{q}\) are swapped compared to Assignment 1).
+        </div>
+
+        <div class="subpart">
+          <h4>(a) Find the angle between \(\mathbf{q}\) and \(\mathbf{w}\).</h4>
+          $$\mathbf{q} \cdot \mathbf{w} = (3)(1) + (-1)(0) + (1)(-2) = 3 + 0 - 2 = 1$$
+          $$\|\mathbf{q}\| = \sqrt{3^2 + (-1)^2 + 1^2} = \sqrt{11}, \qquad \|\mathbf{w}\| = \sqrt{1^2 + 0^2 + (-2)^2} = \sqrt{5}$$
+          $$\cos\theta = \frac{\mathbf{q}\cdot\mathbf{w}}{\|\mathbf{q}\|\|\mathbf{w}\|} = \frac{1}{\sqrt{11}\sqrt{5}} = \frac{1}{\sqrt{55}} \implies \theta = \cos^{-1}\!\left(\frac{1}{\sqrt{55}}\right) \approx 82.25^\circ$$
+        </div>
+
+        <div class="subpart">
+          <h4>(b) Find a vector \(\mathbf{v}\) orthogonal to both \(\mathbf{p}\) and \(\mathbf{w}\).</h4>
+          <p>The cross product \(\mathbf{p} \times \mathbf{w}\) is orthogonal to both \(\mathbf{p}\) and \(\mathbf{w}\):</p>
+          $$\mathbf{v} = \mathbf{p} \times \mathbf{w} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 2 & 1 & -1 \\ 1 & 0 & -2 \end{vmatrix} = \big((1)(-2)-(-1)(0)\big)\mathbf{i} - \big((2)(-2)-(-1)(1)\big)\mathbf{j} + \big((2)(0)-(1)(1)\big)\mathbf{k}$$
+          $$= (-2)\mathbf{i} - (-4+1)\mathbf{j} + (-1)\mathbf{k} = -2\mathbf{i} + 3\mathbf{j} - \mathbf{k} = \langle -2, 3, -1 \rangle$$
+        </div>
+
+        <div class="subpart">
+          <h4>(c) Find the vector component (orthogonal projection) of \(\mathbf{q}\) along \(\mathbf{p}\) and orthogonal to \(\mathbf{p}\).</h4>
+          $$\mathbf{q}\cdot\mathbf{p} = (3)(2) + (-1)(1) + (1)(-1) = 6 - 1 - 1 = 4, \qquad \|\mathbf{p}\|^2 = 2^2 + 1^2 + (-1)^2 = 6$$
+          <p><strong>1. Vector component of \(\mathbf{q}\) along \(\mathbf{p}\):</strong></p>
+          $$\operatorname{proj}_{\mathbf{p}}\mathbf{q} = \frac{\mathbf{q}\cdot\mathbf{p}}{\|\mathbf{p}\|^2}\,\mathbf{p} = \frac{4}{6}\langle 2,1,-1 \rangle = \frac{2}{3}\langle 2,1,-1 \rangle = \left\langle \frac{4}{3},\; \frac{2}{3},\; -\frac{2}{3} \right\rangle$$
+          <p><strong>2. Vector component of \(\mathbf{q}\) orthogonal to \(\mathbf{p}\):</strong></p>
+          $$\mathbf{q}_{\perp} = \mathbf{q} - \operatorname{proj}_{\mathbf{p}}\mathbf{q} = \langle 3,-1,1 \rangle - \left\langle \frac{4}{3},\; \frac{2}{3},\; -\frac{2}{3} \right\rangle = \left\langle \frac{5}{3},\; -\frac{5}{3},\; \frac{5}{3} \right\rangle$$
+          <small>(Check: \(\mathbf{q}_{\perp}\cdot\mathbf{p} = \frac{10}{3} - \frac{5}{3} - \frac{5}{3} = 0\).)</small>
+        </div>
+
+        <div class="subpart">
+          <h4>(d) Find the area of the triangle \(ABC\).</h4>
+          $$\overrightarrow{AB} = B - A = \langle -1, 2, -2 \rangle, \qquad \overrightarrow{AC} = C - A = \langle -2, 1, -3 \rangle$$
+          $$\overrightarrow{AB} \times \overrightarrow{AC} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ -1 & 2 & -2 \\ -2 & 1 & -3 \end{vmatrix} = (-6+2)\mathbf{i} - (3-4)\mathbf{j} + (-1+4)\mathbf{k} = \langle -4, 1, 3 \rangle$$
+          $$\text{Area} = \frac{1}{2}\|\overrightarrow{AB}\times\overrightarrow{AC}\| = \frac{1}{2}\sqrt{(-4)^2 + 1^2 + 3^2} = \frac{\sqrt{26}}{2} \text{ sq. units}$$
+        </div>
+
+        <div class="subpart">
+          <h4>(e) Do the three vectors \(\mathbf{p}, \mathbf{q}, \mathbf{w}\) lie in the same plane?</h4>
+          <p>Compute the scalar triple product \(\mathbf{q}\cdot(\mathbf{p}\times\mathbf{w})\) using \(\mathbf{p}\times\mathbf{w} = \langle -2, 3, -1 \rangle\) from (b):</p>
+          $$\mathbf{q}\cdot(\mathbf{p}\times\mathbf{w}) = \langle 3,-1,1 \rangle \cdot \langle -2,3,-1 \rangle = -6 - 3 - 1 = -10 \neq 0$$
+          <p>Since the scalar triple product is nonzero, \(\mathbf{p}, \mathbf{q}, \mathbf{w}\) do <strong>not</strong> lie in the same plane (not coplanar).</p>
+        </div>
+
+        <div class="subpart">
+          <h4>(f) Find the equation of the plane passing through \(A, B, C\).</h4>
+          <p>Normal vector \(\mathbf{n} = \overrightarrow{AB}\times\overrightarrow{AC} = \langle -4, 1, 3 \rangle\) from (d), passing through \(A(3,-1,1)\):</p>
+          $$-4(x - 3) + 1(y + 1) + 3(z - 1) = 0 \implies -4x + 12 + y + 1 + 3z - 3 = 0$$
+          $$-4x + y + 3z + 10 = 0 \implies \mathbf{4x - y - 3z = 10}$$
+        </div>
+
+        <div class="subpart">
+          <h4>(g) Find the equation of the plane passing through \(C(1,0,-2)\) with normal vector \(\overrightarrow{AB}\).</h4>
+          <p>Normal vector \(\mathbf{n} = \overrightarrow{AB} = \langle -1, 2, -2 \rangle\), point \(C(1,0,-2)\):</p>
+          $$-1(x - 1) + 2(y - 0) - 2(z + 2) = 0 \implies -x + 1 + 2y - 2z - 4 = 0$$
+          $$-x + 2y - 2z - 3 = 0 \implies \mathbf{x - 2y + 2z = -3}$$
+        </div>
+      </article>
+
+      <!-- T1 Q5 -->
+      <article id="t1-q5" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q5</span>
+          <div class="q-statement">Use a scalar triple product to find the volume of the parallelepiped with adjacent edges \(\mathbf{u} = \langle 2,-6,2 \rangle,\; \mathbf{v} = \langle 0,4,-2 \rangle,\; \mathbf{w} = \langle 2,2,-4 \rangle\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Formula: \(V = |\mathbf{u}\cdot(\mathbf{v}\times\mathbf{w})|\).</p>
+        <p class="step-title">Step 1: Compute the determinant \(\mathbf{u}\cdot(\mathbf{v}\times\mathbf{w})\)</p>
+        $$\mathbf{u}\cdot(\mathbf{v}\times\mathbf{w}) = \begin{vmatrix} 2 & -6 & 2 \\ 0 & 4 & -2 \\ 2 & 2 & -4 \end{vmatrix}$$
+        $$= 2\big((4)(-4) - (-2)(2)\big) - (-6)\big((0)(-4) - (-2)(2)\big) + 2\big((0)(2) - (4)(2)\big)$$
+        $$= 2(-16 + 4) + 6(0 + 4) + 2(0 - 8) = 2(-12) + 6(4) + 2(-8) = -24 + 24 - 16 = -16$$
+        <p class="step-title">Step 2: Take the absolute value</p>
+        $$V = |-16| = 16$$
+        <div class="answer-box">Answer: Volume \(= 16\) cubic units.</div>
+      </article>
+
+      <!-- T1 Q6 -->
+      <article id="t1-q6" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q6</span>
+          <div class="q-statement">Determine whether the vectors \(\mathbf{u} = \langle 1,-2,1 \rangle,\; \mathbf{v} = \langle 3,0,-2 \rangle,\; \mathbf{w} = \langle 5,-4,0 \rangle\) lie in the same plane.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Three vectors are coplanar if and only if their scalar triple product equals \(0\).</p>
+        $$\mathbf{u}\cdot(\mathbf{v}\times\mathbf{w}) = \begin{vmatrix} 1 & -2 & 1 \\ 3 & 0 & -2 \\ 5 & -4 & 0 \end{vmatrix}$$
+        $$= 1\big((0)(0) - (-2)(-4)\big) - (-2)\big((3)(0) - (-2)(5)\big) + 1\big((3)(-4) - (0)(5)\big)$$
+        $$= 1(0 - 8) + 2(0 + 10) + 1(-12 - 0) = -8 + 20 - 12 = 0$$
+        <div class="answer-box">Answer: Since \(\mathbf{u}\cdot(\mathbf{v}\times\mathbf{w}) = 0\), the three vectors <strong>lie in the same plane (coplanar)</strong>.</div>
+      </article>
+
+      <!-- T1 Q7 -->
+      <article id="t1-q7" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q7</span>
+          <div class="q-statement">Two aircraft depart simultaneously with flight directions \(\mathbf{a} = 3\mathbf{i} + 2\mathbf{j} + 6\mathbf{k}\) and \(\mathbf{b} = 2\mathbf{i} - 2\mathbf{j} + 5\mathbf{k}\). Find the angle between the two flight paths.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        $$\mathbf{a}\cdot\mathbf{b} = (3)(2) + (2)(-2) + (6)(5) = 6 - 4 + 30 = 32$$
+        $$\|\mathbf{a}\| = \sqrt{3^2 + 2^2 + 6^2} = \sqrt{9 + 4 + 36} = \sqrt{49} = 7$$
+        $$\|\mathbf{b}\| = \sqrt{2^2 + (-2)^2 + 5^2} = \sqrt{4 + 4 + 25} = \sqrt{33}$$
+        $$\cos\theta = \frac{\mathbf{a}\cdot\mathbf{b}}{\|\mathbf{a}\|\|\mathbf{b}\|} = \frac{32}{7\sqrt{33}} \implies \theta = \cos^{-1}\!\left(\frac{32}{7\sqrt{33}}\right) \approx 37.27^\circ$$
+        <div class="answer-box">Answer: \(\theta = \cos^{-1}\!\left(\dfrac{32}{7\sqrt{33}}\right) \approx 37.27^\circ\).</div>
+      </article>
+
+      <!-- T1 Q8 -->
+      <article id="t1-q8" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q8</span>
+          <div class="q-statement">A robotic arm has two connecting rods \(\mathbf{a} = 4\mathbf{i} + 2\mathbf{j} - 6\mathbf{k}\) and \(\mathbf{b} = 3\mathbf{i} - 6\mathbf{j} - 2\mathbf{k}\). Show whether the rods are perpendicular.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Two nonzero vectors are perpendicular (orthogonal) if and only if \(\mathbf{a}\cdot\mathbf{b} = 0\).</p>
+        $$\mathbf{a}\cdot\mathbf{b} = (4)(3) + (2)(-6) + (-6)(-2) = 12 - 12 + 12 = 12 \neq 0$$
+        <div class="answer-box">Answer: Since \(\mathbf{a}\cdot\mathbf{b} = 12 \neq 0\), the two rods are <strong>not perpendicular</strong>.</div>
+      </article>
+
+      <!-- T1 Q9 -->
+      <article id="t1-q9" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q9</span>
+          <div class="q-statement">Two supporting beams of a solar panel are \(\mathbf{a} = 2\mathbf{i} + 3\mathbf{j} + \mathbf{k}\) and \(\mathbf{b} = 4\mathbf{i} - \mathbf{j} + 2\mathbf{k}\). Find the area of the parallelogram formed by the two beams.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Formula: \(\text{Area of parallelogram} = \|\mathbf{a}\times\mathbf{b}\|\).</p>
+        $$\mathbf{a}\times\mathbf{b} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 2 & 3 & 1 \\ 4 & -1 & 2 \end{vmatrix} = \big((3)(2)-(1)(-1)\big)\mathbf{i} - \big((2)(2)-(1)(4)\big)\mathbf{j} + \big((2)(-1)-(3)(4)\big)\mathbf{k}$$
+        $$= (6+1)\mathbf{i} - (4-4)\mathbf{j} + (-2-12)\mathbf{k} = 7\mathbf{i} + 0\mathbf{j} - 14\mathbf{k}$$
+        $$\text{Area} = \|\mathbf{a}\times\mathbf{b}\| = \sqrt{7^2 + 0^2 + (-14)^2} = \sqrt{49 + 196} = \sqrt{245} = 7\sqrt{5}$$
+        <div class="answer-box">Answer: Area \(= 7\sqrt{5} \approx 15.65\) square units.</div>
+      </article>
+
+      <!-- T1 Q10 -->
+      <article id="t1-q10" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q10</span>
+          <div class="q-statement">Three corner points of a triangular park are \(A(1,2,1),\; B(4,3,5),\; C(2,7,4)\). Find the area enclosed by the three points.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p class="step-title">Step 1: Form two adjacent side vectors from \(A\)</p>
+        $$\overrightarrow{AB} = \langle 4-1,\; 3-2,\; 5-1 \rangle = \langle 3, 1, 4 \rangle, \qquad \overrightarrow{AC} = \langle 2-1,\; 7-2,\; 4-1 \rangle = \langle 1, 5, 3 \rangle$$
+        <p class="step-title">Step 2: Compute \(\overrightarrow{AB}\times\overrightarrow{AC}\)</p>
+        $$\overrightarrow{AB}\times\overrightarrow{AC} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 3 & 1 & 4 \\ 1 & 5 & 3 \end{vmatrix} = (3 - 20)\mathbf{i} - (9 - 4)\mathbf{j} + (15 - 1)\mathbf{k} = \langle -17, -5, 14 \rangle$$
+        <p class="step-title">Step 3: Compute the area of \(\triangle ABC\)</p>
+        $$\text{Area} = \frac{1}{2}\|\overrightarrow{AB}\times\overrightarrow{AC}\| = \frac{1}{2}\sqrt{(-17)^2 + (-5)^2 + 14^2} = \frac{1}{2}\sqrt{289 + 25 + 196} = \frac{\sqrt{510}}{2}$$
+        <div class="answer-box">Answer: Area \(= \dfrac{\sqrt{510}}{2} \approx 11.29\) square units.</div>
+      </article>
+
+      <!-- T1 Q11 -->
+      <article id="t1-q11" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q11</span>
+          <div class="q-statement">A drone starts from \(P(2,-1,4)\) and moves in direction \(\mathbf{d} = 3\mathbf{i} - 2\mathbf{j} + \mathbf{k}\). Find (a) vector equation, (b) parametric equations, and (c) symmetric equations of the flight path.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Here the initial point is \((x_0, y_0, z_0) = (2, -1, 4)\) so \(\mathbf{r}_0 = \langle 2, -1, 4 \rangle\), and direction vector \(\mathbf{d} = \langle a, b, c \rangle = \langle 3, -2, 1 \rangle\).</p>
+        <p><strong>(a) Vector Equation (\(\mathbf{r}(t) = \mathbf{r}_0 + t\mathbf{d}\)):</strong></p>
+        $$\mathbf{r}(t) = \langle 2, -1, 4 \rangle + t\langle 3, -2, 1 \rangle \quad \text{or} \quad \mathbf{r}(t) = (2+3t)\mathbf{i} + (-1-2t)\mathbf{j} + (4+t)\mathbf{k}$$
+        <p><strong>(b) Parametric Equations:</strong></p>
+        $$x = 2 + 3t, \qquad y = -1 - 2t, \qquad z = 4 + t \qquad (-\infty < t < \infty)$$
+        <p><strong>(c) Symmetric Equations (solve each parametric equation for \(t\)):</strong></p>
+        $$\frac{x - 2}{3} = \frac{y + 1}{-2} = \frac{z - 4}{1}$$
+        <div class="answer-box">Answer: (a) \(\mathbf{r}(t) = \langle 2,-1,4\rangle + t\langle 3,-2,1\rangle\); &nbsp;(b) \(x=2+3t,\; y=-1-2t,\; z=4+t\); &nbsp;(c) \(\dfrac{x-2}{3} = \dfrac{y+1}{-2} = z-4\).</div>
+      </article>
+
+      <!-- T1 Q12 -->
+      <article id="t1-q12" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q12</span>
+          <div class="q-statement">The edges of a roof are \(\mathbf{a} = 2\mathbf{i} + \mathbf{j} - \mathbf{k}\) and \(\mathbf{b} = \mathbf{i} + 4\mathbf{j} + 2\mathbf{k}\). Find a vector normal to the roof surface. Hence determine a unit normal vector.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p class="step-title">Step 1: Find normal vector \(\mathbf{n} = \mathbf{a}\times\mathbf{b}\)</p>
+        $$\mathbf{n} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 2 & 1 & -1 \\ 1 & 4 & 2 \end{vmatrix} = \big((1)(2) - (-1)(4)\big)\mathbf{i} - \big((2)(2) - (-1)(1)\big)\mathbf{j} + \big((2)(4) - (1)(1)\big)\mathbf{k}$$
+        $$= (2+4)\mathbf{i} - (4+1)\mathbf{j} + (8-1)\mathbf{k} = 6\mathbf{i} - 5\mathbf{j} + 7\mathbf{k}$$
+        <p class="step-title">Step 2: Normalize \(\mathbf{n}\) to find unit normal vector \(\hat{\mathbf{n}}\)</p>
+        $$\|\mathbf{n}\| = \sqrt{6^2 + (-5)^2 + 7^2} = \sqrt{36 + 25 + 49} = \sqrt{110}$$
+        $$\hat{\mathbf{n}} = \frac{\mathbf{n}}{\|\mathbf{n}\|} = \frac{6}{\sqrt{110}}\mathbf{i} - \frac{5}{\sqrt{110}}\mathbf{j} + \frac{7}{\sqrt{110}}\mathbf{k}$$
+        <div class="answer-box">Answer: Normal vector \(\mathbf{n} = 6\mathbf{i} - 5\mathbf{j} + 7\mathbf{k}\); &nbsp;Unit normal \(\hat{\mathbf{n}} = \left\langle \dfrac{6}{\sqrt{110}},\; -\dfrac{5}{\sqrt{110}},\; \dfrac{7}{\sqrt{110}} \right\rangle\).</div>
+      </article>
+
+      <!-- T1 Q13 -->
+      <article id="t1-q13" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q13</span>
+          <div class="q-statement">The velocity of the wind is \(\mathbf{w} = 6\mathbf{i} + 4\mathbf{j} + 2\mathbf{k}\) (m/s) while the direction of a runway is \(\mathbf{r} = 3\mathbf{i} + 4\mathbf{j}\). Find (a) the vector projection of the wind on the runway, and (b) the scalar component of the wind along the runway.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Write \(\mathbf{w} = \langle 6, 4, 2 \rangle\) and \(\mathbf{r} = \langle 3, 4, 0 \rangle\).</p>
+        $$\mathbf{w}\cdot\mathbf{r} = (6)(3) + (4)(4) + (2)(0) = 18 + 16 + 0 = 34$$
+        $$\|\mathbf{r}\| = \sqrt{3^2 + 4^2 + 0^2} = \sqrt{25} = 5 \implies \|\mathbf{r}\|^2 = 25$$
+        <p><strong>(a) Vector projection of \(\mathbf{w}\) onto \(\mathbf{r}\):</strong></p>
+        $$\operatorname{proj}_{\mathbf{r}}\mathbf{w} = \frac{\mathbf{w}\cdot\mathbf{r}}{\|\mathbf{r}\|^2}\,\mathbf{r} = \frac{34}{25}\langle 3, 4, 0 \rangle = \left\langle \frac{102}{25},\; \frac{136}{25},\; 0 \right\rangle = \frac{102}{25}\mathbf{i} + \frac{136}{25}\mathbf{j}$$
+        <p><strong>(b) Scalar component of \(\mathbf{w}\) along \(\mathbf{r}\):</strong></p>
+        $$\operatorname{comp}_{\mathbf{r}}\mathbf{w} = \frac{\mathbf{w}\cdot\mathbf{r}}{\|\mathbf{r}\|} = \frac{34}{5} = 6.8\text{ m/s}$$
+        <div class="answer-box">Answer: (a) \(\operatorname{proj}_{\mathbf{r}}\mathbf{w} = \dfrac{102}{25}\mathbf{i} + \dfrac{136}{25}\mathbf{j}\); &nbsp;(b) \(\operatorname{comp}_{\mathbf{r}}\mathbf{w} = \dfrac{34}{5} = 6.8\text{ m/s}\).</div>
+      </article>
+
+      <!-- T1 Q14 -->
+      <article id="t1-q14" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q14</span>
+          <div class="q-statement">Find the intersections of the line \(x = -1 + 2t,\; y = 3 + t,\; z = 4 - t\) with the \(xy\)-plane, \(xz\)-plane, and \(yz\)-plane.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p><strong>1. Intersection with \(xy\)-plane (set \(z = 0\)):</strong></p>
+        $$4 - t = 0 \implies t = 4 \implies x = -1 + 2(4) = 7,\; y = 3 + 4 = 7,\; z = 0 \implies \mathbf{(7, 7, 0)}$$
+        <p><strong>2. Intersection with \(xz\)-plane (set \(y = 0\)):</strong></p>
+        $$3 + t = 0 \implies t = -3 \implies x = -1 + 2(-3) = -7,\; y = 0,\; z = 4 - (-3) = 7 \implies \mathbf{(-7, 0, 7)}$$
+        <p><strong>3. Intersection with \(yz\)-plane (set \(x = 0\)):</strong></p>
+        $$-1 + 2t = 0 \implies t = \frac{1}{2} \implies x = 0,\; y = 3 + \frac{1}{2} = \frac{7}{2},\; z = 4 - \frac{1}{2} = \frac{7}{2} \implies \mathbf{\left(0, \frac{7}{2}, \frac{7}{2}\right)}$$
+        <div class="answer-box">Answer: \(xy\)-plane: \((7,7,0)\); &nbsp;\(xz\)-plane: \((-7,0,7)\); &nbsp;\(yz\)-plane: \(\left(0, \dfrac{7}{2}, \dfrac{7}{2}\right)\).</div>
+      </article>
+
+      <!-- T1 Q15 -->
+      <article id="t1-q15" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q15</span>
+          <div class="q-statement">Show that the lines \(L_1: x=2+t,\; y=2+3t,\; z=3+t\) and \(L_2: x=2+t,\; y=3+4t,\; z=4+2t\) intersect, and find their point of intersection.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p class="step-title">Step 1: Use distinct parameters \(t\) for \(L_1\) and \(s\) for \(L_2\)</p>
+        <p>Rewrite \(L_2\) with parameter \(s\): \(x = 2+s,\; y = 3+4s,\; z = 4+2s\). Set coordinates equal:</p>
+        $$\begin{cases} 2 + t = 2 + s & \text{--- (1)} \\ 2 + 3t = 3 + 4s & \text{--- (2)} \\ 3 + t = 4 + 2s & \text{--- (3)} \end{cases}$$
+        <p class="step-title">Step 2: Solve (1) and (2)</p>
+        <p>From (1): \(t = s\). Substitute \(t = s\) into (2):</p>
+        $$2 + 3s = 3 + 4s \implies -s = 1 \implies s = -1 \implies t = -1$$
+        <p class="step-title">Step 3: Verify in equation (3)</p>
+        $$\text{LHS} = 3 + (-1) = 2, \qquad \text{RHS} = 4 + 2(-1) = 2 \quad (\text{LHS} = \text{RHS} \checkmark)$$
+        <p>Since all three equations are satisfied simultaneously, \(L_1\) and \(L_2\) intersect. Plug \(t = -1\) into \(L_1\):</p>
+        $$x = 2 + (-1) = 1, \qquad y = 2 + 3(-1) = -1, \qquad z = 3 + (-1) = 2$$
+        <div class="answer-box">Answer: \(L_1\) and \(L_2\) intersect at the point \((1, -1, 2)\).</div>
+      </article>
+
+      <!-- T1 Q16 -->
+      <article id="t1-q16" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q16</span>
+          <div class="q-statement">Show that the lines \(L_1: x=1+7t,\; y=3+t,\; z=5-3t\) and \(L_2: x=4-t,\; y=6,\; z=7+2t\) are skew and find the distance between these two skew lines.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Extract points and direction vectors (using parameter \(s\) for \(L_2\)):</p>
+        <ul>
+          <li>\(L_1\): point \(P_1(1, 3, 5)\), direction \(\mathbf{d}_1 = \langle 7, 1, -3 \rangle\)</li>
+          <li>\(L_2\): point \(P_2(4, 6, 7)\), direction \(\mathbf{d}_2 = \langle -1, 0, 2 \rangle\)</li>
+        </ul>
+        <p class="step-title">Part 1: Show \(L_1\) and \(L_2\) are skew (not parallel and not intersecting)</p>
+        <p><strong>1. Parallel check:</strong> Since the \(y\)-component of \(\mathbf{d}_2\) is \(0\) while that of \(\mathbf{d}_1\) is \(1\), \(\mathbf{d}_1 \neq k\mathbf{d}_2\). Thus, the lines are <strong>not parallel</strong>.</p>
+        <p><strong>2. Intersection check:</strong> Set \(L_1(t) = L_2(s)\):</p>
+        $$\begin{cases} 1 + 7t = 4 - s & \text{--- (1)} \\ 3 + t = 6 & \text{--- (2)} \\ 5 - 3t = 7 + 2s & \text{--- (3)} \end{cases}$$
+        <p>From (2): \(t = 3\). Substitute into (1): \(1 + 21 = 4 - s \implies s = -18\). Check in (3):</p>
+        $$\text{LHS} = 5 - 3(3) = -4, \qquad \text{RHS} = 7 + 2(-18) = -29 \implies -4 \neq -29$$
+        <p>The system is inconsistent, so the lines do <strong>not intersect</strong>. Because they are neither parallel nor intersecting, \(L_1\) and \(L_2\) are <strong>skew</strong>.</p>
+
+        <p class="step-title">Part 2: Find the distance between the skew lines</p>
+        <p>Formula: \(D = \dfrac{|\overrightarrow{P_1P_2}\cdot(\mathbf{d}_1\times\mathbf{d}_2)|}{\|\mathbf{d}_1\times\mathbf{d}_2\|}\).</p>
+        $$\overrightarrow{P_1P_2} = \langle 4-1,\; 6-3,\; 7-5 \rangle = \langle 3, 3, 2 \rangle$$
+        $$\mathbf{d}_1 \times \mathbf{d}_2 = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 7 & 1 & -3 \\ -1 & 0 & 2 \end{vmatrix} = (2 - 0)\mathbf{i} - (14 - 3)\mathbf{j} + (0 + 1)\mathbf{k} = \langle 2, -11, 1 \rangle$$
+        $$\|\mathbf{d}_1\times\mathbf{d}_2\| = \sqrt{2^2 + (-11)^2 + 1^2} = \sqrt{4 + 121 + 1} = \sqrt{126} = 3\sqrt{14}$$
+        $$|\overrightarrow{P_1P_2}\cdot(\mathbf{d}_1\times\mathbf{d}_2)| = |(3)(2) + (3)(-11) + (2)(1)| = |6 - 33 + 2| = |-25| = 25$$
+        $$D = \frac{25}{\sqrt{126}} = \frac{25}{3\sqrt{14}} = \frac{25\sqrt{14}}{42}$$
+        <div class="answer-box">Answer: The lines are skew, and the shortest distance between them is \(D = \dfrac{25}{\sqrt{126}} = \dfrac{25\sqrt{14}}{42} \approx 2.23\) units.</div>
+      </article>
+
+      <!-- T1 Q17 -->
+      <article id="t1-q17" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q17</span>
+          <div class="q-statement">Determine whether the lines \(L_1: x=3-2t,\; y=4+t,\; z=6-t\) and \(L_2: x=5-4t,\; y=-2+2t,\; z=7-2t\) are parallel.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Extract the direction vectors:</p>
+        $$\mathbf{d}_1 = \langle -2, 1, -1 \rangle, \qquad \mathbf{d}_2 = \langle -4, 2, -2 \rangle$$
+        <p>Compare components by taking ratios:</p>
+        $$\frac{-4}{-2} = 2, \qquad \frac{2}{1} = 2, \qquad \frac{-2}{-1} = 2 \implies \mathbf{d}_2 = 2\mathbf{d}_1$$
+        <p>(Optional check that they are distinct parallel lines: point \((3,4,6)\) on \(L_1\) plugged into \(L_2\) gives \(3=5-4s \Rightarrow s=\frac{1}{2}\), but \(y=-2+2(\frac{1}{2})=-1 \neq 4\), so they do not coincide.)</p>
+        <div class="answer-box">Answer: Since \(\mathbf{d}_2 = 2\mathbf{d}_1\), the lines \(L_1\) and \(L_2\) are <strong>parallel</strong>.</div>
+      </article>
+
+      <!-- T1 Q18 -->
+      <article id="t1-q18" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q18</span>
+          <div class="q-statement">Find the equation of the line of intersection of the planes \(x - y + 2z = 3\) and \(x + 2y + z = 2\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Normal vectors: \(\mathbf{n}_1 = \langle 1, -1, 2 \rangle\) and \(\mathbf{n}_2 = \langle 1, 2, 1 \rangle\).</p>
+        <p class="step-title">Step 1: Find the direction vector \(\mathbf{v} = \mathbf{n}_1 \times \mathbf{n}_2\)</p>
+        $$\mathbf{v} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 1 & -1 & 2 \\ 1 & 2 & 1 \end{vmatrix} = (-1 - 4)\mathbf{i} - (1 - 2)\mathbf{j} + (2 + 1)\mathbf{k} = \langle -5, 1, 3 \rangle$$
+        <p class="step-title">Step 2: Find one point on both planes</p>
+        <p>Set \(y = 0\) in both plane equations (this gives clean integers):</p>
+        $$\begin{cases} x + 2z = 3 \\ x + z = 2 \end{cases} \xrightarrow{\text{subtract}} z = 1 \implies x = 2 - 1 = 1$$
+        <p>So a point on the line of intersection is \(P_0(1, 0, 1)\).</p>
+        <p class="step-title">Step 3: Write the equation of the line</p>
+        <div class="answer-box">
+          Answer: Vector form \(\mathbf{r}(t) = \langle 1, 0, 1 \rangle + t\langle -5, 1, 3 \rangle\); &nbsp;Parametric form \(x = 1 - 5t,\; y = t,\; z = 1 + 3t\).
+        </div>
+      </article>
+
+      <!-- T1 Q19 -->
+      <article id="t1-q19" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q19</span>
+          <div class="q-statement">Find the intersection point of the line \(L: x=4-t,\; y=6,\; z=7+2t\) and the plane \(x - y + z = 1\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Substitute the parametric equations of \(L\) into the plane equation:</p>
+        $$(4 - t) - 6 + (7 + 2t) = 1$$
+        $$(4 - 6 + 7) + (-t + 2t) = 1 \implies 5 + t = 1 \implies t = -4$$
+        <p>Plug \(t = -4\) back into the line \(L\):</p>
+        $$x = 4 - (-4) = 8, \qquad y = 6, \qquad z = 7 + 2(-4) = -1$$
+        <div class="answer-box">Answer: Point of intersection is \((8, 6, -1)\). <small>(Check: \(8 - 6 + (-1) = 1\ \checkmark\))</small></div>
+      </article>
+
+      <!-- T1 Q20 -->
+      <article id="t1-q20" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q20</span>
+          <div class="q-statement">Find the distance between the planes \(x + y + z = 3\) and \(5x + 5y + 5z = 1\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p class="step-title">Step 1: Verify the planes are parallel and match their coefficients \((a, b, c)\)</p>
+        <p>Divide the second plane equation by \(5\):</p>
+        $$x + y + z = 3 \quad (d_1 = 3), \qquad x + y + z = \frac{1}{5} \quad \left(d_2 = \frac{1}{5}\right)$$
+        <p>Both have the exact same normal vector \(\langle a, b, c \rangle = \langle 1, 1, 1 \rangle\), so they are parallel.</p>
+        <p class="step-title">Step 2: Apply the parallel-plane distance formula</p>
+        $$D = \frac{|d_1 - d_2|}{\sqrt{a^2 + b^2 + c^2}} = \frac{\left|3 - \frac{1}{5}\right|}{\sqrt{1^2 + 1^2 + 1^2}} = \frac{\frac{14}{5}}{\sqrt{3}} = \frac{14}{5\sqrt{3}} = \frac{14\sqrt{3}}{15}$$
+        <div class="answer-box">Answer: \(D = \dfrac{14}{5\sqrt{3}} = \dfrac{14\sqrt{3}}{15} \approx 1.62\) units.</div>
+      </article>
+
+      <!-- T1 Q21 -->
+      <article id="t1-q21" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q21</span>
+          <div class="q-statement">Find the distance between the point \((1, -2, 3)\) and the plane \(2x - 2y + z = 4\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Rewrite the plane in standard form \(ax + by + cz + d = 0\): \(2x - 2y + z - 4 = 0\), so \(a=2,\; b=-2,\; c=1,\; d=-4\), and \((x_0, y_0, z_0) = (1, -2, 3)\).</p>
+        $$D = \frac{|ax_0 + by_0 + cz_0 + d|}{\sqrt{a^2 + b^2 + c^2}} = \frac{|2(1) - 2(-2) + 1(3) - 4|}{\sqrt{2^2 + (-2)^2 + 1^2}} = \frac{|2 + 4 + 3 - 4|}{\sqrt{4 + 4 + 1}} = \frac{5}{\sqrt{9}} = \frac{5}{3}$$
+        <div class="answer-box">Answer: \(D = \dfrac{5}{3}\) units.</div>
+      </article>
+
+      <!-- T1 Q22 -->
+      <article id="t1-q22" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q22</span>
+          <div class="q-statement">Find an equation of the plane that passes through the points \(A(-2,1,1),\; B(0,2,3),\; C(1,0,-1)\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        $$\overrightarrow{AB} = \langle 0-(-2),\; 2-1,\; 3-1 \rangle = \langle 2, 1, 2 \rangle, \qquad \overrightarrow{AC} = \langle 1-(-2),\; 0-1,\; -1-1 \rangle = \langle 3, -1, -2 \rangle$$
+        $$\mathbf{n} = \overrightarrow{AB}\times\overrightarrow{AC} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 2 & 1 & 2 \\ 3 & -1 & -2 \end{vmatrix} = (-2 + 2)\mathbf{i} - (-4 - 6)\mathbf{j} + (-2 - 3)\mathbf{k} = \langle 0, 10, -5 \rangle$$
+        <p>Using point \(A(-2,1,1)\):</p>
+        $$0(x + 2) + 10(y - 1) - 5(z - 1) = 0 \implies 10y - 5z - 5 = 0 \xrightarrow{\div 5} 2y - z = 1$$
+        <div class="answer-box">Answer: \(2y - z = 1\) &nbsp;(check: \(B: 2(2)-3=1\); \(C: 2(0)-(-1)=1\ \checkmark\)).</div>
+      </article>
+
+      <!-- T1 Q23 -->
+      <article id="t1-q23" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q23</span>
+          <div class="q-statement">Determine whether the planes \(2x - 8y - 6z - 2 = 0\) and \(-x + 4y + 3z - 5 = 0\) are parallel, perpendicular, or neither.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Normal vectors: \(\mathbf{n}_1 = \langle 2, -8, -6 \rangle\) and \(\mathbf{n}_2 = \langle -1, 4, 3 \rangle\).</p>
+        <p>Check proportionality:</p>
+        $$\frac{2}{-1} = -2, \qquad \frac{-8}{4} = -2, \qquad \frac{-6}{3} = -2 \implies \mathbf{n}_1 = -2\mathbf{n}_2$$
+        <div class="answer-box">Answer: Since \(\mathbf{n}_1 = -2\mathbf{n}_2\) (normal vectors are scalar multiples), the two planes are <strong>parallel</strong>.</div>
+      </article>
+
+      <!-- T1 Q25 -->
+      <article id="t1-q25" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q25</span>
+          <div class="q-statement">The edges of a triangular surface are \(\mathbf{u} = 3\mathbf{i} + \mathbf{j} + 2\mathbf{k}\) and \(\mathbf{v} = 2\mathbf{i} + 4\mathbf{j} - \mathbf{k}\). Determine (a) surface normal, (b) area of the triangle, and (c) angle between the two edges.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p><strong>(a) Surface normal (\(\mathbf{u}\times\mathbf{v}\)):</strong></p>
+        $$\mathbf{n} = \mathbf{u}\times\mathbf{v} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 3 & 1 & 2 \\ 2 & 4 & -1 \end{vmatrix} = (-1 - 8)\mathbf{i} - (-3 - 4)\mathbf{j} + (12 - 2)\mathbf{k} = -9\mathbf{i} + 7\mathbf{j} + 10\mathbf{k}$$
+        <p><strong>(b) Area of the triangle:</strong></p>
+        $$\text{Area} = \frac{1}{2}\|\mathbf{u}\times\mathbf{v}\| = \frac{1}{2}\sqrt{(-9)^2 + 7^2 + 10^2} = \frac{1}{2}\sqrt{81 + 49 + 100} = \frac{\sqrt{230}}{2}$$
+        <p><strong>(c) Angle between \(\mathbf{u}\) and \(\mathbf{v}\):</strong></p>
+        $$\mathbf{u}\cdot\mathbf{v} = (3)(2) + (1)(4) + (2)(-1) = 6 + 4 - 2 = 8$$
+        $$\|\mathbf{u}\| = \sqrt{9 + 1 + 4} = \sqrt{14}, \qquad \|\mathbf{v}\| = \sqrt{4 + 16 + 1} = \sqrt{21}$$
+        $$\cos\theta = \frac{8}{\sqrt{14}\sqrt{21}} = \frac{8}{\sqrt{294}} = \frac{8}{7\sqrt{6}} = \frac{4\sqrt{6}}{21} \implies \theta = \cos^{-1}\!\left(\frac{4\sqrt{6}}{21}\right) \approx 62.19^\circ$$
+        <div class="answer-box">Answer: (a) \(\mathbf{n} = \langle -9,7,10\rangle\); &nbsp;(b) \(\text{Area} = \dfrac{\sqrt{230}}{2}\); &nbsp;(c) \(\theta \approx 62.19^\circ\).</div>
+      </article>
+
+      <!-- T1 Q26 -->
+      <article id="t1-q26" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q26</span>
+          <div class="q-statement">In computer graphics, a laser beam is \(\mathbf{r} = \langle 1,-2,4 \rangle + t\langle 2,3,-1 \rangle\) and a display screen is the plane \(2x - y + z = 8\). Determine the point where the laser beam intersects the screen.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <div class="note-box">
+          <strong>Special Exam Case!</strong> Always check whether \(t\) cancels out — this distinguishes a unique point from a parallel line or a line lying entirely in the plane.
+        </div>
+        <p>Parametric equations of the laser beam: \(x = 1 + 2t,\; y = -2 + 3t,\; z = 4 - t\). Substitute into \(2x - y + z = 8\):</p>
+        $$2(1 + 2t) - (-2 + 3t) + (4 - t) = 8$$
+        $$2 + 4t + 2 - 3t + 4 - t = 8 \implies 8 + 0t = 8 \implies 8 = 8 \text{ (always true for all } t \in \mathbb{R}\text{)}$$
+        <p>Verify geometrically: \(\mathbf{d}\cdot\mathbf{n} = \langle 2,3,-1\rangle\cdot\langle 2,-1,1\rangle = 4-3-1 = 0\) (line is parallel to plane), and the starting point \((1,-2,4)\) satisfies \(2(1)-(-2)+4 = 8\) (lies on the plane).</p>
+        <div class="answer-box">Answer: There is no single unique point — the entire laser beam <strong>lies completely within the display screen plane</strong> (infinitely many intersection points: all points \((1+2t,\; -2+3t,\; 4-t)\)).</div>
+      </article>
+
+      <!-- T1 Q28 -->
+      <article id="t1-q28" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q28</span>
+          <div class="q-statement">A robotic welding machine moves from \(A(2,1,4)\) to \(B(8,5,10)\). Find the vector equation and the parametric equations of the welding path.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Direction vector from \(A\) to \(B\): \(\mathbf{d} = \overrightarrow{AB} = \langle 8-2,\; 5-1,\; 10-4 \rangle = \langle 6, 4, 6 \rangle\).</p>
+        <p>Using starting point \(A(2,1,4)\) so that \(t=0\) gives \(A\) and \(t=1\) gives \(B\) (for the line segment \(0 \le t \le 1\)):</p>
+        <ul>
+          <li><strong>Vector equation:</strong> \(\mathbf{r}(t) = \langle 2, 1, 4 \rangle + t\langle 6, 4, 6 \rangle, \quad 0 \le t \le 1\)</li>
+          <li><strong>Parametric equations:</strong> \(x = 2 + 6t,\quad y = 1 + 4t,\quad z = 4 + 6t \quad (0 \le t \le 1)\)</li>
+        </ul>
+        <div class="answer-box">Answer: \(\mathbf{r}(t) = \langle 2+6t,\; 1+4t,\; 4+6t \rangle\) for \(0 \le t \le 1\) (or \(t \in \mathbb{R}\) for the full infinite line).</div>
+      </article>
+
+      <!-- T1 Q30 -->
+      <article id="t1-q30" class="q-card">
+        <div class="q-header">
+          <span class="q-num t1-num">T1 &bull; Q30</span>
+          <div class="q-statement">Three force vectors acting on a mobile robot are \(\mathbf{F}_1 = \langle 2,1,3 \rangle,\; \mathbf{F}_2 = \langle 1,4,2 \rangle,\; \mathbf{F}_3 = \langle 3,2,5 \rangle\). Determine (a) resultant torque direction using the vector product, (b) volume generated using the scalar triple product, and (c) whether the three vectors are coplanar.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p><strong>(a) Torque direction via vector product:</strong></p>
+        <p>Taking \(\mathbf{F}_1 \times \mathbf{F}_2\) (normal to the plane of \(\mathbf{F}_1, \mathbf{F}_2\)):</p>
+        $$\mathbf{F}_1 \times \mathbf{F}_2 = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 2 & 1 & 3 \\ 1 & 4 & 2 \end{vmatrix} = (2-12)\mathbf{i} - (4-3)\mathbf{j} + (8-1)\mathbf{k} = \langle -10, -1, 7 \rangle$$
+        <small>(Note: Similarly, \(\mathbf{F}_2 \times \mathbf{F}_3 = \langle 16, 1, -10 \rangle\), which we can use directly in part b.)</small>
+        <p><strong>(b) Volume generated by \(\mathbf{F}_1, \mathbf{F}_2, \mathbf{F}_3\):</strong></p>
+        $$\mathbf{F}_1 \cdot (\mathbf{F}_2 \times \mathbf{F}_3) = \begin{vmatrix} 2 & 1 & 3 \\ 1 & 4 & 2 \\ 3 & 2 & 5 \end{vmatrix} = 2(20 - 4) - 1(5 - 6) + 3(2 - 12) = 2(16) - 1(-1) + 3(-10) = 32 + 1 - 30 = 3$$
+        $$V = |3| = 3 \text{ cubic units}$$
+        <p><strong>(c) Coplanarity check:</strong> Since \(\mathbf{F}_1\cdot(\mathbf{F}_2\times\mathbf{F}_3) = 3 \neq 0\), the three force vectors are <strong>not coplanar</strong>.</p>
+        <div class="answer-box">Answer: (a) \(\mathbf{F}_1\times\mathbf{F}_2 = \langle -10,-1,7 \rangle\); &nbsp;(b) \(V = 3\); &nbsp;(c) Not coplanar.</div>
+      </article>
+
+      <!-- Skipped T1 -->
+      <div class="skipped-card">
+        <h3>Skipped Repeated Questions in Topic 1 (Quick Verified Answer Key)</h3>
+        <table>
+          <thead>
+            <tr><th>Question</th><th>Repeated Type (See Full Method In)</th><th>Verified Final Answer</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Q4(a)</strong> \(P(1,5,-2), Q(0,0,0), R(3,5,1)\)</td><td>Triangle area from 3 vertices (see Q3d, Q10)</td><td>\(\text{Area} = \dfrac{\sqrt{374}}{2}\)</td></tr>
+            <tr><td><strong>Q4(b)</strong> \(P(2,0,-3), Q(1,4,5), R(7,2,9)\)</td><td>Triangle area from 3 vertices (see Q3d, Q10)</td><td>\(\text{Area} = 9\sqrt{13}\)</td></tr>
+            <tr><td><strong>Q24</strong> \(\mathbf{s}=\langle 6,2,3\rangle\) onto \(\mathbf{a}=\langle 2,1,1\rangle\)</td><td>Vector projection (see Q3c, Q13)</td><td>\(\operatorname{proj}_{\mathbf{a}}\mathbf{s} = \left\langle \dfrac{17}{3}, \dfrac{17}{6}, \dfrac{17}{6} \right\rangle\)</td></tr>
+            <tr><td><strong>Q27</strong> \(\mathbf{r}=\langle 3,1,2\rangle+t\langle 1,2,1\rangle\) &amp; \(x-y+2z=9\)</td><td>Line–plane intersection (see Q19)</td><td>\(t = 3 \implies (6, 7, 5)\)</td></tr>
+            <tr><td><strong>Q29</strong> Plane through \(A(1,2,1), B(3,5,2), C(5,4,6)\)</td><td>Plane through 3 points (see Q3f, Q22)</td><td>\(13x - 6y - 8z = -7\)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TOPIC 2 -->
+    <!-- =================================================================== -->
+    <div class="topic-block" data-topic="topic2">
+      <div id="topic2" class="section-banner t2">
+        <div class="tag">Topic 2 &bull; Vector Calculus of Space Curves</div>
+        <h2>Vector-Valued Functions, Unit Tangent, Arc Length &amp; Curvature</h2>
+        <p>Velocity, acceleration, speed, unit tangent vector \(\mathbf{T}(t)\), arc length \(L\), and curvature \(\kappa(t)\).</p>
+      </div>
+
+      <!-- T2 Q1 -->
+      <article id="t2-q1" class="q-card">
+        <div class="q-header">
+          <span class="q-num t2-num">T2 &bull; Q1</span>
+          <div class="q-statement">The motion of a particle in a 3D animation is \(\mathbf{r}(t) = \langle t, 2t^2, 3t \rangle,\; 0 \le t \le 2\). Find the velocity vector, acceleration vector, and speed at \(t = 1\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p class="step-title">Step 1: Differentiate to find \(\mathbf{v}(t)\) and \(\mathbf{a}(t)\)</p>
+        $$\mathbf{v}(t) = \mathbf{r}'(t) = \langle 1,\; 4t,\; 3 \rangle$$
+        $$\mathbf{a}(t) = \mathbf{v}'(t) = \mathbf{r}''(t) = \langle 0,\; 4,\; 0 \rangle$$
+        <p class="step-title">Step 2: Evaluate at \(t = 1\)</p>
+        $$\mathbf{v}(1) = \langle 1, 4(1), 3 \rangle = \langle 1, 4, 3 \rangle, \qquad \mathbf{a}(1) = \langle 0, 4, 0 \rangle$$
+        <p class="step-title">Step 3: Compute speed \(\|\mathbf{v}(1)\|\)</p>
+        $$\|\mathbf{v}(1)\| = \sqrt{1^2 + 4^2 + 3^2} = \sqrt{1 + 16 + 9} = \sqrt{26}$$
+        <div class="answer-box">Answer: \(\mathbf{v}(1) = \langle 1,4,3 \rangle\), &nbsp;\(\mathbf{a}(1) = \langle 0,4,0 \rangle\), &nbsp;Speed \(= \sqrt{26}\).</div>
+      </article>
+
+      <!-- T2 Q3 -->
+      <article id="t2-q3" class="q-card">
+        <div class="q-header">
+          <span class="q-num t2-num">T2 &bull; Q3</span>
+          <div class="q-statement">The end-effector of a robotic arm moves along \(\mathbf{r}(t) = \langle t, t^2, t^3 \rangle\). Find the unit tangent vector at \(t = 1\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Formula: \(\mathbf{T}(t) = \dfrac{\mathbf{r}'(t)}{\|\mathbf{r}'(t)\|}\).</p>
+        $$\mathbf{r}'(t) = \langle 1,\; 2t,\; 3t^2 \rangle \implies \mathbf{r}'(1) = \langle 1, 2, 3 \rangle$$
+        $$\|\mathbf{r}'(1)\| = \sqrt{1^2 + 2^2 + 3^2} = \sqrt{1 + 4 + 9} = \sqrt{14}$$
+        $$\mathbf{T}(1) = \frac{\mathbf{r}'(1)}{\|\mathbf{r}'(1)\|} = \left\langle \frac{1}{\sqrt{14}},\; \frac{2}{\sqrt{14}},\; \frac{3}{\sqrt{14}} \right\rangle$$
+        <div class="answer-box">Answer: \(\mathbf{T}(1) = \left\langle \dfrac{1}{\sqrt{14}},\; \dfrac{2}{\sqrt{14}},\; \dfrac{3}{\sqrt{14}} \right\rangle\).</div>
+      </article>
+
+      <!-- T2 Q5 -->
+      <article id="t2-q5" class="q-card">
+        <div class="q-header">
+          <span class="q-num t2-num">T2 &bull; Q5</span>
+          <div class="q-statement">The motion of a user inside a VR environment is \(\mathbf{r}(t) = \langle 2t, \sin t, \cos t \rangle\). Find the arc length of the path from \(t = 0\) to \(t = \pi\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Formula: \(L = \displaystyle\int_a^b \|\mathbf{r}'(t)\|\,dt\).</p>
+        $$\mathbf{r}'(t) = \langle 2,\; \cos t,\; -\sin t \rangle$$
+        $$\|\mathbf{r}'(t)\| = \sqrt{2^2 + \cos^2 t + (-\sin t)^2} = \sqrt{4 + (\cos^2 t + \sin^2 t)} = \sqrt{4 + 1} = \sqrt{5}$$
+        $$L = \int_0^\pi \sqrt{5}\,dt = \Big[\sqrt{5}\,t\Big]_0^\pi = \pi\sqrt{5}$$
+        <div class="answer-box">Answer: Arc length \(L = \pi\sqrt{5} \approx 7.02\) units.</div>
+      </article>
+
+      <!-- T2 Q6 -->
+      <article id="t2-q6" class="q-card">
+        <div class="q-header">
+          <span class="q-num t2-num">T2 &bull; Q6</span>
+          <div class="q-statement">A spacecraft follows the trajectory \(\mathbf{r}(t) = \langle 10\cos t,\; 10\sin t,\; 5t \rangle\). Determine (a) velocity vector, (b) acceleration vector, (c) speed, (d) arc length from \(t=0\) to \(t=2\pi\), and (e) curvature at \(t=\pi\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <div class="subpart">
+          <h4>(a) Velocity vector \(\mathbf{v}(t)\)</h4>
+          $$\mathbf{v}(t) = \mathbf{r}'(t) = \langle -10\sin t,\; 10\cos t,\; 5 \rangle$$
+        </div>
+        <div class="subpart">
+          <h4>(b) Acceleration vector \(\mathbf{a}(t)\)</h4>
+          $$\mathbf{a}(t) = \mathbf{r}''(t) = \langle -10\cos t,\; -10\sin t,\; 0 \rangle$$
+        </div>
+        <div class="subpart">
+          <h4>(c) Speed \(\|\mathbf{v}(t)\|\)</h4>
+          $$\|\mathbf{v}(t)\| = \sqrt{(-10\sin t)^2 + (10\cos t)^2 + 5^2} = \sqrt{100(\sin^2 t + \cos^2 t) + 25} = \sqrt{125} = 5\sqrt{5}$$
+        </div>
+        <div class="subpart">
+          <h4>(d) Arc length from \(t=0\) to \(t=2\pi\)</h4>
+          $$L = \int_0^{2\pi} \|\mathbf{v}(t)\|\,dt = \int_0^{2\pi} 5\sqrt{5}\,dt = \Big[5\sqrt{5}\,t\Big]_0^{2\pi} = 10\pi\sqrt{5}$$
+        </div>
+        <div class="subpart">
+          <h4>(e) Curvature \(\kappa(t)\) at \(t = \pi\)</h4>
+          <p>Formula: \(\kappa(t) = \dfrac{\|\mathbf{r}'(t)\times\mathbf{r}''(t)\|}{\|\mathbf{r}'(t)\|^3}\).</p>
+          $$\mathbf{r}'(t)\times\mathbf{r}''(t) = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ -10\sin t & 10\cos t & 5 \\ -10\cos t & -10\sin t & 0 \end{vmatrix} = (50\sin t)\mathbf{i} - (50\cos t)\mathbf{j} + 100(\sin^2 t + \cos^2 t)\mathbf{k}$$
+          $$= \langle 50\sin t,\; -50\cos t,\; 100 \rangle$$
+          $$\|\mathbf{r}'(t)\times\mathbf{r}''(t)\| = \sqrt{2500\sin^2 t + 2500\cos^2 t + 10000} = \sqrt{12500} = 50\sqrt{5}$$
+          $$\kappa(t) = \frac{50\sqrt{5}}{(5\sqrt{5})^3} = \frac{50\sqrt{5}}{125 \cdot 5\sqrt{5}} = \frac{50}{625} = \frac{2}{25}$$
+          <p>Since \(\kappa(t) = \frac{2}{25}\) is constant for all \(t\), at \(t=\pi\) we have \(\kappa(\pi) = \dfrac{2}{25}\).</p>
+        </div>
+        <div class="answer-box">
+          Answer: (a) \(\langle -10\sin t, 10\cos t, 5\rangle\); &nbsp;(b) \(\langle -10\cos t, -10\sin t, 0\rangle\); &nbsp;(c) \(5\sqrt{5}\); &nbsp;(d) \(10\pi\sqrt{5}\); &nbsp;(e) \(\kappa(\pi) = \dfrac{2}{25}\).
+        </div>
+      </article>
+
+      <!-- Skipped T2 -->
+      <div class="skipped-card">
+        <h3>Skipped Repeated Questions in Topic 2 (Quick Verified Answer Key)</h3>
+        <table>
+          <thead>
+            <tr><th>Question</th><th>Repeated Type (See Full Method In)</th><th>Verified Final Answer</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Q2</strong> \(\mathbf{r}(t)=\langle 3\cos t, 3\sin t, 2t\rangle,\; 0\le t\le 2\pi\)</td><td>Helix arc length (see Q5 &amp; Q6d)</td><td>\(L = 2\pi\sqrt{13}\)</td></tr>
+            <tr><td><strong>Q4</strong> \(\mathbf{r}(t)=\langle 5\cos t, 5\sin t, t\rangle\) at \(t=\pi/2\)</td><td>Helix curvature (see Q6e; shortcut \(\frac{a}{a^2+c^2}\))</td><td>\(\kappa(\pi/2) = \dfrac{5}{5^2+1^2} = \dfrac{5}{26}\)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TOPIC 3 -->
+    <!-- =================================================================== -->
+    <div class="topic-block" data-topic="topic3">
+      <div id="topic3" class="section-banner t3">
+        <div class="tag">Topic 3 &bull; Multivariable Integration</div>
+        <h2>Double &amp; Triple Integrals and Applications (Area, Volume, Mass, Center of Mass)</h2>
+        <p>Iterated integrals, Type I &amp; Type II nonrectangular regions, volume, average value, mass, center of mass, signal energy, and joint PDF verification.</p>
+      </div>
+
+      <!-- T3 Q1 -->
+      <article id="t3-q1" class="q-card">
+        <div class="q-header">
+          <span class="q-num t3-num">T3 &bull; Q1</span>
+          <div class="q-statement">Evaluate the iterated integral: \(\displaystyle\int_0^1 \int_0^1 \frac{xy}{\sqrt{x^2 + y^2 + 1}}\,dx\,dy\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p class="step-title">Step 1: Inner integral with respect to \(x\) (treat \(y\) as constant)</p>
+        <p>Let \(u = x^2 + y^2 + 1 \implies du = 2x\,dx \implies x\,dx = \frac{1}{2}du\). Limits: when \(x=0, u=y^2+1\); when \(x=1, u=y^2+2\).</p>
+        $$\int_0^1 \frac{xy}{\sqrt{x^2+y^2+1}}\,dx = y \int_{y^2+1}^{y^2+2} \frac{1}{2}u^{-1/2}\,du = y\Big[\sqrt{u}\Big]_{y^2+1}^{y^2+2} = y\left(\sqrt{y^2+2} - \sqrt{y^2+1}\right)$$
+        <p class="step-title">Step 2: Outer integral with respect to \(y\)</p>
+        $$I = \int_0^1 y\sqrt{y^2+2}\,dy - \int_0^1 y\sqrt{y^2+1}\,dy$$
+        <p>For the first integral, let \(v_1 = y^2+2 \implies y\,dy = \frac{1}{2}dv_1\) (\(v_1: 2\to 3\)). For the second, let \(v_2 = y^2+1 \implies y\,dy = \frac{1}{2}dv_2\) (\(v_2: 1\to 2\)):</p>
+        $$I = \frac{1}{2}\int_2^3 v_1^{1/2}\,dv_1 - \frac{1}{2}\int_1^2 v_2^{1/2}\,dv_2 = \frac{1}{3}\Big[v_1^{3/2}\Big]_2^3 - \frac{1}{3}\Big[v_2^{3/2}\Big]_1^2$$
+        $$= \frac{1}{3}\left(3\sqrt{3} - 2\sqrt{2}\right) - \frac{1}{3}\left(2\sqrt{2} - 1\right) = \frac{3\sqrt{3} - 4\sqrt{2} + 1}{3}$$
+        <div class="answer-box">Answer: \(\sqrt{3} - \dfrac{4\sqrt{2}}{3} + \dfrac{1}{3} \approx 0.1798\).</div>
+      </article>
+
+      <!-- T3 Q2 -->
+      <article id="t3-q2" class="q-card">
+        <div class="q-header">
+          <span class="q-num t3-num">T3 &bull; Q2</span>
+          <div class="q-statement">Evaluate the iterated integral: \(\displaystyle\int_0^2 \int_{-y}^{2y} x e^{y^3}\,dx\,dy\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p class="step-title">Step 1: Inner integral with respect to \(x\)</p>
+        $$\int_{-y}^{2y} x e^{y^3}\,dx = e^{y^3}\left[\frac{x^2}{2}\right]_{-y}^{2y} = e^{y^3}\left(\frac{(2y)^2}{2} - \frac{(-y)^2}{2}\right) = e^{y^3}\left(\frac{4y^2 - y^2}{2}\right) = \frac{3}{2}y^2 e^{y^3}$$
+        <p class="step-title">Step 2: Outer integral with respect to \(y\) using \(u\)-substitution</p>
+        <p>Let \(u = y^3 \implies du = 3y^2\,dy \implies y^2\,dy = \frac{1}{3}du\). Limits: \(y=0 \Rightarrow u=0\), \(y=2 \Rightarrow u=8\).</p>
+        $$I = \frac{3}{2}\int_0^2 y^2 e^{y^3}\,dy = \frac{3}{2}\cdot\frac{1}{3}\int_0^8 e^u\,du = \frac{1}{2}\Big[e^u\Big]_0^8 = \frac{e^8 - 1}{2}$$
+        <div class="answer-box">Answer: \(\dfrac{e^8 - 1}{2}\).</div>
+      </article>
+
+      <!-- T3 Q3 -->
+      <article id="t3-q3" class="q-card">
+        <div class="q-header">
+          <span class="q-num t3-num">T3 &bull; Q3</span>
+          <div class="q-statement">Use a double integral to find the area enclosed by the equations \(y = -x,\; -x + y = 2,\) and \(y = 2\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p class="step-title">Step 1: Find intersecting vertices</p>
+        <p>Rewrite \(-x + y = 2\) as \(y = x + 2\):</p>
+        <ul>
+          <li>\(y = -x\) and \(y = 2 \implies (-2, 2)\)</li>
+          <li>\(y = x + 2\) and \(y = 2 \implies (0, 2)\)</li>
+          <li>\(y = -x\) and \(y = x + 2 \implies -x = x + 2 \Rightarrow x = -1, y = 1 \implies (-1, 1)\)</li>
+        </ul>
+        <div class="diagram-wrap">
+          <svg width="290" height="190" viewBox="-130 -110 210 150">
+            <line x1="-120" y1="0" x2="60" y2="0" stroke="#94a3b8" stroke-width="1.2"/>
+            <line x1="0" y1="30" x2="0" y2="-100" stroke="#94a3b8" stroke-width="1.2"/>
+            <polygon points="-80,-80 0,-80 -40,-40" fill="rgba(37,99,235,0.18)" stroke="#2563eb" stroke-width="2"/>
+            <circle cx="-80" cy="-80" r="3" fill="#1e40af"/>
+            <circle cx="0" cy="-80" r="3" fill="#1e40af"/>
+            <circle cx="-40" cy="-40" r="3" fill="#1e40af"/>
+            <text x="-118" y="-84" font-size="10" fill="currentColor">(-2,2)</text>
+            <text x="6" y="-82" font-size="10" fill="currentColor">(0,2)</text>
+            <text x="-34" y="-32" font-size="10" fill="currentColor">(-1,1)</text>
+            <text x="-52" y="-88" font-size="10" fill="#2563eb" font-weight="bold">y = 2</text>
+            <text x="-105" y="-44" font-size="9.5" fill="#2563eb">x = -y</text>
+            <text x="2" y="-50" font-size="9.5" fill="#2563eb">x = y-2</text>
+          </svg>
+        </div>
+        <p class="step-title">Step 2: Set up as a Type II region (\(dx\,dy\)) to avoid splitting</p>
+        <p>Left boundary: \(x = -y\); Right boundary: \(x = y - 2\); Vertical bounds: \(1 \le y \le 2\).</p>
+        $$\text{Area} = \int_1^2 \int_{-y}^{y-2} 1\,dx\,dy = \int_1^2 \Big[x\Big]_{-y}^{y-2}\,dy = \int_1^2 \big((y-2) - (-y)\big)\,dy = \int_1^2 (2y - 2)\,dy$$
+        $$= \Big[y^2 - 2y\Big]_1^2 = (4 - 4) - (1 - 2) = 0 - (-1) = 1$$
+        <div class="answer-box">Answer: Area \(= 1\) square unit.</div>
+      </article>
+
+      <!-- T3 Q4 -->
+      <article id="t3-q4" class="q-card">
+        <div class="q-header">
+          <span class="q-num t3-num">T3 &bull; Q4</span>
+          <div class="q-statement">Use a double integral to find the [volume] of the region bounded above by the plane \(x + y + z = 3\) and below by the rectangle \(x = -2,\; y = 1,\; x = 0,\; y = 5\).</div>
+        </div>
+        <div class="note-box">
+          <strong>Question Bank Typo Note:</strong> The printed question says "area", but a 3D region bounded above by a plane \(z = f(x,y)\) and below by a rectangle in the \(xy\)-plane has a <strong>volume</strong> (this matches Class Note Ch. 14.2 Practice #40). Always solve for \(V = \iint_R z\,dA\).
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Solve the plane for \(z\): \(z = 3 - x - y\). The base rectangle is \(-2 \le x \le 0,\; 1 \le y \le 5\).</p>
+        $$V = \int_{-2}^0 \int_1^5 (3 - x - y)\,dy\,dx = \int_{-2}^0 \left[3y - xy - \frac{y^2}{2}\right]_1^5 dx$$
+        $$= \int_{-2}^0 \left[\left(15 - 5x - \frac{25}{2}\right) - \left(3 - x - \frac{1}{2}\right)\right] dx = \int_{-2}^0 (0 - 4x)\,dx = \int_{-2}^0 (-4x)\,dx$$
+        $$= \Big[-2x^2\Big]_{-2}^0 = 0 - (-2)(-2)^2 = 0 - (-8) = 8$$
+        <div class="answer-box">Answer: Volume \(V = 8\) cubic units.</div>
+      </article>
+
+      <!-- T3 Q5 -->
+      <article id="t3-q5" class="q-card">
+        <div class="q-header">
+          <span class="q-num t3-num">T3 &bull; Q5</span>
+          <div class="q-statement">Use a double integral to find the area of the region \(R\) enclosed by \(y = -x + 1,\; y = e^x,\; y = 0,\) and \(x = 2\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p class="step-title">Step 1: Sketch the region and find intersections</p>
+        <ul>
+          <li>\(y = -x + 1\) and \(y = e^x\) intersect at \(x = 0 \implies (0, 1)\) (since \(1 - 0 = e^0 = 1\)).</li>
+          <li>\(y = -x + 1\) meets the \(x\)-axis (\(y = 0\)) at \((1, 0)\).</li>
+          <li>The right vertical boundary is \(x = 2\) (from \((2,0)\) up to \((2, e^2)\)).</li>
+        </ul>
+        <div class="diagram-wrap">
+          <svg width="300" height="200" viewBox="-30 -165 250 190">
+            <line x1="-20" y1="0" x2="200" y2="0" stroke="#94a3b8" stroke-width="1.2"/>
+            <line x1="0" y1="20" x2="0" y2="-155" stroke="#94a3b8" stroke-width="1.2"/>
+            <!-- Region R1 (0 to 1) & R2 (1 to 2), scale x*70, y*18 -->
+            <path d="M 0,-18 L 70,0 L 70,-49 C 48,-35 24,-24 0,-18 Z" fill="rgba(37,99,235,0.20)" stroke="#2563eb" stroke-width="1.6"/>
+            <path d="M 70,0 L 140,0 L 140,-133 C 118,-98 94,-69 70,-49 Z" fill="rgba(13,148,136,0.20)" stroke="#0d9488" stroke-width="1.6"/>
+            <line x1="70" y1="0" x2="70" y2="-49" stroke="#ea580c" stroke-dasharray="4,3" stroke-width="1.5"/>
+            <text x="26" y="-22" font-size="10" fill="#1e40af" font-weight="bold">R₁</text>
+            <text x="102" y="-36" font-size="10" fill="#0d9488" font-weight="bold">R₂</text>
+            <text x="66" y="14" font-size="10" fill="currentColor">1</text>
+            <text x="136" y="14" font-size="10" fill="currentColor">2</text>
+            <text x="-22" y="-16" font-size="10" fill="currentColor">(0,1)</text>
+            <text x="144" y="-130" font-size="10" fill="currentColor">(2,e²)</text>
+            <text x="58" y="-92" font-size="10" fill="#0d9488">y = eˣ</text>
+            <text x="6" y="14" font-size="9.5" fill="#2563eb">y = 1-x</text>
+          </svg>
+        </div>
+        <p class="step-title">Step 2: Split \(R\) into two Type I subregions at \(x = 1\)</p>
+        <p>Because the bottom boundary switches from \(y = 1 - x\) to \(y = 0\) at \(x = 1\):</p>
+        $$\text{Area} = \iint_{R_1} 1\,dA + \iint_{R_2} 1\,dA = \int_0^1 \int_{1-x}^{e^x} 1\,dy\,dx + \int_1^2 \int_0^{e^x} 1\,dy\,dx$$
+        <p class="step-title">Step 3: Evaluate both integrals</p>
+        $$= \int_0^1 \big(e^x - (1 - x)\big)\,dx + \int_1^2 e^x\,dx = \left[e^x - x + \frac{x^2}{2}\right]_0^1 + \Big[e^x\Big]_1^2$$
+        $$= \left[\left(e - 1 + \frac{1}{2}\right) - (1 - 0 + 0)\right] + (e^2 - e) = \left(e - \frac{3}{2}\right) + (e^2 - e) = e^2 - \frac{3}{2}$$
+        <div class="answer-box">Answer: Area \(= e^2 - \dfrac{3}{2} \approx 5.889\) square units.</div>
+      </article>
+
+      <!-- T3 Q6 -->
+      <article id="t3-q6" class="q-card">
+        <div class="q-header">
+          <span class="q-num t3-num">T3 &bull; Q6</span>
+          <div class="q-statement">Find the volume of the solid bounded by \(f(x,y) = 2xy\) and the region \(R\) in the first quadrant enclosed between \(y^2 = 4x\) and \(y = \frac{1}{2}x\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p class="step-title">Step 1: Find intersections</p>
+        <p>Substitute \(x = 2y\) into \(y^2 = 4x\): \(y^2 = 8y \implies y(y - 8) = 0 \implies y = 0, 8\). Thus intersection points are \((0,0)\) and \((16,8)\).</p>
+        <p>In the first quadrant (\(y \ge 0\)), \(y^2 = 4x \implies y = 2\sqrt{x}\) (top curve) and \(y = \frac{1}{2}x\) (bottom curve).</p>
+        <p class="step-title">Step 2: Set up and evaluate Type I double integral</p>
+        $$V = \int_0^{16} \int_{x/2}^{2\sqrt{x}} 2xy\,dy\,dx = \int_0^{16} \Big[x y^2\Big]_{x/2}^{2\sqrt{x}}\,dx = \int_0^{16} \left(x(4x) - x\left(\frac{x^2}{4}\right)\right) dx$$
+        $$= \int_0^{16} \left(4x^2 - \frac{x^3}{4}\right) dx = \left[\frac{4x^3}{3} - \frac{x^4}{16}\right]_0^{16} = \frac{4(16)^3}{3} - \frac{16^4}{16} = \frac{4}{3}(4096) - 4096 = \frac{4096}{3}$$
+        <div class="answer-box">Answer: Volume \(V = \dfrac{4096}{3} \approx 1365.33\) cubic units.</div>
+      </article>
+
+      <!-- T3 Q7 -->
+      <article id="t3-q7" class="q-card">
+        <div class="q-header">
+          <span class="q-num t3-num">T3 &bull; Q7</span>
+          <div class="q-statement">Evaluate the triple integral: \(\displaystyle\int_0^2 \int_{-1}^1 \int_0^2 yz\,dx\,dz\,dy\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p><strong>1. Inner (\(x\)):</strong> \(\displaystyle\int_0^2 yz\,dx = yz\Big[x\Big]_0^2 = 2yz\).</p>
+        <p><strong>2. Middle (\(z\)):</strong> \(\displaystyle\int_{-1}^1 2yz\,dz = 2y\left[\frac{z^2}{2}\right]_{-1}^1 = y\big(1^2 - (-1)^2\big) = y(1 - 1) = 0\).</p>
+        <p><strong>3. Outer (\(y\)):</strong> \(\displaystyle\int_0^2 0\,dy = 0\).</p>
+        <div class="answer-box">Answer: \(0\).</div>
+      </article>
+
+      <!-- T3 Q8 -->
+      <article id="t3-q8" class="q-card">
+        <div class="q-header">
+          <span class="q-num t3-num">T3 &bull; Q8</span>
+          <div class="q-statement">Evaluate the triple integral: \(\displaystyle\int_0^{\pi/4} \int_0^{x^2} \int_0^2 x\cos(y)\,dz\,dy\,dx\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p><strong>1. Inner (\(z\)):</strong></p>
+        $$\int_0^2 x\cos(y)\,dz = x\cos(y)\Big[z\Big]_0^2 = 2x\cos(y)$$
+        <p><strong>2. Middle (\(y\)):</strong></p>
+        $$\int_0^{x^2} 2x\cos(y)\,dy = 2x\Big[\sin(y)\Big]_0^{x^2} = 2x\sin(x^2)$$
+        <p><strong>3. Outer (\(x\)):</strong> Let \(u = x^2 \implies du = 2x\,dx\). Limits: \(x=0 \Rightarrow u=0\), \(x=\frac{\pi}{4} \Rightarrow u = \frac{\pi^2}{16}\).</p>
+        $$\int_0^{\pi/4} 2x\sin(x^2)\,dx = \int_0^{\pi^2/16} \sin(u)\,du = \Big[-\cos(u)\Big]_0^{\pi^2/16} = -\cos\!\left(\frac{\pi^2}{16}\right) + \cos(0) = 1 - \cos\!\left(\frac{\pi^2}{16}\right)$$
+        <div class="answer-box">Answer: \(1 - \cos\!\left(\dfrac{\pi^2}{16}\right) \approx 0.1844\).</div>
+      </article>
+
+      <!-- T3 Q9 -->
+      <article id="t3-q9" class="q-card">
+        <div class="q-header">
+          <span class="q-num t3-num">T3 &bull; Q9</span>
+          <div class="q-statement">Evaluate \(\displaystyle\iiint_B (x^2 + y^2 + z^2)\,dV\), where \(B = \{(x,y,z) : 0 \le x \le 1,\; 0 \le y \le 2,\; 0 \le z \le 3\}\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        $$I = \int_0^3 \int_0^2 \int_0^1 (x^2 + y^2 + z^2)\,dx\,dy\,dz$$
+        <p><strong>1. Inner (\(x\)):</strong> \(\left[\dfrac{x^3}{3} + xy^2 + xz^2\right]_0^1 = \dfrac{1}{3} + y^2 + z^2\).</p>
+        <p><strong>2. Middle (\(y\)):</strong> \(\displaystyle\int_0^2 \left(\frac{1}{3} + y^2 + z^2\right) dy = \left[\frac{y}{3} + \frac{y^3}{3} + yz^2\right]_0^2 = \frac{2}{3} + \frac{8}{3} + 2z^2 = \frac{10}{3} + 2z^2\).</p>
+        <p><strong>3. Outer (\(z\)):</strong></p>
+        $$\int_0^3 \left(\frac{10}{3} + 2z^2\right) dz = \left[\frac{10}{3}z + \frac{2z^3}{3}\right]_0^3 = 10 + \frac{2(27)}{3} = 10 + 18 = 28$$
+        <div class="answer-box">Answer: \(28\).</div>
+      </article>
+
+      <!-- T3 Q10 -->
+      <article id="t3-q10" class="q-card">
+        <div class="q-header">
+          <span class="q-num t3-num">T3 &bull; Q10</span>
+          <div class="q-statement">Evaluate the triple integral: \(\displaystyle\int_0^1 \int_0^\pi \int_0^2 x\sin(y)\,dz\,dy\,dx\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p><strong>1. Inner (\(z\)):</strong> \(\displaystyle\int_0^2 x\sin(y)\,dz = 2x\sin(y)\).</p>
+        <p><strong>2. Middle (\(y\)):</strong> \(\displaystyle\int_0^\pi 2x\sin(y)\,dy = 2x\Big[-\cos(y)\Big]_0^\pi = 2x\big(-(-1) - (-1)\big) = 4x\).</p>
+        <p><strong>3. Outer (\(x\)):</strong> \(\displaystyle\int_0^1 4x\,dx = \Big[2x^2\Big]_0^1 = 2(1) - 0 = 2\).</p>
+        <div class="answer-box">Answer: \(2\).</div>
+      </article>
+
+      <!-- T3 Q12 -->
+      <article id="t3-q12" class="q-card">
+        <div class="q-header">
+          <span class="q-num t3-num">T3 &bull; Q12</span>
+          <div class="q-statement">A grayscale image has intensity \(I(x,y) = 100 + 20x - 10y\) over \(0 \le x \le 4,\; 0 \le y \le 3\). Use a double integral to determine the total brightness.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        $$B = \int_0^3 \int_0^4 (100 + 20x - 10y)\,dx\,dy = \int_0^3 \Big[100x + 10x^2 - 10xy\Big]_0^4\,dy$$
+        $$= \int_0^3 (400 + 160 - 40y)\,dy = \int_0^3 (560 - 40y)\,dy = \Big[560y - 20y^2\Big]_0^3 = 1680 - 180 = 1500$$
+        <div class="answer-box">Answer: Total brightness \(= 1500\).</div>
+      </article>
+
+      <!-- T3 Q13 -->
+      <article id="t3-q13" class="q-card">
+        <div class="q-header">
+          <span class="q-num t3-num">T3 &bull; Q13</span>
+          <div class="q-statement">The height of a terrain in a 3D game is \(z = 8 - x^2 - y^2\) over the circular region \(x^2 + y^2 \le 4\). Use a double integral to determine the volume of terrain above the ground.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Note that on \(x^2+y^2 \le 4\), \(z = 8 - (x^2+y^2) \ge 8 - 4 = 4 > 0\), so the entire surface lies above the ground \(z = 0\).</p>
+        <p class="step-title">Method 1: Rectangular Coordinates (Type I Setup + Trig Substitution)</p>
+        <p>From \(x^2 + y^2 = 4\), we get \(-\sqrt{4-x^2} \le y \le \sqrt{4-x^2}\) for \(-2 \le x \le 2\):</p>
+        $$V = \int_{-2}^2 \int_{-\sqrt{4-x^2}}^{\sqrt{4-x^2}} (8 - x^2 - y^2)\,dy\,dx = \int_{-2}^2 \left[(8-x^2)y - \frac{y^3}{3}\right]_{-\sqrt{4-x^2}}^{\sqrt{4-x^2}} dx$$
+        $$= 2\int_{-2}^2 \left((8-x^2)\sqrt{4-x^2} - \frac{1}{3}(4-x^2)^{3/2}\right) dx$$
+        <p>Split \(8 - x^2 = 4 + (4 - x^2)\) so terms combine cleanly:</p>
+        $$V = 2\int_{-2}^2 \left(4\sqrt{4-x^2} + \frac{2}{3}(4-x^2)^{3/2}\right) dx = 8\int_{-2}^2 \sqrt{4-x^2}\,dx + \frac{4}{3}\int_{-2}^2 (4-x^2)^{3/2}\,dx$$
+        <ul>
+          <li><strong>First integral (semicircle of radius \(2\)):</strong> \(8\left(\frac{1}{2}\pi\cdot 2^2\right) = 16\pi\).</li>
+          <li><strong>Second integral (let \(x = 2\sin\theta,\; dx = 2\cos\theta\,d\theta,\; \theta\in[-\frac{\pi}{2}, \frac{\pi}{2}]\)):</strong>
+            $$\frac{4}{3}\int_{-\pi/2}^{\pi/2} (2\cos\theta)^3(2\cos\theta)\,d\theta = \frac{64}{3}\int_{-\pi/2}^{\pi/2} \cos^4\theta\,d\theta = \frac{64}{3}\cdot\frac{3\pi}{8} = 8\pi$$
+          </li>
+        </ul>
+        $$V = 16\pi + 8\pi = 24\pi$$
+        <p class="step-title">Method 2: Quick Verification via Polar Coordinates (\(x^2+y^2 = r^2,\; dA = r\,dr\,d\theta\))</p>
+        $$V = \int_0^{2\pi} \int_0^2 (8 - r^2)r\,dr\,d\theta = 2\pi\left[4r^2 - \frac{r^4}{4}\right]_0^2 = 2\pi(16 - 4) = 24\pi \quad \checkmark$$
+        <div class="answer-box">Answer: Volume \(V = 24\pi \approx 75.40\) cubic units.</div>
+      </article>
+
+      <!-- T3 Q14 -->
+      <article id="t3-q14" class="q-card">
+        <div class="q-header">
+          <span class="q-num t3-num">T3 &bull; Q14</span>
+          <div class="q-statement">The intensity of an image is \(I(x,y) = x^2 + y^2\). Determine the average pixel intensity over \(0 \le x \le 2,\; 0 \le y \le 2\) using a double integral.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Formula: \(\displaystyle I_{\text{avg}} = \frac{1}{\text{Area}(R)}\iint_R I(x,y)\,dA\).</p>
+        <p><strong>1. Area of square region \(R\):</strong> \(\text{Area}(R) = 2 \times 2 = 4\).</p>
+        <p><strong>2. Double integral of intensity:</strong></p>
+        $$\int_0^2 \int_0^2 (x^2 + y^2)\,dx\,dy = \int_0^2 \left[\frac{x^3}{3} + xy^2\right]_0^2 dy = \int_0^2 \left(\frac{8}{3} + 2y^2\right) dy = \left[\frac{8}{3}y + \frac{2y^3}{3}\right]_0^2 = \frac{16}{3} + \frac{16}{3} = \frac{32}{3}$$
+        <p><strong>3. Average intensity:</strong> \(I_{\text{avg}} = \dfrac{32/3}{4} = \dfrac{8}{3}\).</p>
+        <div class="answer-box">Answer: Average pixel intensity \(= \dfrac{8}{3} \approx 2.67\).</div>
+      </article>
+
+      <!-- T3 Q15 -->
+      <article id="t3-q15" class="q-card">
+        <div class="q-header">
+          <span class="q-num t3-num">T3 &bull; Q15</span>
+          <div class="q-statement">A CT scanner measures tissue density \(\rho(x,y,z) = 2 + x + y + z\) inside the cube \(0 \le x, y, z \le 1\). Use a triple integral to determine the total tissue mass.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        $$M = \int_0^1 \int_0^1 \int_0^1 (2 + x + y + z)\,dx\,dy\,dz$$
+        <p><strong>1. Inner (\(x\)):</strong> \(\left[2x + \dfrac{x^2}{2} + xy + xz\right]_0^1 = \dfrac{5}{2} + y + z\).</p>
+        <p><strong>2. Middle (\(y\)):</strong> \(\displaystyle\int_0^1 \left(\frac{5}{2} + y + z\right) dy = \left[\frac{5}{2}y + \frac{y^2}{2} + yz\right]_0^1 = 3 + z\).</p>
+        <p><strong>3. Outer (\(z\)):</strong> \(\displaystyle\int_0^1 (3 + z)\,dz = \left[3z + \frac{z^2}{2}\right]_0^1 = 3 + \frac{1}{2} = \frac{7}{2}\).</p>
+        <div class="answer-box">Answer: Total tissue mass \(M = \dfrac{7}{2} = 3.5\) units.</div>
+      </article>
+
+      <!-- T3 Q17 -->
+      <article id="t3-q17" class="q-card">
+        <div class="q-header">
+          <span class="q-num t3-num">T3 &bull; Q17</span>
+          <div class="q-statement">The processing load inside a data center is \(L(x,y,z) = 10 + 2x + y - z\) where \(0 \le x \le 2,\; 0 \le y \le 3,\; 0 \le z \le 1\). Find the total processing load using a triple integral.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        $$T = \int_0^1 \int_0^3 \int_0^2 (10 + 2x + y - z)\,dx\,dy\,dz$$
+        <p><strong>1. Inner (\(x\)):</strong> \(\Big[10x + x^2 + xy - xz\Big]_0^2 = 20 + 4 + 2y - 2z = 24 + 2y - 2z\).</p>
+        <p><strong>2. Middle (\(y\)):</strong> \(\displaystyle\int_0^3 (24 + 2y - 2z)\,dy = \Big[24y + y^2 - 2yz\Big]_0^3 = 72 + 9 - 6z = 81 - 6z\).</p>
+        <p><strong>3. Outer (\(z\)):</strong> \(\displaystyle\int_0^1 (81 - 6z)\,dz = \Big[81z - 3z^2\Big]_0^1 = 81 - 3 = 78\).</p>
+        <div class="answer-box">Answer: Total processing load \(= 78\) units.</div>
+      </article>
+
+      <!-- T3 Q18 -->
+      <article id="t3-q18" class="q-card">
+        <div class="q-header">
+          <span class="q-num t3-num">T3 &bull; Q18</span>
+          <div class="q-statement">A 3D object has density \(\rho(x,y,z) = x + y + 2z\). Determine the coordinates of the center of mass of the object occupying \(0 \le x, y, z \le 1\).</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Formulas: \(\bar{x} = \dfrac{M_{yz}}{M},\; \bar{y} = \dfrac{M_{xz}}{M},\; \bar{z} = \dfrac{M_{xy}}{M}\), where \(M = \iiint \rho\,dV\).</p>
+
+        <p class="step-title">Step 1: Compute total mass \(M\)</p>
+        $$M = \int_0^1 \int_0^1 \int_0^1 (x + y + 2z)\,dx\,dy\,dz = \int_0^1 \int_0^1 \left(\frac{1}{2} + y + 2z\right) dy\,dz = \int_0^1 (1 + 2z)\,dz = \Big[z + z^2\Big]_0^1 = 2$$
+
+        <p class="step-title">Step 2: Compute moment \(M_{yz} = \iiint x\rho\,dV\)</p>
+        $$M_{yz} = \int_0^1 \int_0^1 \int_0^1 (x^2 + xy + 2xz)\,dx\,dy\,dz = \int_0^1 \int_0^1 \left(\frac{1}{3} + \frac{y}{2} + z\right) dy\,dz$$
+        $$= \int_0^1 \left(\frac{1}{3} + \frac{1}{4} + z\right) dz = \int_0^1 \left(\frac{7}{12} + z\right) dz = \frac{7}{12} + \frac{1}{2} = \frac{13}{12}$$
+
+        <p class="step-title">Step 3: Compute moment \(M_{xz} = \iiint y\rho\,dV\)</p>
+        <p>By symmetry of \(x\) and \(y\) in both \(\rho(x,y,z) = x+y+2z\) and the cube \([0,1]^3\):</p>
+        $$M_{xz} = \int_0^1 \int_0^1 \int_0^1 (xy + y^2 + 2yz)\,dx\,dy\,dz = \frac{13}{12}$$
+
+        <p class="step-title">Step 4: Compute moment \(M_{xy} = \iiint z\rho\,dV\)</p>
+        $$M_{xy} = \int_0^1 \int_0^1 \int_0^1 (xz + yz + 2z^2)\,dx\,dy\,dz = \int_0^1 \int_0^1 \left(\frac{z}{2} + yz + 2z^2\right) dy\,dz$$
+        $$= \int_0^1 (z + 2z^2)\,dz = \left[\frac{z^2}{2} + \frac{2z^3}{3}\right]_0^1 = \frac{1}{2} + \frac{2}{3} = \frac{7}{6}$$
+
+        <p class="step-title">Step 5: Divide moments by \(M = 2\)</p>
+        $$\bar{x} = \frac{13/12}{2} = \frac{13}{24}, \qquad \bar{y} = \frac{13/12}{2} = \frac{13}{24}, \qquad \bar{z} = \frac{7/6}{2} = \frac{7}{12}$$
+        <div class="answer-box">Answer: Center of mass is \(\left(\dfrac{13}{24},\; \dfrac{13}{24},\; \dfrac{7}{12}\right)\).</div>
+      </article>
+
+      <!-- T3 Q19 -->
+      <article id="t3-q19" class="q-card">
+        <div class="q-header">
+          <span class="q-num t3-num">T3 &bull; Q19</span>
+          <div class="q-statement">The signal strength over a sensor field is \(S(x,y) = 50e^{-0.2(x+y)}\) where \(0 \le x \le 5,\; 0 \le y \le 5\). Use a double integral to determine the total received signal energy.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>Since \(e^{-0.2(x+y)} = e^{-0.2x}e^{-0.2y}\) and the limits are constants, we can integrate step-by-step (or separate variables):</p>
+        $$E = \int_0^5 \int_0^5 50 e^{-0.2x} e^{-0.2y}\,dx\,dy = 50\left(\int_0^5 e^{-0.2x}\,dx\right)\left(\int_0^5 e^{-0.2y}\,dy\right)$$
+        $$\int_0^5 e^{-0.2x}\,dx = \left[\frac{e^{-0.2x}}{-0.2}\right]_0^5 = -5\left(e^{-1} - e^0\right) = 5\left(1 - e^{-1}\right)$$
+        <p>The \(y\)-integral gives the exact same value \(5(1 - e^{-1})\):</p>
+        $$E = 50 \cdot 5(1 - e^{-1}) \cdot 5(1 - e^{-1}) = 1250(1 - e^{-1})^2 \approx 499.47$$
+        <div class="answer-box">Answer: Total received signal energy \(E = 1250(1 - e^{-1})^2 \approx 499.47\) units.</div>
+      </article>
+
+      <!-- T3 Q20 -->
+      <article id="t3-q20" class="q-card">
+        <div class="q-header">
+          <span class="q-num t3-num">T3 &bull; Q20</span>
+          <div class="q-statement">The joint probability density of two normalized features is \(f(x,y) = 6xy\) for \(0 \le x \le 1,\; 0 \le y \le 1\). Use a double integral to verify whether the function is a valid probability density function.</div>
+        </div>
+        <span class="sol-label">Solution</span>
+        <p>A function \(f(x,y)\) is a valid joint PDF on \(R\) if and only if: (1) \(f(x,y) \ge 0\) on \(R\), and (2) \(\displaystyle\iint_R f(x,y)\,dA = 1\).</p>
+        <p><strong>Condition 1:</strong> For \(0 \le x \le 1\) and \(0 \le y \le 1\), \(6xy \ge 0\) holds.</p>
+        <p><strong>Condition 2:</strong> Evaluate the double integral:</p>
+        $$\int_0^1 \int_0^1 6xy\,dx\,dy = \int_0^1 6y\left[\frac{x^2}{2}\right]_0^1 dy = \int_0^1 3y\,dy = \left[\frac{3y^2}{2}\right]_0^1 = \frac{3}{2} \neq 1$$
+        <div class="answer-box">Answer: Since \(\displaystyle\iint_R f(x,y)\,dA = \dfrac{3}{2} \neq 1\), the function is <strong>NOT a valid probability density function</strong>. <small>(It would need to be \(4xy\) to integrate to \(1\).)</small></div>
+      </article>
+
+      <!-- Skipped T3 -->
+      <div class="skipped-card">
+        <h3>Skipped Repeated Questions in Topic 3 (Quick Verified Answer Key)</h3>
+        <table>
+          <thead>
+            <tr><th>Question</th><th>Repeated Type (See Full Method In)</th><th>Verified Final Answer</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Q11</strong> \(\displaystyle\int_0^1\int_0^2\int_0^3 (x+2y+3z)\,dx\,dy\,dz\)</td><td>Linear triple integral over box (see Q15, Q17)</td><td>\(30\)</td></tr>
+            <tr><td><strong>Q16</strong> \(\rho(x,y,z)=5-x-y-z\) on \([0,1]^3\)</td><td>Mass of unit cube (see Q15)</td><td>\(M = \dfrac{7}{2} = 3.5\)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- FINAL FORMULA & EQUATION REVISION SHEET -->
+    <!-- =================================================================== -->
+    <div class="topic-block" data-topic="revision">
+      <div id="revision" class="section-banner rev">
+        <div class="tag">Exam Night Cheat Sheet &bull; MATH-2201 Midterm</div>
+        <h2>Complete Formula &amp; Equation Revision Sheet</h2>
+        <p>Every formula, geometric test, and shortcut needed across all three midterm topics in one place.</p>
+      </div>
+
+      <div class="formula-grid">
+        <!-- Vectors -->
+        <div id="rev-vec" class="formula-card">
+          <h3>1. 3D Vectors, Dot, Cross &amp; Triple Products</h3>
+          <ul>
+            <li><strong>Vector from \(A(x_1,y_1,z_1)\) to \(B(x_2,y_2,z_2)\):</strong> \(\overrightarrow{AB} = \langle x_2-x_1,\; y_2-y_1,\; z_2-z_1 \rangle\)</li>
+            <li><strong>Magnitude &amp; Unit Vector:</strong> \(\|\mathbf{v}\| = \sqrt{v_1^2+v_2^2+v_3^2}\), &nbsp;\(\hat{\mathbf{u}} = \dfrac{\mathbf{v}}{\|\mathbf{v}\|}\), &nbsp;Length \(k\): \(\pm k\hat{\mathbf{u}}\)</li>
+            <li><strong>Direction Cosines:</strong> \(\cos\alpha = \dfrac{v_1}{\|\mathbf{v}\|},\; \cos\beta = \dfrac{v_2}{\|\mathbf{v}\|},\; \cos\gamma = \dfrac{v_3}{\|\mathbf{v}\|}\) &nbsp;(\(\sum \cos^2 = 1\))</li>
+            <li><strong>Dot Product &amp; Angle:</strong> \(\mathbf{a}\cdot\mathbf{b} = a_1b_1+a_2b_2+a_3b_3 = \|\mathbf{a}\|\|\mathbf{b}\|\cos\theta\)</li>
+            <li><strong>Orthogonality Test:</strong> \(\mathbf{a} \perp \mathbf{b} \iff \mathbf{a}\cdot\mathbf{b} = 0\)</li>
+            <li><strong>Projections of \(\mathbf{a}\) onto \(\mathbf{b}\):</strong>
+              <br>Scalar comp: \(\operatorname{comp}_{\mathbf{b}}\mathbf{a} = \dfrac{\mathbf{a}\cdot\mathbf{b}}{\|\mathbf{b}\|}\)
+              <br>Vector proj: \(\operatorname{proj}_{\mathbf{b}}\mathbf{a} = \dfrac{\mathbf{a}\cdot\mathbf{b}}{\|\mathbf{b}\|^2}\mathbf{b}\)
+              <br>Orthogonal comp: \(\mathbf{a}_{\perp} = \mathbf{a} - \operatorname{proj}_{\mathbf{b}}\mathbf{a}\)
+            </li>
+            <li><strong>Cross Product (Normal Vector):</strong> \(\mathbf{a}\times\mathbf{b} = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\a_1&a_2&a_3\\b_1&b_2&b_3\end{vmatrix}\)</li>
+            <li><strong>Areas:</strong> Parallelogram \(= \|\mathbf{a}\times\mathbf{b}\|\); &nbsp;Triangle \(ABC = \dfrac{1}{2}\|\overrightarrow{AB}\times\overrightarrow{AC}\|\)</li>
+            <li><strong>Parallelepiped Volume &amp; Coplanarity:</strong> \(V = |\mathbf{u}\cdot(\mathbf{v}\times\mathbf{w})|\); &nbsp;Coplanar \(\iff \mathbf{u}\cdot(\mathbf{v}\times\mathbf{w}) = 0\)</li>
+          </ul>
+        </div>
+
+        <!-- Lines -->
+        <div id="rev-lines" class="formula-card">
+          <h3>2. Straight Lines in 3-Space</h3>
+          <ul>
+            <li><strong>Vector Eq.:</strong> \(\mathbf{r}(t) = \mathbf{r}_0 + t\mathbf{d}\) through \(P_0(x_0,y_0,z_0)\) along \(\mathbf{d}=\langle a,b,c\rangle\)</li>
+            <li><strong>Parametric Eq.:</strong> \(x = x_0 + at,\; y = y_0 + bt,\; z = z_0 + ct\)</li>
+            <li><strong>Symmetric Eq.:</strong> \(\dfrac{x-x_0}{a} = \dfrac{y-y_0}{b} = \dfrac{z-z_0}{c}\)</li>
+            <li><strong>Coordinate Plane Intersections:</strong> \(xy\)-plane: \(z=0\); &nbsp;\(xz\)-plane: \(y=0\); &nbsp;\(yz\)-plane: \(x=0\)</li>
+            <li><strong>Comparing Two Lines \(L_1(t)\) &amp; \(L_2(s)\):</strong>
+              <br>&bull; <em>Parallel:</em> \(\mathbf{d}_1 = k\mathbf{d}_2\)
+              <br>&bull; <em>Perpendicular:</em> \(\mathbf{d}_1\cdot\mathbf{d}_2 = 0\)
+              <br>&bull; <em>Intersecting:</em> Solve \(L_1(t) = L_2(s)\) for \((t,s)\) consistently in all 3 equations
+              <br>&bull; <em>Skew:</em> Not parallel AND no solution to \(L_1(t) = L_2(s)\)
+            </li>
+            <li><strong>Distance Between Skew Lines:</strong>
+              $$D = \frac{|\overrightarrow{P_1P_2}\cdot(\mathbf{d}_1\times\mathbf{d}_2)|}{\|\mathbf{d}_1\times\mathbf{d}_2\|}$$
+            </li>
+          </ul>
+        </div>
+
+        <!-- Planes -->
+        <div id="rev-planes" class="formula-card">
+          <h3>3. Planes in 3-Space</h3>
+          <ul>
+            <li><strong>Point-Normal Form:</strong> \(a(x-x_0) + b(y-y_0) + c(z-z_0) = 0\) with \(\mathbf{n}=\langle a,b,c\rangle\)</li>
+            <li><strong>Standard Form:</strong> \(ax + by + cz = d\) (or \(ax+by+cz+D=0\))</li>
+            <li><strong>Plane Through 3 Points \(A,B,C\):</strong> Use \(\mathbf{n} = \overrightarrow{AB}\times\overrightarrow{AC}\) and point \(A\)</li>
+            <li><strong>Plane–Plane Relations:</strong> Parallel \(\iff \mathbf{n}_1 = k\mathbf{n}_2\); &nbsp;Perpendicular \(\iff \mathbf{n}_1\cdot\mathbf{n}_2 = 0\)</li>
+            <li><strong>Angle Between Two Planes:</strong> \(\cos\theta = \dfrac{|\mathbf{n}_1\cdot\mathbf{n}_2|}{\|\mathbf{n}_1\|\|\mathbf{n}_2\|}\)</li>
+            <li><strong>Line of Intersection of 2 Planes:</strong> Direction \(\mathbf{v} = \mathbf{n}_1\times\mathbf{n}_2\); find \(P_0\) by setting one variable \(=0\)</li>
+            <li><strong>Line–Plane Relations (Reversed!):</strong> Parallel \(\iff \mathbf{d}\cdot\mathbf{n}=0\); &nbsp;Perpendicular \(\iff \mathbf{d}=k\mathbf{n}\)</li>
+            <li><strong>Point-to-Plane Distance:</strong> \(D = \dfrac{|ax_0+by_0+cz_0+d|}{\sqrt{a^2+b^2+c^2}}\) &nbsp;(for \(ax+by+cz+d=0\))</li>
+            <li><strong>Parallel Planes Distance:</strong> \(D = \dfrac{|d_1 - d_2|}{\sqrt{a^2+b^2+c^2}}\) &nbsp;(after matching \(a,b,c\))</li>
+          </ul>
+        </div>
+
+        <!-- Curves -->
+        <div id="rev-curves" class="formula-card">
+          <h3>4. Vector-Valued Functions &amp; Space Curves</h3>
+          <ul>
+            <li><strong>Component-Wise Calculus:</strong> For \(\mathbf{r}(t)=\langle x(t),y(t),z(t)\rangle\), limits, derivatives, and integrals apply separately to each component.</li>
+            <li><strong>Indefinite Integral:</strong> \(\int \mathbf{r}'(t)\,dt = \mathbf{r}(t) + \mathbf{C}\) (vector constant \(\mathbf{C}\))</li>
+            <li><strong>Kinematics:</strong>
+              <br>Velocity: \(\mathbf{v}(t) = \mathbf{r}'(t)\) &nbsp;|&nbsp; Acceleration: \(\mathbf{a}(t) = \mathbf{r}''(t)\)
+              <br>Speed: \(v(t) = \|\mathbf{v}(t)\| = \sqrt{(x')^2 + (y')^2 + (z')^2}\)
+            </li>
+            <li><strong>Unit Tangent Vector:</strong> \(\mathbf{T}(t) = \dfrac{\mathbf{r}'(t)}{\|\mathbf{r}'(t)\|}\)</li>
+            <li><strong>Arc Length (\(a\le t\le b\)):</strong> \(L = \displaystyle\int_a^b \|\mathbf{r}'(t)\|\,dt\)</li>
+            <li><strong>Arc Length Parametrization:</strong> Compute \(s(t) = \int_{t_0}^t \|\mathbf{r}'(u)\|\,du\), invert for \(t(s)\), substitute into \(\mathbf{r}(t(s))\)</li>
+            <li><strong>Curvature:</strong>
+              $$\kappa(t) = \frac{\|\mathbf{T}'(t)\|}{\|\mathbf{r}'(t)\|} = \frac{\|\mathbf{r}'(t)\times\mathbf{r}''(t)\|}{\|\mathbf{r}'(t)\|^3}$$
+            </li>
+            <li><strong>Circular Helix Shortcut:</strong> For \(\langle a\cos t, a\sin t, ct\rangle\): Speed \(=\sqrt{a^2+c^2}\), &nbsp;\(\kappa = \dfrac{a}{a^2+c^2}\)</li>
+          </ul>
+        </div>
+
+        <!-- Multiple Integrals -->
+        <div id="rev-int" class="formula-card" style="grid-column: 1 / -1;">
+          <h3>5. Double &amp; Triple Integrals (Rectangular &amp; Applications)</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px;">
+            <ul>
+              <li><strong>Type I Region (\(dy\,dx\)):</strong> \(\displaystyle\iint_R f(x,y)\,dA = \int_a^b \int_{g_1(x)}^{g_2(x)} f(x,y)\,dy\,dx\) &nbsp;(bottom curve to top curve)</li>
+              <li><strong>Type II Region (\(dx\,dy\)):</strong> \(\displaystyle\iint_R f(x,y)\,dA = \int_c^d \int_{h_1(y)}^{h_2(y)} f(x,y)\,dx\,dy\) &nbsp;(left curve to right curve)</li>
+              <li><strong>Area of Region \(R\):</strong> \(\text{Area}(R) = \displaystyle\iint_R 1\,dA\)</li>
+              <li><strong>Volume Under \(z = f(x,y)\):</strong> \(V = \displaystyle\iint_R f(x,y)\,dA\)</li>
+              <li><strong>Average Value:</strong> \(f_{\text{avg}} = \dfrac{1}{\text{Area}(R)}\displaystyle\iint_R f(x,y)\,dA\)</li>
+            </ul>
+            <ul>
+              <li><strong>Total Mass (3D Solid \(G\)):</strong> \(M = \displaystyle\iiint_G \rho(x,y,z)\,dV\)</li>
+              <li><strong>Center of Mass \((\bar{x},\bar{y},\bar{z})\):</strong>
+                $$\bar{x}=\frac{1}{M}\iiint_G x\rho\,dV,\quad \bar{y}=\frac{1}{M}\iiint_G y\rho\,dV,\quad \bar{z}=\frac{1}{M}\iiint_G z\rho\,dV$$
+              </li>
+              <li><strong>Valid Joint PDF Check:</strong> \(f(x,y)\ge 0\) on \(R\) AND \(\displaystyle\iint_R f(x,y)\,dA = 1\)</li>
+              <li><strong>Polar Shortcut (Circular Regions):</strong> \(x=r\cos\theta,\; y=r\sin\theta,\; x^2+y^2=r^2,\; dA = r\,dr\,d\theta\)</li>
+              <li><strong>Semicircle Integral Shortcut:</strong> \(\displaystyle\int_{-R}^{R}\sqrt{R^2-x^2}\,dx = \frac{1}{2}\pi R^2\)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  function filterTopic(topic, btn) {
+    document.querySelectorAll('.controls .btn').forEach(b => {
+      if (b.getAttribute('onclick') && b.getAttribute('onclick').startsWith('filterTopic')) {
+        b.classList.remove('active');
+      }
+    });
+    if (btn) btn.classList.add('active');
+
+    document.querySelectorAll('.topic-block').forEach(sec => {
+      if (topic === 'all' || sec.dataset.topic === topic) {
+        sec.classList.remove('hidden');
+      } else {
+        sec.classList.add('hidden');
+      }
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleTheme() {
+    const html = document.documentElement;
+    if (html.getAttribute('data-theme') === 'dark') {
+      html.removeAttribute('data-theme');
+    } else {
+      html.setAttribute('data-theme', 'dark');
+    }
+  }
+</script>
+</body>
+</html>
